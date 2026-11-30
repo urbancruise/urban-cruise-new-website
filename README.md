@@ -37,12 +37,16 @@ This project uses [`next/font`](https://nextjs.org/docs/app/building-your-applic
 
 ## Chatbot real-time connection
 
-The embedded chatbot uses the Socket.IO service hosted by the chatbot repository. Set
+The site-wide chat launcher offers both 24×7 chat and live video chat. It proxies `/api/chat/*`
+to the chatbot app, so set `CHATBOT_API_URL` to that server URL. Video calls require the chatbot
+database migrations and the shared realtime service. Set
 `NEXT_PUBLIC_CHAT_REALTIME_URL` to the browser-reachable service URL in this app's environment
 (for example, `http://localhost:5002` in local development). Configure the same URL in the CMS and
 chatbot apps, and add this website's exact origin to `CHATBOT_REALTIME_ALLOWED_ORIGINS` in the
 chatbot service environment. If the realtime service is unavailable, the widget continues checking
-for agent replies through the existing REST API.
+for agent replies through the existing REST API. The website hosts video-call invitation links at
+`/video-call/invite/:inviteToken`. Opt-in recordings are created locally in the requesting browser;
+after recording stops, a download link remains available in the call.
 
 ## CMS website cache revalidation
 

@@ -95,7 +95,7 @@ export function proxy(request: NextRequest) {
   response.headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
   response.headers.set(
     "Permissions-Policy",
-    "camera=(), microphone=(), geolocation=(self), payment=()"
+    "camera=(self), microphone=(self), geolocation=(self), payment=()"
   );
   response.headers.set("X-DNS-Prefetch-Control", "on");
 
