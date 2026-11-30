@@ -1,10 +1,15 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { FaArrowRight, FaMessage, FaXmark } from "react-icons/fa6";
+import { HiOutlineVideoCamera } from "react-icons/hi";
+import { MdOutlineSupportAgent } from "react-icons/md";
 import { io } from "socket.io-client";
 import { useLocation } from "@/app/context/LocationContext";
+
+const VideoCallWidget = dynamic(() => import("@/app/components/chatbot/VideoCallWidget"), { ssr: false });
 
 type Language = "en" | "hi";
 
@@ -43,6 +48,8 @@ export default function ChatWidgetEmbed() {
       : "global"
   );
   const [open, setOpen] = useState(false);
+  const [showLauncherMenu, setShowLauncherMenu] = useState(false);
+  const [videoOpen, setVideoOpen] = useState(false);
   const [language, setLanguage] = useState<Language>("en");
   const [config, setConfig] = useState<ChatConfig | null>(null);
   const [categories, setCategories] = useState<Category[]>([]);
@@ -342,18 +349,80 @@ export default function ChatWidgetEmbed() {
   const isHindi = language === "hi";
   const activeMenu = config?.menu ?? [];
 
+  if (pathname?.startsWith("/video-call/")) return null;
+
   return (
     <>
-      {!open && (
-        <button
-          type="button"
-          onClick={() => setOpen(true)}
-          aria-expanded={open}
-          aria-label="Open Urban Cruise chat"
-          className="animate-chat-launcher fixed bottom-5 right-4 z-[70] flex h-[58px] w-[58px] items-center justify-center rounded-full bg-[#087F35] text-white shadow-[0_10px_28px_rgba(8,127,53,0.35)] transition-transform hover:-translate-y-0.5 sm:right-6"
-        >
-          <FaMessage className="text-xl" aria-hidden="true" />
-        </button>
+      {!open && !videoOpen && (
+        <>
+          {showLauncherMenu && (
+            <button
+              type="button"
+              aria-label="Close chat options"
+              onClick={() => setShowLauncherMenu(false)}
+              className="fixed inset-0 z-[1000] cursor-default bg-black/10"
+            />
+          )}
+          <div className="fixed bottom-5 right-4 z-[1001] flex flex-col items-end gap-3 sm:right-6">
+            {showLauncherMenu && (
+              <div className="flex w-[290px] flex-col gap-3">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setShowLauncherMenu(false);
+                    setVideoOpen(true);
+                  }}
+                  className="flex items-center gap-4 rounded-[20px] border border-slate-200 bg-white p-3.5 text-left text-slate-900 shadow-lg"
+                >
+                  <span className="flex h-10 w-10 items-center justify-center rounded-full bg-orange-50 text-orange-500">
+                    <HiOutlineVideoCamera className="h-5 w-5" />
+                  </span>
+                  <span className="flex flex-col">
+                    <span className="text-sm font-bold text-slate-900">Video Chat</span>
+                    <span className="text-xs text-slate-600">Connect with a sales expert.</span>
+                  </span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setShowLauncherMenu(false);
+                    setOpen(true);
+                  }}
+                  className="flex items-center gap-4 rounded-[20px] border border-slate-200 bg-white p-3.5 text-left text-slate-900 shadow-lg"
+                >
+                  <span className="flex h-10 w-10 items-center justify-center rounded-full bg-emerald-50 text-[#087F35]">
+                    <MdOutlineSupportAgent className="h-5 w-5" />
+                  </span>
+                  <span className="flex flex-col">
+                    <span className="text-sm font-bold text-slate-900">24×7 Chat</span>
+                    <span className="text-xs text-slate-600">Instant answers.</span>
+                  </span>
+                </button>
+              </div>
+            )}
+            <button
+              type="button"
+              onClick={() => setShowLauncherMenu(value => !value)}
+              aria-expanded={showLauncherMenu}
+              aria-label={showLauncherMenu ? "Close chat options" : "Open Urban Cruise chat"}
+              className={`animate-chat-launcher flex h-[58px] w-[58px] items-center justify-center rounded-full text-white shadow-[0_10px_28px_rgba(8,127,53,0.35)] transition-transform hover:-translate-y-0.5 ${
+                showLauncherMenu ? "bg-amber-500" : "bg-[#087F35]"
+              }`}
+            >
+              {showLauncherMenu
+                ? <FaXmark className="text-xl" aria-hidden="true" />
+                : <FaMessage className="text-xl" aria-hidden="true" />}
+            </button>
+          </div>
+        </>
+      )}
+
+      {videoOpen && (
+        <VideoCallWidget
+          onClose={() => setVideoOpen(false)}
+          sessionToken={sessionToken}
+          locationSlug={locationSlug}
+        />
       )}
 
       {open && (
@@ -362,7 +431,7 @@ export default function ChatWidgetEmbed() {
           role="dialog"
           aria-modal="true"
           aria-labelledby="urban-cruise-chat-title"
-          className="animate-chat-widget-in fixed bottom-3 right-3 z-[70] flex h-[min(760px,calc(100dvh-24px))] w-[min(430px,calc(100vw-24px))] flex-col overflow-hidden rounded-2xl border border-[#087F35]/20 bg-[#F8F8F4] shadow-[0_18px_60px_rgba(7,20,12,0.35)] sm:bottom-5 sm:right-5"
+          className="animate-chat-widget-in fixed bottom-3 right-3 z-[1001] flex h-[min(760px,calc(100dvh-24px))] w-[min(430px,calc(100vw-24px))] flex-col overflow-hidden rounded-2xl border border-[#087F35]/20 bg-[#F8F8F4] shadow-[0_18px_60px_rgba(7,20,12,0.35)] sm:bottom-5 sm:right-5"
         >
           <header className="flex min-h-[76px] items-center justify-between rounded-t-2xl bg-[#111733] px-5 text-white">
             <div>
