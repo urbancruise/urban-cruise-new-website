@@ -47,6 +47,8 @@ chatbot service environment. If the realtime service is unavailable, the widget 
 for agent replies through the existing REST API. The website hosts video-call invitation links at
 `/video-call/invite/:inviteToken`. Opt-in recordings are created locally in the requesting browser;
 after recording stops, a download link remains available in the call.
+The 24×7 chat restores conversation history per city, supports city-aware FAQ search and consented
+travel enquiries, and forwards messages to the agent queue during staffed hours.
 Chat sessions and both live and scheduled video calls carry the city selected on the current
 website route. The chatbot uses that city for agent routing and city-specific FAQ answers, with
 global FAQs as fallback.
