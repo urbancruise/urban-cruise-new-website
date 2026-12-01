@@ -61,6 +61,7 @@ export default function ChatWidgetEmbed() {
   const [pollError, setPollError] = useState("");
   const [loading, setLoading] = useState(false);
   const [initialized, setInitialized] = useState(false);
+  const [initializedLocation, setInitializedLocation] = useState<string | null>(null);
   const [realtimeConnected, setRealtimeConnected] = useState(false);
   const [agentTyping, setAgentTyping] = useState(false);
   const dialogRef = useRef<HTMLElement>(null);
@@ -68,10 +69,13 @@ export default function ChatWidgetEmbed() {
   const agentTypingTimer = useRef<number | null>(null);
 
   useEffect(() => {
-    if (!open || initialized) return;
+    if (!open || (initialized && initializedLocation === locationSlug)) return;
     let active = true;
 
     async function initialize() {
+      setSessionToken("");
+      setMessages([]);
+      setAgentTyping(false);
       setLoading(true);
       setError("");
       try {
@@ -107,6 +111,7 @@ export default function ChatWidgetEmbed() {
           },
         ]);
         setInitialized(true);
+        setInitializedLocation(locationSlug);
       } catch (initializeError) {
         if (active) {
           setError(
@@ -124,7 +129,7 @@ export default function ChatWidgetEmbed() {
     return () => {
       active = false;
     };
-  }, [open, initialized, locationSlug]);
+  }, [open, initialized, initializedLocation, locationSlug]);
 
   useEffect(() => {
     const realtimeUrl = process.env.NEXT_PUBLIC_CHAT_REALTIME_URL;
