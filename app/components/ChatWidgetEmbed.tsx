@@ -10,7 +10,6 @@ import { HiSparkles } from "react-icons/hi2";
 import { MdOutlineSupportAgent } from "react-icons/md";
 import { io } from "socket.io-client";
 import { useLocation } from "@/app/context/LocationContext";
-import ChatFaqSearch from "@/app/components/chatbot/ChatFaqSearch";
 import ChatLeadForm, { type ChatLeadFormValues } from "@/app/components/chatbot/ChatLeadForm";
 
 const VideoCallWidget = dynamic(() => import("@/app/components/chatbot/VideoCallWidget"), { ssr: false });
@@ -65,7 +64,7 @@ export default function ChatWidgetEmbed() {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [menu, setMenu] = useState<Category[]>([]);
   const [message, setMessage] = useState("");
-  const [showFaqSearch, setShowFaqSearch] = useState(false);
+  const [faqMode, setFaqMode] = useState(false);
   const [showLeadForm, setShowLeadForm] = useState(false);
   const [error, setError] = useState("");
   const [pollError, setPollError] = useState("");
@@ -133,7 +132,7 @@ export default function ChatWidgetEmbed() {
       setSessionToken("");
       setMessages([]);
       setAgentTyping(false);
-      setShowFaqSearch(false);
+      setFaqMode(false);
       setShowLeadForm(false);
       setMenu([]);
       setLoading(true);
@@ -440,7 +439,33 @@ export default function ChatWidgetEmbed() {
     ]);
   }
 
-  async function postMessage(input: { text: string; faqId?: number; categoryId?: number }) {
+  function openFaqChat() {
+    setMenu([]);
+    setShowLeadForm(false);
+    setFaqMode(true);
+    void postMessage({
+      text: language === "hi" ? "अक्सर पूछे जाने वाले प्रश्न" : "FAQs",
+      faqMenu: true,
+      faqMode: true,
+    });
+  }
+
+  function openAgentChat() {
+    setMenu([]);
+    setShowLeadForm(false);
+    setFaqMode(false);
+    void postMessage({
+      text: language === "hi" ? "सहायता से बात करें" : "Talk to Support",
+    });
+  }
+
+  async function postMessage(input: {
+    text: string;
+    faqId?: number;
+    categoryId?: number;
+    faqMenu?: boolean;
+    faqMode?: boolean;
+  }) {
     if (!sessionToken) {
       setError(language === "hi" ? "चैट सत्र तैयार नहीं है।" : "Chat session is not ready.");
       return;
@@ -487,19 +512,7 @@ export default function ChatWidgetEmbed() {
     }
   }
 
-  function changeLanguage(nextLanguage: Language) {
-    setLanguage(nextLanguage);
-    if (config) {
-      setMessages((current) =>
-        current.length === 1
-          ? [{ ...current[0], text: config.welcomeMessage[nextLanguage] }]
-          : current,
-      );
-    }
-  }
-
   function selectReply(reply: ChatReply) {
-    setShowFaqSearch(false);
     setShowLeadForm(false);
     if (reply.type === "category" && typeof reply.value === "number") {
       void postMessage({ text: reply.label, categoryId: reply.value });
@@ -510,9 +523,7 @@ export default function ChatWidgetEmbed() {
     } else if (reply.type === "menu") {
       setMenu(categories);
     } else if (reply.type === "support") {
-      void postMessage({
-        text: language === "hi" ? "सहायता से बात करें" : "Talk to Support",
-      });
+      openAgentChat();
     }
   }
 
@@ -660,16 +671,6 @@ export default function ChatWidgetEmbed() {
                 </div>
               </div>
               <div className="flex items-center gap-2">
-                <label htmlFor="urban-chat-language" className="sr-only">Language</label>
-                <select
-                  id="urban-chat-language"
-                  value={language}
-                  onChange={(event) => changeLanguage(event.target.value as Language)}
-                  className="cursor-pointer rounded-md border border-white/20 bg-white/10 px-2 py-1 text-xs font-medium text-white outline-none backdrop-blur-sm [&>option]:text-slate-900"
-                >
-                  <option value="en">English</option>
-                  <option value="hi">हिन्दी</option>
-                </select>
                 <button
                   ref={closeRef}
                   type="button"
@@ -802,43 +803,46 @@ export default function ChatWidgetEmbed() {
                 )
               ) : (
                 <>
-                  {showFaqSearch && (
-                    <ChatFaqSearch
-                      language={language}
-                      locationSlug={locationSlug}
-                      onSelect={(faq) => {
-                        setShowFaqSearch(false);
-                        void postMessage({ text: faq.question, faqId: faq.id });
-                      }}
-                    />
-                  )}
                   <form
                     onSubmit={(event) => {
                       event.preventDefault();
                       const text = message.trim();
                       if (!text || loading) return;
                       setMessage("");
-                      void postMessage({ text });
+                      void postMessage({ text, faqMode });
                     }}
                     className="flex items-center gap-2 border-t border-stone-200 bg-white p-3"
                   >
                     <button
                       type="button"
-                      onClick={() => setShowFaqSearch((current) => !current)}
-                      aria-label={isHindi ? "FAQ खोजें" : "Search FAQs"}
-                      aria-expanded={showFaqSearch}
-                      className="h-10 shrink-0 rounded-xl border border-stone-300 px-2.5 text-xs font-semibold text-slate-700 transition hover:border-emerald-700 hover:bg-emerald-50"
+                      onClick={faqMode ? openAgentChat : openFaqChat}
+                      aria-label={faqMode
+                        ? isHindi ? "एजेंट चैट पर जाएँ" : "Switch to agent chat"
+                        : isHindi ? "FAQ विषय देखें" : "Browse FAQs"}
+                      aria-pressed={faqMode}
+                      disabled={!sessionToken || loading}
+                      className={`h-10 shrink-0 rounded-xl border px-2.5 text-xs font-semibold transition ${
+                        faqMode
+                          ? "border-emerald-700 bg-emerald-50 text-emerald-800"
+                          : "border-stone-300 text-slate-700 hover:border-emerald-700 hover:bg-emerald-50"
+                      }`}
                     >
-                      FAQ
+                      {faqMode ? isHindi ? "एजेंट" : "Agent" : "FAQ"}
                     </button>
                     <label htmlFor="urban-chat-message" className="sr-only">Chat message</label>
                     <input
                       id="urban-chat-message"
                       value={message}
-                      onChange={(event) => setMessage(event.target.value)}
+                      onChange={(event) => {
+                        const nextMessage = event.target.value;
+                        setMessage(nextMessage);
+                        setLanguage(/[\u0900-\u097F]/.test(nextMessage) ? "hi" : "en");
+                      }}
                       maxLength={1000}
                       disabled={!sessionToken || loading}
-                      placeholder={isHindi ? "अपना प्रश्न लिखें..." : "Type your question..."}
+                      placeholder={faqMode
+                        ? isHindi ? "अपना FAQ सवाल लिखें..." : "Type your FAQ question..."
+                        : isHindi ? "अपना प्रश्न लिखें..." : "Type your question..."}
                       className="h-10 min-w-0 flex-1 rounded-xl border border-stone-300 px-4 text-sm text-slate-900 outline-none placeholder:text-slate-500 focus:border-emerald-700"
                     />
                     <button
