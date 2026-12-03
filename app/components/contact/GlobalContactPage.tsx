@@ -2,6 +2,7 @@ import { locationConfigs } from "@/app/lib/locationConfig";
 import OurTrustedPartner from "../ourtrustedpartner/OurTrustedPartner";
 import ContactForm, { type ContactDetails } from "./ui/ContactForm";
 import Hero from "./ui/Hero";
+import DelhiVehicleRentalServiceInIndia from "../home/vehiclerentalserviceinindia/DelhiVehicleRentalServiceInIndia";
 
 const globalContactDetails: ContactDetails = {
   officeHeading: "Our locations",
@@ -48,6 +49,16 @@ export default function GlobalContactPage() {
           subtitle: "Working together to serve our customers",
           description:
             "We value the organisations and partners who help us deliver dependable travel services to customers.",
+        }}
+      />
+      <DelhiVehicleRentalServiceInIndia
+        content={{
+          eyebrow: "Our Network",
+          title: "INDIA",
+          titleHighlight: "",
+          subtitle: "",
+          description:
+            "We take pride in delivering comfortable rides, on-time service and memorable journeys for every customer.",
         }}
       />
     </div>

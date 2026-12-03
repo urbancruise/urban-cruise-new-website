@@ -1,7 +1,9 @@
 import About from "./ui/About";
 import Hero from "./ui/Hero";
+import OfficesTeam from "./ui/OfficesTeam";
 import OurStory from "./ui/OurStory";
 import OurTrustedPartner from "../ourtrustedpartner/OurTrustedPartner";
+import DelhiVehicleRentalServiceInIndia from "../home/vehiclerentalserviceinindia/DelhiVehicleRentalServiceInIndia";
 
 export default function GlobalAboutPage() {
   return (
@@ -67,6 +69,13 @@ export default function GlobalAboutPage() {
           ],
         }}
       />
+      <OfficesTeam
+        content={{
+          eyebrow: "Meet our team",
+          title: "The people behind",
+          titleHighlight: "Urban Cruise India",
+        }}
+      />
       <OurTrustedPartner
         content={{
           eyebrow: "Our trusted partners",
@@ -75,6 +84,16 @@ export default function GlobalAboutPage() {
           subtitle: "Working together to serve our customers",
           description:
             "We value the organisations and partners who help us deliver dependable travel services to customers.",
+        }}
+      />
+      <DelhiVehicleRentalServiceInIndia
+        content={{
+          eyebrow: "Our Network",
+          title: "INDIA",
+          titleHighlight: "",
+          subtitle: "",
+          description:
+            "We take pride in delivering comfortable rides, on-time service and memorable journeys for every customer.",
         }}
       />
     </div>
