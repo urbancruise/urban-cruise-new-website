@@ -5,6 +5,7 @@ import TestimonialsSelector from "@/app/components/TestimonialsSelector";
 import { createLocationMetadata } from "@/lib/seo";
 import { getCmsSeoMetadata } from "@/lib/cms-seo-metadata";
 import PageJsonLd from "@/app/components/seo/PageJsonLd";
+import { getTestimonialsContent } from "@/lib/cms";
 
 interface TestimonialsPageProps {
   params: Promise<{ location: string }>;
@@ -26,6 +27,7 @@ export default async function TestimonialsPage({
 
   const valid = await isValidLocationAsync(location);
   if (!valid) notFound();
+  const testimonials = await getTestimonialsContent(location);
 
   return (
     <>
@@ -34,7 +36,7 @@ export default async function TestimonialsPage({
         description={`Read Urban Cruise customer reviews from ${location}.`}
         path={`/${location}/testimonials`}
       />
-      <TestimonialsSelector />
+      <TestimonialsSelector content={testimonials?.content} />
     </>
   );
 }

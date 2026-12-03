@@ -1,4 +1,4 @@
-/* eslint-disable react/no-unescaped-entities */
+
 "use client";
 import { getCmsImageAlt } from "@/app/lib/cms-image-alt";
 import AboutParagraphs from "@/app/components/home/about/AboutParagraphs";

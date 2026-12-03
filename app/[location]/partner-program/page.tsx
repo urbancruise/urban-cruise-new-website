@@ -4,6 +4,7 @@ import { isValidLocationAsync } from "@/app/lib/location";
 import MumbaiPartnerPage from "@/app/components/partner/MumbaiPartnerPage";
 import { createLocationMetadata } from "@/lib/seo";
 import { getCmsSeoMetadata } from "@/lib/cms-seo-metadata";
+import { getPartnerContent } from "@/lib/cms";
 import PageJsonLd from "@/app/components/seo/PageJsonLd";
 
 interface PartnerProgramPageProps {
@@ -34,6 +35,8 @@ export default async function PartnerProgramPage({
     permanentRedirect(`/${location}/partner`);
   }
 
+  const partner = await getPartnerContent(location);
+
   return (
     <>
       <PageJsonLd
@@ -41,7 +44,7 @@ export default async function PartnerProgramPage({
         description="Partner with Urban Cruise to provide dependable transport solutions in Mumbai."
         path={`/${location}/partner-program`}
       />
-      <MumbaiPartnerPage />
+      <MumbaiPartnerPage content={partner?.content} />
     </>
   );
 }

@@ -165,6 +165,8 @@ export async function generateMetadata({
 }: PageProps): Promise<Metadata> {
   const { location, vehicle } = await params;
 
+  if (vehicle === "news-media") return {};
+
   const valid = await isValidLocationAsync(location);
   if (!valid) return {};
 
@@ -227,6 +229,8 @@ export default async function DynamicPage({ params }: PageProps) {
   // 1. Validate location (async, CMS-driven)
   const valid = await isValidLocationAsync(location);
   if (!valid) notFound();
+
+  if (vehicle === "news-media") notFound();
 
   // 2. Resolve internal type
   const vehicleType = VEHICLE_SLUG_TO_TYPE[vehicle];

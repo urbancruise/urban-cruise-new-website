@@ -4,12 +4,13 @@ import Hero from "./ui/Hero";
 import TestimonialsSection from "./ui/TestimonialsSection";
 import DelhiVehicleRentalServiceInIndia from "../home/vehiclerentalserviceinindia/DelhiVehicleRentalServiceInIndia";
 import OurTrustedPartner from "../ourtrustedpartner/OurTrustedPartner";
+import type { TestimonialsPageProps } from "./types";
 
-export default function PuneTestimonialsPage() {
+export default function PuneTestimonialsPage({ content }: TestimonialsPageProps) {
   return (
     <main className="min-h-screen bg-white">
       <Hero
-        content={{
+        content={content?.hero || {
           eyebrow: "Customer Experiences",
           title: "Real Stories.",
           titleHighlight: "Real Journeys.",
@@ -19,21 +20,21 @@ export default function PuneTestimonialsPage() {
         }}
       />
       <TestimonialsSection
-        content={{
+        content={content?.testimonials || {
           eyebrow: "Customer Testimonials",
           title: "Experiences That",
           titleHighlight: "Matter",
         }}
       />
       <OurTrustedPartner
-        content={{
+        content={content?.partners || {
           eyebrow: "Our trusted partner",
           title: "Partnering with",
           titleHighlight: "the best in the industry",
         }}
       />
       <DelhiVehicleRentalServiceInIndia
-        content={{
+        content={content?.network || {
           eyebrow: "Our Network",
           title: "INDIA",
           titleHighlight: "",

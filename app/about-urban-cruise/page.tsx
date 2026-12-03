@@ -1,6 +1,7 @@
 import GlobalAboutPage from "@/app/components/about-us/GlobalAboutPage";
 import PageJsonLd from "@/app/components/seo/PageJsonLd";
 import { getCmsSeoMetadata } from "@/lib/cms-seo-metadata";
+import { getAboutContent } from "@/lib/cms";
 
 export async function generateMetadata() {
   return (
@@ -12,7 +13,9 @@ export async function generateMetadata() {
   );
 }
 
-export default function AboutUrbanCruisePage() {
+export default async function AboutUrbanCruisePage() {
+  const about = await getAboutContent("global");
+
   return (
     <>
       <PageJsonLd
@@ -20,7 +23,7 @@ export default function AboutUrbanCruisePage() {
         description="Learn about Urban Cruise and our nationwide vehicle rental services."
         path="/about-urban-cruise"
       />
-      <GlobalAboutPage />
+      <GlobalAboutPage content={about?.content} />
     </>
   );
 }

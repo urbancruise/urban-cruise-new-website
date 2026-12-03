@@ -1,6 +1,25 @@
 // ============================================================
 // CMS API client — fetches content from cms-urban-cruise
 // ============================================================
+import type { ComponentProps } from "react";
+import type HeroSelector from "@/app/components/HeroSelector";
+import type AboutSelector from "@/app/components/AboutSelector";
+import type HowItWorksSelector from "@/app/components/HowItWorksSelector";
+import type VehicleForEveryBudgetSelector from "@/app/components/VehicleForEveryBudgetSelector";
+import type VehicleForEveryGroupSizeSelector from "@/app/components/VehicleForEveryGroupSizeSelector";
+import type VehicleForEveryOccasionSelector from "@/app/components/VehicleForEveryOccasionSelector";
+import type WhyChooseUrbanCruiseSelector from "@/app/components/WhyChooseUrbanCruiseSelector";
+import type TestimonialSelector from "@/app/components/TestimonialSelector";
+import type FaqsSelector from "@/app/components/Faq'sSelector";
+import type GlobalFaqsSelector from "@/app/components/GlobalFaqsSelector";
+import type VehicleRentalServiceInIndiaSelector from "@/app/components/VehicleRentalServiceInIndiaSelector";
+import type OurTrustedPartner from "@/app/components/ourtrustedpartner/OurTrustedPartner";
+import type DownloadApp from "@/app/components/download-app/DownloadApp";
+import type { AboutUsContent } from "@/app/components/about-us/types";
+import type { TestimonialsPageContent } from "@/app/components/testimonials/types";
+import type { PartnerPageContent } from "@/app/components/partner/types";
+import type { ContactPageContent } from "@/app/components/contact/types";
+import type { JsonLd } from "@/lib/schema";
 
 const CMS_URL = (process.env.CMS_API_URL || "http://localhost:5000").replace(
   /\/$/,
@@ -39,6 +58,25 @@ export async function fetchCmsQuickCallApi(init: RequestInit): Promise<Response>
   headers.set("Content-Type", "application/json");
 
   return fetch(`${CMS_URL}/api/public/quick-calls`, {
+    ...init,
+    headers,
+    cache: "no-store",
+  });
+}
+
+export async function fetchCmsContactInquiryApi(
+  init: RequestInit
+): Promise<Response> {
+  if (!CMS_API_KEY) {
+    throw new Error("CMS_API_KEY is not configured");
+  }
+
+  const headers = new Headers(init.headers);
+  headers.set("x-api-key", CMS_API_KEY);
+  headers.set("Accept", "application/json");
+  headers.set("Content-Type", "application/json");
+
+  return fetch(`${CMS_URL}/api/public/contact-inquiries`, {
     ...init,
     headers,
     cache: "no-store",
@@ -116,6 +154,27 @@ export async function getCities() {
 // ============================================================
 // HOME SECTIONS
 // ============================================================
+export interface HomeSections {
+  [key: string]: unknown;
+  hero?: ComponentProps<typeof HeroSelector>["content"];
+  about?: ComponentProps<typeof AboutSelector>["content"];
+  howitworks?: ComponentProps<typeof HowItWorksSelector>["content"];
+  vehiclebudget?: ComponentProps<typeof VehicleForEveryBudgetSelector>["content"];
+  groupsize?: ComponentProps<typeof VehicleForEveryGroupSizeSelector>["content"];
+  occasion?: ComponentProps<typeof VehicleForEveryOccasionSelector>["content"];
+  whychoose?: ComponentProps<typeof WhyChooseUrbanCruiseSelector>["content"];
+  testimonials?: ComponentProps<typeof TestimonialSelector>["content"];
+  faq?:
+    | (ComponentProps<typeof FaqsSelector>["content"] &
+        ComponentProps<typeof GlobalFaqsSelector>["content"])
+    | undefined;
+  servicelocations?: ComponentProps<
+    typeof VehicleRentalServiceInIndiaSelector
+  >["content"];
+  partners?: ComponentProps<typeof OurTrustedPartner>["content"];
+  downloadapp?: ComponentProps<typeof DownloadApp>["content"];
+}
+
 export interface HomeResponse {
   city: {
     slug: string;
@@ -123,7 +182,7 @@ export interface HomeResponse {
     state: string | null;
     code: string | null;
   };
-  sections: Record<string, any>;
+  sections: HomeSections;
   updatedAt: string;
 }
 
@@ -138,11 +197,99 @@ export async function getHomeSections(citySlug: string) {
 }
 
 // ============================================================
+// ABOUT US PAGE
+// ============================================================
+export interface AboutUsResponse {
+  city: {
+    slug: string;
+    name: string;
+  };
+  content: AboutUsContent;
+  updatedAt: string;
+}
+
+export async function getAboutContent(citySlug: string) {
+  return cmsFetch<AboutUsResponse>(
+    `/api/public/about?city=${encodeURIComponent(citySlug)}`,
+    {
+      revalidate: 60,
+      tags: ["about", `about:${citySlug}`],
+    }
+  );
+}
+
+// ============================================================
+// TESTIMONIALS PAGE
+// ============================================================
+export interface TestimonialsResponse {
+  city: {
+    slug: string;
+    name: string;
+  };
+  content: TestimonialsPageContent;
+  updatedAt: string;
+}
+
+export async function getTestimonialsContent(citySlug: string) {
+  return cmsFetch<TestimonialsResponse>(
+    `/api/public/testimonials?city=${encodeURIComponent(citySlug)}`,
+    {
+      revalidate: 60,
+      tags: ["testimonials", `testimonials:${citySlug}`],
+    }
+  );
+}
+
+// ============================================================
+// PARTNER PAGE
+// ============================================================
+export interface PartnerResponse {
+  city: {
+    slug: string;
+    name: string;
+  };
+  content: PartnerPageContent;
+  updatedAt: string;
+}
+
+export async function getPartnerContent(citySlug: string) {
+  return cmsFetch<PartnerResponse>(
+    `/api/public/partner?city=${encodeURIComponent(citySlug)}`,
+    {
+      revalidate: 60,
+      tags: ["partner", `partner:${citySlug}`],
+    }
+  );
+}
+
+// ============================================================
+// CONTACT PAGE
+// ============================================================
+export interface ContactResponse {
+  city: {
+    slug: string;
+    name: string;
+  };
+  content: ContactPageContent;
+  updatedAt: string;
+}
+
+export async function getContactContent(citySlug: string) {
+  return cmsFetch<ContactResponse>(
+    `/api/public/contact?city=${encodeURIComponent(citySlug)}`,
+    {
+      revalidate: 60,
+      tags: ["contact", `contact:${citySlug}`],
+    }
+  );
+}
+
+// ============================================================
 // VEHICLES
 // ============================================================
 export interface VehiclesResponse {
   city: { slug: string; name: string };
-  vehicles: Array<{ slug: string; [key: string]: any; updatedAt: string }>;
+  vehicles: Array<{ slug: string; [key: string]: unknown; updatedAt: string }>;
 }
 
 export async function getVehicles(citySlug: string) {
@@ -156,8 +303,8 @@ export interface VehicleDetailResponse {
   city: { slug: string; name: string };
   vehicle: {
     slug: string;
-    meta: any;
-    sections: any;
+    meta: { title?: string; [key: string]: unknown };
+    sections: Record<string, unknown>;
   };
   updatedAt: string;
 }
@@ -218,7 +365,7 @@ export interface SeoEntry {
   twitter_image: string | null;
   twitter_title: string | null;
   twitter_description: string | null;
-  schemas: any[];
+  schemas: JsonLd[];
   updated_at: string;
 }
 

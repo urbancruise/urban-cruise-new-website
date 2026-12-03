@@ -5,6 +5,9 @@ import { useEffect, useRef } from "react";
 import * as d3 from "d3";
 import * as topojson from "topojson-client";
 import gsap from "gsap";
+import type { GeometryCollection, Topology } from "topojson-specification";
+
+type WorldTopology = Topology<{ countries: GeometryCollection }>;
 
 const Map = () => {
   const svgRef = useRef<SVGSVGElement | null>(null);
@@ -58,16 +61,18 @@ const Map = () => {
 
     const initMap = async () => {
       try {
-        const topology = (await d3.json(
-          "https://cdn.jsdelivr.net/npm/world-atlas@2/countries-10m.json") as any
+        const topology = await d3.json<WorldTopology>(
+          "https://cdn.jsdelivr.net/npm/world-atlas@2/countries-10m.json"
         );
 
         if (!isMounted || !topology) return;
 
-        const countries = (topojson.feature(topology as any, (topology as any).objects.countries) as any).features;
+        const countries = topojson.feature(
+          topology,
+          topology.objects.countries
+        ).features;
 
-        const india = countries.find((d: any) => String(d.id) === "356"
-        );
+        const india = countries.find((country) => String(country.id) === "356");
 
         if (!india) {
           throw new Error("India not found");
@@ -90,11 +95,8 @@ const Map = () => {
          * available map area dynamically.
          */
 
-        const internalWidth = 1000;
-        const internalHeight = 550;
-
         const getProjectionExtent = () => {
-          const { width, height } = getResponsiveDimensions();
+          const { width } = getResponsiveDimensions();
 
           /*
            * Mobile
@@ -138,24 +140,24 @@ const Map = () => {
          * ========================================================
          */
 
-        const worldLayer = d3.select("#worldLayer");
-        const routeLayer = d3.select("#routeLayer");
-        const citiesLayer = d3.select("#citiesLayer");
+        const worldLayer = d3.select<SVGGElement, unknown>("#worldLayer");
+        const routeLayer = d3.select<SVGGElement, unknown>("#routeLayer");
+        const citiesLayer = d3.select<SVGGElement, unknown>("#citiesLayer");
 
         worldLayer.selectAll("*").remove();
         routeLayer.selectAll("*").remove();
         citiesLayer.selectAll("*").remove();
 
         worldLayer
-          .selectAll("path")
+          .selectAll<SVGPathElement, d3.GeoPermissibleObjects>("path")
           .data(countries)
           .join("path")
-          .attr("class", (d: any) =>
-            String(d.id) === "356"
+          .attr("class", (country) =>
+            String(country.id) === "356"
               ? "world-country india-outline"
               : "world-country dim"
           )
-          .attr("d", (d: any) => path(d as any))
+          .attr("d", (country) => path(country))
           .attr("pathLength", 1)
           .attr("stroke-dasharray", 1)
           .attr("stroke-dashoffset", 1)
@@ -223,8 +225,9 @@ const Map = () => {
          * ========================================================
          */
 
-        const indiaIslandLayer =
-          d3.select("#indiaIslandLayer");
+        const indiaIslandLayer = d3.select<SVGGElement, unknown>(
+          "#indiaIslandLayer"
+        );
 
         indiaIslandLayer.selectAll("*").remove();
 
@@ -232,13 +235,13 @@ const Map = () => {
 
         if (indiaGeometry.type === "MultiPolygon") {
           const islandFeatures = indiaGeometry.coordinates
-            .filter((poly: any) => {
+            .filter((coordinates) => {
               const feature = {
                 type: "Feature" as const,
                 properties: {},
                 geometry: {
                   type: "Polygon" as const,
-                  coordinates: poly,
+                  coordinates,
                 },
               };
 
@@ -252,24 +255,24 @@ const Map = () => {
 
               return width < 55 && height < 90;
             })
-            .map((poly: any) => ({
+            .map((coordinates) => ({
               type: "Feature" as const,
               properties: {},
               geometry: {
                 type: "Polygon" as const,
-                coordinates: poly,
+                coordinates,
               },
             }));
 
           indiaIslandLayer
-            .selectAll("path")
+            .selectAll<SVGPathElement, d3.GeoPermissibleObjects>("path")
             .data(islandFeatures)
             .join("path")
             .attr(
               "class",
               "india-island-highlight"
             )
-            .attr("d", (d: any) => path(d as any))
+            .attr("d", (feature) => path(feature))
             .attr("opacity", 0);
         }
 
@@ -1063,16 +1066,16 @@ const Map = () => {
            */
 
           worldLayer
-            .selectAll("path")
-            .attr("d", (d: any) => path(d as any));
+            .selectAll<SVGPathElement, d3.GeoPermissibleObjects>("path")
+            .attr("d", (feature) => path(feature));
 
           /*
            * Update island paths.
            */
 
           indiaIslandLayer
-            .selectAll("path")
-            .attr("d", (d: any) => path(d as any));
+            .selectAll<SVGPathElement, d3.GeoPermissibleObjects>("path")
+            .attr("d", (feature) => path(feature));
 
           /*
            * Update cities.

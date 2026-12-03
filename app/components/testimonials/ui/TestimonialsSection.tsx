@@ -6,21 +6,16 @@ import TestimonialCard from "./TestimonialCard";
 import CategoryFilter from "./CategoryFilter";
 import Pagination from "./Pagination";
 import { testimonials } from "./TestimonialsData";
+import type { Testimonial } from "./TestimonialsData";
+import type { TestimonialsSectionContent } from "../types";
 
 const TESTIMONIALS_PER_PAGE = 6;
 
-interface TestimonialsSectionProps {
-  content?: {
-    eyebrow?: string;
-    title?: string;
-    titleHighlight?: string;
-    description?: string;
-  };
-}
-
 export default function TestimonialsSection({
   content,
-}: TestimonialsSectionProps) {
+}: {
+  content?: TestimonialsSectionContent;
+}) {
   const [activeFilter, setActiveFilter] = useState("all");
   const [currentPage, setCurrentPage] = useState(1);
   const eyebrow = content?.eyebrow || "Customer Testimonials";
@@ -29,12 +24,52 @@ export default function TestimonialsSection({
   const description =
     content?.description ||
     "Every journey has a story. Read what our customers have to say about their experience with Urban Cruise.";
+  const reviewItems: Testimonial[] = (
+    content?.items && content.items.length > 0 ? content.items : testimonials
+  ).map((item, index) => ({
+    ...item,
+    id:
+      typeof item.id === "string" && item.id.trim().length > 0
+        ? item.id
+        : typeof item.id === "number" && Number.isFinite(item.id)
+          ? item.id
+          : `cms-review-${index}`,
+    category: typeof item.category === "string" ? item.category : "",
+    rating:
+      typeof item.rating === "number" && Number.isFinite(item.rating)
+        ? item.rating
+        : 0,
+  }));
+  const categoryOptions = useMemo(
+    () => [
+      { id: "all", label: "All Reviews" },
+      ...Array.from(
+        new Set(
+          reviewItems
+            .map((item) => item.category.trim())
+            .filter((category) => category.length > 0)
+        )
+      ).map((category) => ({
+        id: category,
+        label: category
+          .replace(/[-_]/g, " ")
+          .replace(/\b\w/g, (letter) => letter.toUpperCase()),
+      })),
+    ],
+    [reviewItems]
+  );
+  const ratingValue =
+    typeof content?.ratingValue === "number" &&
+    Number.isFinite(content.ratingValue)
+      ? content.ratingValue
+      : 4.9;
+  const ratingLabel = content?.ratingLabel || "Customer satisfaction";
 
   const filteredTestimonials = useMemo(() => {
     return activeFilter === "all"
-      ? testimonials
-      : testimonials.filter((item) => item.category === activeFilter);
-  }, [activeFilter]);
+      ? reviewItems
+      : reviewItems.filter((item) => item.category === activeFilter);
+  }, [activeFilter, reviewItems]);
 
   const totalPages = Math.ceil(
     filteredTestimonials.length / TESTIMONIALS_PER_PAGE
@@ -81,10 +116,11 @@ export default function TestimonialsSection({
             </div>
             <div>
               <div className="text-3xl font-extrabold text-[#142236]">
-                4.9<span className="text-lg text-gray-400">/5</span>
+                {ratingValue.toFixed(1)}
+                <span className="text-lg text-gray-400">/5</span>
               </div>
               <p className="mt-1 text-sm font-medium text-gray-500">
-                Customer satisfaction
+                {ratingLabel}
               </p>
             </div>
           </div>
@@ -95,6 +131,7 @@ export default function TestimonialsSection({
           activeFilter={activeFilter}
           onChange={handleFilterChange}
           totalReviews={filteredTestimonials.length}
+          categories={categoryOptions}
         />
 
         {/* CARDS GRID */}

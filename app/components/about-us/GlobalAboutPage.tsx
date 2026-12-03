@@ -4,12 +4,13 @@ import OfficesTeam from "./ui/OfficesTeam";
 import OurStory from "./ui/OurStory";
 import OurTrustedPartner from "../ourtrustedpartner/OurTrustedPartner";
 import DelhiVehicleRentalServiceInIndia from "../home/vehiclerentalserviceinindia/DelhiVehicleRentalServiceInIndia";
+import type { AboutUsPageProps } from "./types";
 
-export default function GlobalAboutPage() {
+export default function GlobalAboutPage({ content }: AboutUsPageProps) {
   return (
     <div className="min-h-screen bg-white">
       <Hero
-        content={{
+        content={content?.hero || {
           eyebrow: "About Urban Cruise India",
           title: "Travel better across",
           titleHighlight: "India with Urban Cruise",
@@ -19,7 +20,7 @@ export default function GlobalAboutPage() {
         }}
       />
       <About
-        content={{
+        content={content?.about || {
           eyebrow: "Who we are",
           title: "Comfortable journeys,",
           titleHighlight: "thoughtfully arranged",
@@ -41,7 +42,7 @@ export default function GlobalAboutPage() {
         }}
       />
       <OurStory
-        content={{
+        content={content?.story || {
           eyebrow: "Our story",
           title: "A better way",
           titleHighlight: "to travel together",
@@ -70,14 +71,14 @@ export default function GlobalAboutPage() {
         }}
       />
       <OfficesTeam
-        content={{
+        content={content?.officesTeam || {
           eyebrow: "Meet our team",
           title: "The people behind",
           titleHighlight: "Urban Cruise India",
         }}
       />
       <OurTrustedPartner
-        content={{
+        content={content?.partners || {
           eyebrow: "Our trusted partners",
           title: "Building better",
           titleHighlight: "travel experiences",
@@ -87,7 +88,7 @@ export default function GlobalAboutPage() {
         }}
       />
       <DelhiVehicleRentalServiceInIndia
-        content={{
+        content={content?.network || {
           eyebrow: "Our Network",
           title: "INDIA",
           titleHighlight: "",

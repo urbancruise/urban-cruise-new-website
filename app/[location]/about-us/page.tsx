@@ -5,6 +5,7 @@ import AboutUsSelector from "@/app/components/AboutUsSelector";
 import { createLocationMetadata } from "@/lib/seo";
 import { getCmsSeoMetadata } from "@/lib/cms-seo-metadata";
 import PageJsonLd from "@/app/components/seo/PageJsonLd";
+import { getAboutContent } from "@/lib/cms";
 
 interface AboutPageProps {
   params: Promise<{ location: string }>;
@@ -24,6 +25,7 @@ export default async function AboutPage({ params }: AboutPageProps) {
 
   const valid = await isValidLocationAsync(location);
   if (!valid) notFound();
+  const about = await getAboutContent(location);
 
   return (
     <>
@@ -32,7 +34,7 @@ export default async function AboutPage({ params }: AboutPageProps) {
         description={`Learn about Urban Cruise vehicle rental services in ${location}.`}
         path={`/${location}/about-us`}
       />
-      <AboutUsSelector />
+      <AboutUsSelector location={location} content={about?.content} />
     </>
   );
 }

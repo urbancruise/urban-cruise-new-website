@@ -5,6 +5,7 @@ import React from "react";
 import { useLocation } from "@/app/context/LocationContext";
 import dynamic from "next/dynamic";
 import SectionSkeleton from "@/app/components/shared/SectionSkeleton";
+import type { TestimonialsPageProps } from "./testimonials/types";
 
 // Lazy load testimonials components for better performance
 const DelhiTestimonialsPage = dynamic(() => import("./testimonials/DelhiTestimonialsPage"), { loading: SectionSkeleton });
@@ -21,11 +22,16 @@ function TestimonialsComingSoon() {
   );
 }
 
-export default function TestimonialsSelector() {
+export default function TestimonialsSelector({
+  content,
+}: TestimonialsPageProps) {
   const { location } = useLocation();
 
   // Map locations to their respective testimonials components
-  const testimonialsMap: Record<string, React.ComponentType> = {
+  const testimonialsMap: Record<
+    string,
+    React.ComponentType<TestimonialsPageProps>
+  > = {
     delhi: DelhiTestimonialsPage,
     gurugram: GurugramTestimonialsPage,
     mumbai: MumbaiTestimonialsPage,
@@ -35,7 +41,7 @@ export default function TestimonialsSelector() {
   // Get the appropriate testimonials component or use a default
   const TestimonialsComponent = testimonialsMap[location] || TestimonialsComingSoon;
 
-  return <TestimonialsComponent />;
+  return <TestimonialsComponent content={content} />;
 }
 
 

@@ -7,14 +7,15 @@ import About from "./ui/About";
 import Hero from "./ui/Hero";
 import OfficesTeam from "./ui/OfficesTeam";
 import OurStory from "./ui/OurStory";
+import type { AboutUsPageProps } from "./types";
 
-export default function MumbaiAboutPage() {
+export default function MumbaiAboutPage({ content }: AboutUsPageProps) {
 
   return (
     <div className="min-h-screen bg-white">
       {/* Hero Section */}
       <Hero
-        content={{
+        content={content?.hero || {
           eyebrow: "About Urban Cruise Mumbai",
           title: "Discover Mumbai with",
           titleHighlight: "Urban Cruise",
@@ -23,27 +24,27 @@ export default function MumbaiAboutPage() {
           backgroundImageAlt: "About Urban Cruise Mumbai",
         }}
       />
-      <About content={{
+      <About content={content?.about || {
         eyebrow: "Who we are",
         title: "Driven by comfort,",
         titleHighlight: "trusted by thousands",
       }} />
-      <OurStory content={{
+      <OurStory content={content?.story || {
         eyebrow: "Our story",
         title: "How Urban Cruise",
         titleHighlight: "began and grew",
       }} />
-      <OfficesTeam content={{
+      <OfficesTeam content={content?.officesTeam || {
         eyebrow: "Meet our team",
         title: "The people behind",
         titleHighlight: "Urban Cruise Mumbai",
       }} />
-      <OurTrustedPartner content={{
+      <OurTrustedPartner content={content?.partners || {
         eyebrow: "Our trusted partner",
         title: "Partnering with",
         titleHighlight: "the best in the industry",
       }} />
-      <DelhiVehicleRentalServiceInIndia content={{
+      <DelhiVehicleRentalServiceInIndia content={content?.network || {
         eyebrow: "Our Network",
         title: "INDIA",
         titleHighlight: "",

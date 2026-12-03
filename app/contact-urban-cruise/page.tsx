@@ -1,6 +1,7 @@
 import GlobalContactContent from "@/app/components/contact/GlobalContactPage";
 import PageJsonLd from "@/app/components/seo/PageJsonLd";
 import { getCmsSeoMetadata } from "@/lib/cms-seo-metadata";
+import { getContactContent } from "@/lib/cms";
 
 export async function generateMetadata() {
   return (
@@ -12,7 +13,9 @@ export async function generateMetadata() {
   );
 }
 
-export default function GlobalContactPage() {
+export default async function GlobalContactPage() {
+  const contact = await getContactContent("global");
+
   return (
     <>
       <PageJsonLd
@@ -20,7 +23,7 @@ export default function GlobalContactPage() {
         description="Contact Urban Cruise for vehicle rental bookings and travel support across India."
         path="/contact-urban-cruise"
       />
-      <GlobalContactContent />
+      <GlobalContactContent content={contact?.content} />
     </>
   );
 }
