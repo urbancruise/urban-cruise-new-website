@@ -24,7 +24,6 @@ const SERVICE_PATHS = [
   'bus-and-car-rental-for-local-travel',
   'bus-rental-for-local-travel-sightseeing-in-mumbai-mumbai-darshan-airport-transfer',
   'faqs',
-  'news-media',
   'blog',
   'about-us',
   'contact-us',

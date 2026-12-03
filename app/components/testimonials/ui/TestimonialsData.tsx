@@ -2,7 +2,7 @@ export const GREEN = "#03C35E";
 export const NAVY = "#142236";
 
 export interface Testimonial {
-  id: number;
+  id: number | string;
   name: string;
   location: string;
   category: string;

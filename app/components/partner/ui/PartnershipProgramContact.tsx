@@ -11,29 +11,34 @@ interface PartnershipProgramContactProps {
     title?: string;
     titleHighlight?: string;
     description?: string;
+    steps?: Array<{ title: string; description: string }>;
   };
 }
 
-const steps = [
+const defaultSteps = [
   {
     icon: FaUserPlus,
     title: "Vendor Registration",
-    text: "Register your business with Urban Cruise by sharing your company, contact and vehicle details.",
+    description:
+      "Register your business with Urban Cruise by sharing your company, contact and vehicle details.",
   },
   {
     icon: FaClipboardCheck,
     title: "Vehicle Audit",
-    text: "Our team inspects your vehicles for safety, condition and documentation before onboarding.",
+    description:
+      "Our team inspects your vehicles for safety, condition and documentation before onboarding.",
   },
   {
     icon: FaBus,
     title: "Vehicle Attachment",
-    text: "Once approved, your vehicles are attached to our platform and start receiving bookings.",
+    description:
+      "Once approved, your vehicles are attached to our platform and start receiving bookings.",
   },
   {
     icon: FaFileSignature,
     title: "Rates & Service Level Agreement",
-    text: "Agree on transparent rates and service terms, then start maximizing earnings from your vehicles.",
+    description:
+      "Agree on transparent rates and service terms, then start maximizing earnings from your vehicles.",
   },
 ];
 
@@ -46,6 +51,13 @@ export default function PartnershipProgramContact({
   const description =
     content?.description ||
     "From 1 city to 7 cities now, we are growing rapidly and need partners passionate about travelling, with an innate desire to change the bus rental landscape in India. Join us and maximize earnings from your vehicles.";
+  const steps =
+    content?.steps?.length
+      ? content.steps.map((step, index) => ({
+          ...defaultSteps[index % defaultSteps.length],
+          ...step,
+        }))
+      : defaultSteps;
 
   return (
     <section className="bg-white py-16 md:py-24">
@@ -64,7 +76,7 @@ export default function PartnershipProgramContact({
 
         {/* Flip cards */}
         <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {steps.map(({ icon: Icon, title, text }, i) => (
+          {steps.map(({ icon: Icon, title, description: stepDescription }, i) => (
             <div
               key={title}
               tabIndex={0}
@@ -90,7 +102,7 @@ export default function PartnershipProgramContact({
 
                   {/* mobile: no flip, so show description here */}
                   <p className="relative mt-2 text-sm leading-relaxed text-gray-600 md:hidden">
-                    {text}
+                    {stepDescription}
                   </p>
 
                   {/* desktop hint */}
@@ -112,7 +124,7 @@ export default function PartnershipProgramContact({
                     </p>
                     <h3 className="mt-1 text-xl font-bold">{title}</h3>
                     <p className="mt-3 text-sm leading-relaxed text-white/90">
-                      {text}
+                      {stepDescription}
                     </p>
                   </div>
 

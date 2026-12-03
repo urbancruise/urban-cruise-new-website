@@ -1,4 +1,4 @@
-/* eslint-disable react/no-unescaped-entities */
+
 // ============================================================
 // Delhi — FAQs Section
 // Accepts optional CMS content with static fallback.

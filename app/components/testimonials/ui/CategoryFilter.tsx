@@ -6,12 +6,14 @@ interface CategoryFilterProps {
   activeFilter: string;
   onChange: (id: string) => void;
   totalReviews: number;
+  categories?: Array<{ id: string; label: string }>;
 }
 
 export default function CategoryFilter({
   activeFilter,
   onChange,
   totalReviews,
+  categories: categoryOptions = categories,
 }: CategoryFilterProps) {
   return (
     <div className="mb-10">
@@ -25,7 +27,7 @@ export default function CategoryFilter({
         aria-label="Filter reviews by trip type"
         className="flex gap-3 overflow-x-auto pb-3 scrollbar-thin"
       >
-        {categories.map((category) => {
+        {categoryOptions.map((category) => {
           const active = activeFilter === category.id;
           return (
             <button

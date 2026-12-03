@@ -15,10 +15,48 @@ import {
   FaChevronRight,
 } from "react-icons/fa";
 
-const GREEN = "#03C35E";
-const ORANGE = "#F7941E";
+interface CmsPlaceImage {
+  url?: string;
+  src?: string;
+}
 
-const FALLBACK_DESTINATIONS = [
+interface CmsPlace {
+  tabSlug?: string;
+  tabLabel?: string;
+  placeName?: string;
+  tagline?: string;
+  description?: string;
+  duration?: string;
+  bestTime?: string;
+  bestFor?: string;
+  highlights?: string[];
+  images?: Array<string | CmsPlaceImage>;
+}
+
+interface PlaceToVisitContent {
+  eyebrow?: string;
+  title?: string;
+  titleHighlight?: string;
+  subtitle?: string;
+  description?: string;
+  tabsLabel?: string;
+  places?: CmsPlace[];
+}
+
+interface Destination {
+  place: string;
+  heading: string;
+  subHeading: string;
+  paragraph: string;
+  duration: string;
+  bestTime: string;
+  bestFor: string;
+  tourHighlights: string[];
+  images: Array<string | { src: string; alt: string }>;
+  alt: string;
+}
+
+const FALLBACK_DESTINATIONS: Destination[] = [
   {
     place: "darjeeling",
     heading: "Beautiful Darjeeling",
@@ -93,7 +131,7 @@ const FALLBACK_DESTINATIONS = [
   },
 ];
 
-const FALLBACK_FILTERS = [
+const FALLBACK_FILTERS: Array<{ value: string; label: string }> = [
   { value: "all", label: "All Places" },
   { value: "darjeeling", label: "Darjeeling" },
   { value: "rajasthan", label: "Rajasthan" },
@@ -101,7 +139,7 @@ const FALLBACK_FILTERS = [
 ];
 
 interface Props {
-  content?: any;
+  content?: PlaceToVisitContent;
 }
 
 function slugify(str: string): string {
@@ -276,7 +314,7 @@ function TourHighlights({ highlights }: { highlights: string[] }) {
   );
 }
 
-function CardContent({ destination }: { destination: any }) {
+function CardContent({ destination }: { destination: Destination }) {
   return (
     <motion.div
       initial={{ opacity: 0, x: 40 }}
@@ -322,7 +360,7 @@ function CardContent({ destination }: { destination: any }) {
   );
 }
 
-function TopHeader({ content }: { content?: any }) {
+function TopHeader({ content }: { content?: PlaceToVisitContent }) {
   const eyebrow = content?.eyebrow || "Discover Your Next Adventure";
   const title = content?.title || "EXPLORE.";
   const titleHighlight = content?.titleHighlight || "DREAM. DISCOVER.";
@@ -476,30 +514,31 @@ function SliderControls({
 }
 
 export default function PlaceToVisit({ content }: Props) {
-  const destinations =
+  const destinations: Destination[] =
     Array.isArray(content?.places) && content.places.length > 0
-      ? content.places.map((p: any) => ({
-          place: p.tabSlug || slugify(p.tabLabel || ""),
-          heading: p.placeName || "",
-          subHeading: p.tagline || "",
-          paragraph: p.description || "",
-          duration: p.duration || "",
-          bestTime: p.bestTime || "",
-          bestFor: p.bestFor || "",
-          tourHighlights: p.highlights || [],
-          images: (p.images || []).flatMap((img: any, index: number) => {
-            const src = typeof img === "string" ? img : img.url;
+      ? content.places.map((place) => ({
+          place: place.tabSlug || slugify(place.tabLabel || ""),
+          heading: place.placeName || "",
+          subHeading: place.tagline || "",
+          paragraph: place.description || "",
+          duration: place.duration || "",
+          bestTime: place.bestTime || "",
+          bestFor: place.bestFor || "",
+          tourHighlights: place.highlights || [],
+          images: (place.images || []).flatMap((image, index) => {
+            const src =
+              typeof image === "string" ? image : image.url || image.src;
             return src
               ? [{
                   src,
                   alt: getCmsImageAlt(
-                    img,
-                    `${p.placeName || "Destination"} image ${index + 1}`,
+                    image,
+                    `${place.placeName || "Destination"} image ${index + 1}`,
                   ),
                 }]
               : [];
           }),
-          alt: getCmsImageAlt(p, p.placeName || "Destination"),
+          alt: getCmsImageAlt(place, place.placeName || "Destination"),
         }))
       : FALLBACK_DESTINATIONS;
 
@@ -510,11 +549,20 @@ export default function PlaceToVisit({ content }: Props) {
           ...Array.from(
             new Map<string, { value: string; label: string }>(
               content.places
-                .filter((p: any) => p.tabSlug && p.tabLabel)
-                .map((p: any) => [
-                  p.tabSlug,
-                  { value: p.tabSlug, label: p.tabLabel },
-                ])
+                .filter(
+                  (
+                    place
+                  ): place is CmsPlace & {
+                    tabSlug: string;
+                    tabLabel: string;
+                  } => Boolean(place.tabSlug && place.tabLabel)
+                )
+                .map(
+                  (place): [string, { value: string; label: string }] => [
+                    place.tabSlug,
+                    { value: place.tabSlug, label: place.tabLabel },
+                  ]
+                )
             ).values()
           ),
         ]
@@ -527,7 +575,7 @@ export default function PlaceToVisit({ content }: Props) {
   const filteredDestinations =
     selectedPlace === "all"
       ? destinations
-      : destinations.filter((d: any) => d.place === selectedPlace);
+      : destinations.filter((destination) => destination.place === selectedPlace);
 
   const safeIndex =
     filteredDestinations.length === 0
@@ -537,10 +585,6 @@ export default function PlaceToVisit({ content }: Props) {
         : currentIndex;
 
   const destination = filteredDestinations[safeIndex];
-
-  useEffect(() => {
-    setCurrentIndex(0);
-  }, [selectedPlace]);
 
   const nextSlide = () => {
     if (filteredDestinations.length <= 1) return;

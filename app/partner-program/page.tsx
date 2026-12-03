@@ -1,5 +1,6 @@
 import GlobalPartnerPage from "@/app/components/partner/GlobalPartnerPage";
 import PageJsonLd from "@/app/components/seo/PageJsonLd";
+import { getPartnerContent } from "@/lib/cms";
 import { getCmsSeoMetadata } from "@/lib/cms-seo-metadata";
 
 export async function generateMetadata() {
@@ -12,7 +13,9 @@ export async function generateMetadata() {
   );
 }
 
-export default function GlobalPartnerProgramPage() {
+export default async function GlobalPartnerProgramPage() {
+  const partner = await getPartnerContent("global");
+
   return (
     <>
       <PageJsonLd
@@ -20,7 +23,7 @@ export default function GlobalPartnerProgramPage() {
         description="Build dependable travel and mobility solutions with Urban Cruise."
         path="/partner-program"
       />
-      <GlobalPartnerPage />
+      <GlobalPartnerPage content={partner?.content} />
     </>
   );
 }

@@ -34,9 +34,7 @@ export const serviceLinks: ServiceLink[] = [
 
 export const infoLinks: NavLink[] = [
   { href: "/faqs", label: "FAQ's" },
-  { href: "/news-media", label: "News & Media" },
   { href: "/blog", label: "Blog" },
-  { href: "/our-vehicles", label: "Our Vehicles" },
 ];
 
 export const vehicleLinks: VehicleCategory[] = [

@@ -55,7 +55,6 @@ export type SeoPageType =
   | "careers"
   | "contact"
   | "faqs"
-  | "news"
   | "partner"
   | "testimonials"
   | "vehicle"
@@ -171,11 +170,6 @@ const PAGE_COPY: Record<
     description:
       "Find answers about Urban Cruise vehicle rentals, bookings, drivers and travel services.",
   },
-  news: {
-    title: "Urban Cruise News & Media",
-    description:
-      "Read the latest news and media updates from Urban Cruise.",
-  },
   partner: {
     title: "Partner with Urban Cruise",
     description:
@@ -262,8 +256,6 @@ function getLocationPageDescription(
       return `Contact Urban Cruise for vehicle rental in ${city}. Get booking help, trip advice and a tailored quote from our travel support team.`;
     case "faqs":
       return `Find answers about vehicle rental in ${city}. Learn about bookings, vehicles, drivers, pricing and travel services from Urban Cruise.`;
-    case "news":
-      return `Read Urban Cruise news and media updates from ${city}, including company announcements, travel services and vehicle rental developments.`;
     case "partner":
       return `Partner with Urban Cruise in ${city} to expand vehicle rental opportunities and provide travellers with dependable transport solutions.`;
     case "testimonials":
@@ -289,8 +281,6 @@ function getLocationPageTitle(
       return `Contact Vehicle Rental in ${city} | Urban Cruise`;
     case "faqs":
       return `Vehicle Rental FAQs in ${city} | Urban Cruise`;
-    case "news":
-      return `Urban Cruise News & Media in ${city}`;
     case "partner":
       return `Vehicle Rental Partnership in ${city} | Urban Cruise`;
     case "testimonials":

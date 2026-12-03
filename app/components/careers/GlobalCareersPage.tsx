@@ -3,6 +3,7 @@ import Hero from "./ui/Hero";
 import HiringProcess from "./ui/HiringProcess";
 import Perks from "./ui/Perks";
 import WhyJoin from "./ui/WhyJoin";
+import DelhiVehicleRentalServiceInIndia from "../home/vehiclerentalserviceinindia/DelhiVehicleRentalServiceInIndia";
 
 export default function GlobalCareersPage() {
   return (
@@ -28,6 +29,16 @@ export default function GlobalCareersPage() {
           subtitle: "Working together to serve our customers",
           description:
             "We value the organisations and partners who help us deliver dependable travel services to customers.",
+        }}
+      />
+      <DelhiVehicleRentalServiceInIndia
+        content={{
+          eyebrow: "Our Network",
+          title: "INDIA",
+          titleHighlight: "",
+          subtitle: "",
+          description:
+            "We take pride in delivering comfortable rides, on-time service and memorable journeys for every customer.",
         }}
       />
     </div>

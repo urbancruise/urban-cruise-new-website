@@ -14,7 +14,6 @@ import {
   FaGraduationCap,
   FaHouse,
   FaLocationDot,
-  FaNewspaper,
   FaPenToSquare,
   FaPhone,
   FaPhoneVolume,
@@ -101,7 +100,6 @@ const vehicleLinks = [
 const infoLinks = [
   { label: "FAQ's", icon: FaCircleQuestion, href: "/faqs" },
   { label: "Blog", icon: FaPenToSquare, href: "/blog" },
-  { label: "News & Media", icon: FaNewspaper, href: "/news-media" },
   { label: "Privacy", icon: FaShieldHalved, href: "/privacy" },
   { label: "Terms & Conditions", icon: FaBook, href: "/terms-conditions" },
 ];

@@ -5,41 +5,47 @@ import Hero from "./ui/Hero";
 import ContactForm from "./ui/ContactForm";
 import DelhiVehicleRentalServiceInIndia from "../home/vehiclerentalserviceinindia/DelhiVehicleRentalServiceInIndia";
 import OurTrustedPartner from "../ourtrustedpartner/OurTrustedPartner";
+import {
+  mergeContactFormSection,
+  type ContactPageProps,
+} from "./types";
 
-export default function DelhiContactPage() {
+export default function DelhiContactPage({ content }: ContactPageProps) {
   return (
     <div className="min-h-screen bg-white">
       <Hero
-        content={{
+        content={mergeContactFormSection({
           eyebrow: "Contact Us",
           title: "Get in touch with",
           titleHighlight: "Urban Cruise Delhi",
           description:
             "Have questions or feedback? We'd love to hear from you!",
           backgroundImageAlt: "Contact Us at Urban Cruise Delhi",
-        }}
+        }, content?.hero)}
       />
-      <ContactForm content={{
-        eyebrow: "Contact Form",
-        title: "Reach out to",
-        titleHighlight: "Urban Cruise Delhi",
-      }} />
+      <ContactForm
+        content={mergeContactFormSection({
+          eyebrow: "Contact Form",
+          title: "Reach out to",
+          titleHighlight: "Urban Cruise Delhi",
+        }, content?.contactForm)}
+      />
       <OurTrustedPartner
-        content={{
+        content={mergeContactFormSection({
           eyebrow: "Our trusted partner",
           title: "Partnering with",
           titleHighlight: "the best in the industry",
-        }}
+        }, content?.partners)}
       />
       <DelhiVehicleRentalServiceInIndia
-        content={{
+        content={mergeContactFormSection({
           eyebrow: "Our Network",
           title: "INDIA",
           titleHighlight: "",
           subtitle: "",
           description:
             "We take pride in delivering comfortable rides, on-time service and memorable journeys for every customer.",
-        }}
+        }, content?.network)}
       />
     </div>
   );

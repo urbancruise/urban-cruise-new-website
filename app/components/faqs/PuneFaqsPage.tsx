@@ -156,7 +156,7 @@ export default function PuneFaqsPage() {
               </div>
             ) : (
               <div className="space-y-4">
-                {filteredFaqs.map((faq: any, index: number) => (
+                {filteredFaqs.map((faq, index) => (
                   <div
                     key={index}
                     className="bg-gray-50 rounded-xl overflow-hidden border border-gray-100 hover:shadow-md transition-all duration-300"
@@ -200,7 +200,7 @@ export default function PuneFaqsPage() {
               Still Have Questions?
             </h2>
             <p className="text-gray-600 text-lg max-w-2xl mx-auto mb-8">
-              Can't find what you're looking for? Our support team is here to help you.
+              Can&apos;t find what you&apos;re looking for? Our support team is here to help you.
             </p>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -219,7 +219,7 @@ export default function PuneFaqsPage() {
                 </div>
                 <h3 className="font-semibold text-[#0a1a0a] mb-2">Email Us</h3>
                 <p className="text-gray-500">pune@urbancruise.in</p>
-                <p className="text-sm text-gray-400">We'll respond within 24 hours</p>
+                <p className="text-sm text-gray-400">We&apos;ll respond within 24 hours</p>
               </div>
 
               <div className="bg-white p-6 rounded-xl shadow-sm hover:shadow-md transition-all duration-300">

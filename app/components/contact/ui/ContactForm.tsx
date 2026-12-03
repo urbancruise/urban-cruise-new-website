@@ -16,17 +16,21 @@ import type { ReactNode } from "react";
 
 // app/components/contact/ui/ContactForm.tsx
 
-type ContactFormContent = {
-  eyebrow: string;
-  title: string;
-  titleHighlight: string;
-};
-
 export interface ContactDetails {
   officeHeading?: string;
   phones: { label?: string; value: string }[];
   emails: { label: string; value: string }[];
   offices: { location?: string; address: string }[];
+}
+
+export interface ContactFormContent {
+  eyebrow?: string;
+  title?: string;
+  titleHighlight?: string;
+  officeHeading?: string;
+  phones?: ContactDetails["phones"];
+  emails?: ContactDetails["emails"];
+  offices?: ContactDetails["offices"];
 }
 
 const LOCATIONS = ["Delhi", "Mumbai", "Pune", "Gurgaon", "Noida"];
@@ -67,7 +71,9 @@ const field =
   "placeholder:text-gray-400 transition focus:border-[#03C35E] focus:outline-none " +
   "focus:ring-4 focus:ring-[#03C35E]/15";
 
-const DEFAULT_CONTENT: ContactFormContent = {
+const DEFAULT_CONTENT: Required<
+  Pick<ContactFormContent, "eyebrow" | "title" | "titleHighlight">
+> = {
   eyebrow: "Contact Form",
   title: "Reach out to",
   titleHighlight: "Urban Cruise",
@@ -99,19 +105,46 @@ const DEFAULT_CONTACT_DETAILS: ContactDetails = {
 };
 
 export default function ContactForm({
-  content = DEFAULT_CONTENT,
-  contactDetails = DEFAULT_CONTACT_DETAILS,
+  content,
+  contactDetails,
 }: {
   content?: ContactFormContent;
   contactDetails?: ContactDetails;
 }) {
   const [status, setStatus] = useState<Status>("idle");
+  const [submitError, setSubmitError] = useState("");
+  const eyebrow = content?.eyebrow?.trim() || DEFAULT_CONTENT.eyebrow;
+  const title = content?.title?.trim() || DEFAULT_CONTENT.title;
+  const titleHighlight =
+    content?.titleHighlight?.trim() || DEFAULT_CONTENT.titleHighlight;
+  const resolvedContactDetails: ContactDetails = {
+    officeHeading:
+      content?.officeHeading?.trim() ||
+      contactDetails?.officeHeading ||
+      DEFAULT_CONTACT_DETAILS.officeHeading,
+    phones:
+      content?.phones?.length
+        ? content.phones
+        : contactDetails?.phones ?? DEFAULT_CONTACT_DETAILS.phones,
+    emails:
+      content?.emails?.length
+        ? content.emails
+        : contactDetails?.emails ?? DEFAULT_CONTACT_DETAILS.emails,
+    offices:
+      content?.offices?.length
+        ? content.offices
+        : contactDetails?.offices ?? DEFAULT_CONTACT_DETAILS.offices,
+  };
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setStatus("loading");
+    setSubmitError("");
     const form = e.currentTarget;
-    const data = Object.fromEntries(new FormData(form));
+    const data = {
+      ...Object.fromEntries(new FormData(form)),
+      page_path: window.location.pathname,
+    };
 
     try {
       const res = await fetch("/api/contact", {
@@ -119,10 +152,25 @@ export default function ContactForm({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(data),
       });
-      if (!res.ok) throw new Error();
+      const result: unknown = await res.json().catch(() => null);
+      if (!res.ok) {
+        const message =
+          typeof result === "object" &&
+          result !== null &&
+          "error" in result &&
+          typeof result.error === "string"
+            ? result.error
+            : "Unable to send your message. Please try again.";
+        throw new Error(message);
+      }
       setStatus("success");
       form.reset();
-    } catch {
+    } catch (error) {
+      setSubmitError(
+        error instanceof Error
+          ? error.message
+          : "Unable to send your message. Please try again."
+      );
       setStatus("error");
     }
   }
@@ -133,11 +181,11 @@ export default function ContactForm({
         {/* Heading */}
         <div className="mx-auto mb-12 max-w-2xl text-center">
           <span className="inline-flex items-center gap-2 rounded-full bg-[#03C35E]/10 px-4 py-1.5 text-sm font-semibold text-[#03C35E]">
-            <FaBus /> {content.eyebrow}
+            <FaBus /> {eyebrow}
           </span>
           <h2 className="mt-4 text-3xl font-extrabold text-[#142236] md:text-5xl">
-            {content.title}{" "}
-            <span className="text-[#03C35E]">{content.titleHighlight}</span>
+            {title}{" "}
+            <span className="text-[#03C35E]">{titleHighlight}</span>
           </h2>
           <p className="mt-3 text-gray-500">
             Feel free to drop us a line below — our team replies quickly.
@@ -153,7 +201,7 @@ export default function ContactForm({
               </span>
               <div className="text-sm">
                 <p className="font-bold text-[#142236]">Call Us</p>
-                {contactDetails.phones.map(({ label, value }) => (
+                {resolvedContactDetails.phones.map(({ label, value }) => (
                   <a
                     key={`${label ?? ""}-${value}`}
                     href={`tel:${value.replace(/[^\d+]/g, "")}`}
@@ -172,7 +220,7 @@ export default function ContactForm({
               </span>
               <div className="text-sm">
                 <p className="font-bold text-[#142236]">Email Us</p>
-                {contactDetails.emails.map(({ label, value }) => (
+                {resolvedContactDetails.emails.map(({ label, value }) => (
                   <p key={`${label}-${value}`} className="text-gray-600">
                     {label}:{" "}
                     <a
@@ -189,10 +237,10 @@ export default function ContactForm({
             <div className="rounded-2xl bg-white p-6 text-[#142236] shadow-md ring-1 ring-black/5">
               <p className="mb-4 flex items-center gap-2 font-bold">
                 <FaMapMarkerAlt className="text-[#03C35E]" />{" "}
-                {contactDetails.officeHeading}
+                {resolvedContactDetails.officeHeading}
               </p>
               <ul className="space-y-4 text-sm text-gray-600">
-                {contactDetails.offices.map(({ location, address }) => (
+                {resolvedContactDetails.offices.map(({ location, address }) => (
                   <li
                     key={`${location ?? ""}-${address}`}
                     className="border-l-2 border-[#03C35E] pl-3 leading-6"
@@ -213,13 +261,13 @@ export default function ContactForm({
           <div className="rounded-3xl bg-white p-6 shadow-xl ring-1 ring-black/5 md:p-10 lg:col-span-3">
             <h3 className="text-2xl font-bold text-[#142236]">Send us a message</h3>
             <p className="mb-6 mt-1 text-sm text-gray-500">
-              Fill in the details and we'll get back to you shortly.
+              Fill in the details and we&apos;ll get back to you shortly.
             </p>
 
             <form onSubmit={handleSubmit} className="space-y-4">
               <div className="grid gap-4 md:grid-cols-2">
                 <IconField icon={<FaUser />}>
-                  <input name="name" placeholder="Your Name" required className={field} />
+                  <input name="name" placeholder="Your Name" required maxLength={120} className={field} />
                 </IconField>
                 <IconField icon={<FaPhoneAlt />}>
                   <input
@@ -227,6 +275,7 @@ export default function ContactForm({
                     type="tel"
                     placeholder="Phone Number"
                     required
+                    maxLength={20}
                     pattern="[0-9+\-\s]{10,15}"
                     className={field}
                   />
@@ -234,7 +283,7 @@ export default function ContactForm({
               </div>
 
               <IconField icon={<FaEnvelope />}>
-                <input name="email" type="email" placeholder="Your Email" required className={field} />
+                <input name="email" type="email" placeholder="Your Email" required maxLength={254} className={field} />
               </IconField>
 
               <div className="grid gap-4 md:grid-cols-2">
@@ -262,6 +311,7 @@ export default function ContactForm({
                   rows={5}
                   placeholder="Type your message here..."
                   required
+                  maxLength={5000}
                   className={field}
                 />
               </IconField>
@@ -277,12 +327,12 @@ export default function ContactForm({
 
               {status === "success" && (
                 <p className="text-sm font-medium text-[#03C35E]">
-                  Thanks! We'll get back to you shortly.
+                  Thanks! We&apos;ll get back to you shortly.
                 </p>
               )}
               {status === "error" && (
                 <p className="text-sm font-medium text-red-600">
-                  Something went wrong. Please try again.
+                  {submitError || "Unable to send your message. Please try again."}
                 </p>
               )}
             </form>

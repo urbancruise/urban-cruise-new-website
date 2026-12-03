@@ -1,5 +1,5 @@
-// app/components/vehicles/cars-suvs/delhi/ui/WhyChooseUrbanCruise.tsx
 "use client";
+
 import { getCmsImageAlt } from "@/app/lib/cms-image-alt";
 
 import Image from "next/image";
@@ -13,11 +13,6 @@ import {
   FaBan,
   FaCheckCircle,
 } from "react-icons/fa";
-
-const GREEN = "#03C35E";
-const DARK_GREEN = "#087F35";
-const ORANGE = "#F7941E";
-const DARK_ORANGE = "#E66F00";
 
 type Benefit = {
   number: string;
@@ -103,10 +98,26 @@ const FALLBACK_BENEFITS: Benefit[] = [
   },
 ];
 
-const BENEFIT_ICONS = [<FaCar />, <FaUserTie />, <FaHeadset />, <FaRupeeSign />, <FaBroom />, <FaBan />];
+const BENEFIT_ICONS = [FaCar, FaUserTie, FaHeadset, FaRupeeSign, FaBroom, FaBan];
+
+type BenefitContent = {
+  number?: string;
+  title?: string;
+  color?: string;
+  image?: string;
+  items?: string[];
+  description?: string[];
+};
 
 interface Props {
-  content?: any;
+  content?: {
+    eyebrow?: string;
+    title?: string;
+    titleHighlight?: string;
+    subtitle?: string;
+    description?: string;
+    benefits?: BenefitContent[];
+  };
 }
 
 function BenefitCard({ benefit, index }: { benefit: Benefit; index: number }) {
@@ -245,18 +256,22 @@ export default function WhyChooseUrbanCruise({ content }: Props) {
 
   const benefits: Benefit[] =
     Array.isArray(content?.benefits) && content.benefits.length > 0
-      ? content.benefits.map((b: any, i: number) => ({
-          number: b.number || String(i + 1).padStart(2, "0"),
-          title: b.title || "",
-          icon: BENEFIT_ICONS[i] || <FaCar />,
-          theme: (b.color === "orange" ? "orange" : "green") as "green" | "orange",
-          image:
-            b.image ||
-            FALLBACK_BENEFITS[i]?.image ||
-            "/images/whychooseicons/Widest range of vehicles.webp",
-          imageAlt: getCmsImageAlt(b, b.title || "Urban Cruise benefit"),
-          description: b.items || b.description || [],
-        }))
+      ? content.benefits.map((b, i) => {
+          const Icon = BENEFIT_ICONS[i] || FaCar;
+
+          return {
+            number: b.number || String(i + 1).padStart(2, "0"),
+            title: b.title || "",
+            icon: <Icon />,
+            theme: b.color === "orange" ? "orange" : "green",
+            image:
+              b.image ||
+              FALLBACK_BENEFITS[i]?.image ||
+              "/images/whychooseicons/Widest range of vehicles.webp",
+            imageAlt: getCmsImageAlt(b, b.title || "Urban Cruise benefit"),
+            description: b.items || b.description || [],
+          };
+        })
       : FALLBACK_BENEFITS;
 
   return (
