@@ -37,15 +37,6 @@ export interface VehicleForEveryBudgetProps {
 const DelhiVehicleForEveryBudget = dynamic<VehicleForEveryBudgetProps>(() =>
   import("./home/vehicleforeverybudget/DelhiVehicleForEveryBudget"), { loading: SectionSkeleton }
 );
-const GurugramVehicleForEveryBudget = dynamic<VehicleForEveryBudgetProps>(() =>
-  import("./home/vehicleforeverybudget/GurugramVehicleForEveryBudget"), { loading: SectionSkeleton }
-);
-const MumbaiVehicleForEveryBudget = dynamic<VehicleForEveryBudgetProps>(() =>
-  import("./home/vehicleforeverybudget/MumbaiVehicleForEveryBudget"), { loading: SectionSkeleton }
-);
-const PuneVehicleForEveryBudget = dynamic<VehicleForEveryBudgetProps>(() =>
-  import("./home/vehicleforeverybudget/PuneVehicleForEveryBudget"), { loading: SectionSkeleton }
-);
 const DefaultVehicleForEveryBudget = dynamic<VehicleForEveryBudgetProps>(() =>
   import("./home/vehicleforeverybudget/DefaultVehicleForEveryBudget"), { loading: SectionSkeleton }
 );
@@ -64,9 +55,9 @@ export default function VehicleForEveryBudgetSelector({
     React.ComponentType<VehicleForEveryBudgetProps>
   > = {
     delhi: DelhiVehicleForEveryBudget,
-    gurugram: GurugramVehicleForEveryBudget,
-    mumbai: MumbaiVehicleForEveryBudget,
-    pune: PuneVehicleForEveryBudget,
+    gurugram: DelhiVehicleForEveryBudget,
+    mumbai: DelhiVehicleForEveryBudget,
+    pune: DelhiVehicleForEveryBudget,
   };
 
   const Component = isGlobalRoute
