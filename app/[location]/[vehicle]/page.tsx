@@ -19,6 +19,8 @@ import { getCmsSeoMetadata } from "@/lib/cms-seo-metadata";
 import VehicleSelector from "@/app/components/VehicleSelector";
 import ServiceSelector from "@/app/components/ServiceSelector";
 import ManagedBlogDetailPage from "@/app/components/blog/ManagedBlogDetailPage";
+import CareerRolePage from "@/app/components/careers/ui/CareerRolePage";
+import { getCareerDepartmentBySlug } from "@/app/components/careers/ui/careerRoles";
 import JsonLd from "@/app/components/seo/JsonLd";
 import Breadcrumb from "@/app/components/seo/Breadcrumb";
 
@@ -176,6 +178,15 @@ export async function generateMetadata({
   const cmsMetadata = await getCmsSeoMetadata(path);
   if (cmsMetadata) return cmsMetadata;
 
+  const careerDepartment = getCareerDepartmentBySlug(vehicle);
+  if (careerDepartment) {
+    const cityName = formatLocationName(location);
+    return {
+      title: `${careerDepartment.pageTitle} Careers in ${cityName} | Urban Cruise`,
+      description: `${careerDepartment.description} Explore ${careerDepartment.pageTitle} career opportunities at Urban Cruise in ${cityName}.`,
+    };
+  }
+
   if (!VEHICLE_SLUG_TO_TYPE[vehicle] && !SERVICE_SLUG_TO_TYPE[vehicle]) {
     const title = vehicle
       .split("-")
@@ -231,6 +242,11 @@ export default async function DynamicPage({ params }: PageProps) {
   if (!valid) notFound();
 
   if (vehicle === "news-media") notFound();
+
+  const careerDepartment = getCareerDepartmentBySlug(vehicle);
+  if (careerDepartment) {
+    return <CareerRolePage department={careerDepartment} location={location} />;
+  }
 
   // 2. Resolve internal type
   const vehicleType = VEHICLE_SLUG_TO_TYPE[vehicle];

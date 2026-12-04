@@ -6,9 +6,12 @@ import {
   FaChevronRight,
   FaSearch,
 } from "react-icons/fa";
-import Hero from "./ui/Hero";
-import DelhiVehicleRentalServiceInIndia from "../home/vehiclerentalserviceinindia/DelhiVehicleRentalServiceInIndia";
-import OurTrustedPartner from "../ourtrustedpartner/OurTrustedPartner";
+import type { VehicleRentalServiceContent } from "@/app/components/VehicleRentalServiceInIndiaSelector";
+import type { TrustedPartnerContent } from "../../ourtrustedpartner/OurTrustedPartner";
+import type { HeroProps } from "./Hero";
+import Hero from "./Hero";
+import DelhiVehicleRentalServiceInIndia from "../../home/vehiclerentalserviceinindia/DelhiVehicleRentalServiceInIndia";
+import OurTrustedPartner from "../../ourtrustedpartner/OurTrustedPartner";
 
 export interface FaqItem {
   id: string;
@@ -22,11 +25,24 @@ export interface FaqCategory {
   label: string;
 }
 
+export interface FaqsPageCmsContent {
+  hero?: NonNullable<HeroProps["content"]>;
+  faqs?: {
+    categories: FaqCategory[];
+    items: FaqItem[];
+  };
+  partners?: TrustedPartnerContent;
+  network?: VehicleRentalServiceContent;
+}
+
 export interface FaqsPageContent {
   locationName: string;
   description: string;
   faqs: FaqItem[];
   categories: FaqCategory[];
+  hero?: FaqsPageCmsContent["hero"];
+  partners?: TrustedPartnerContent;
+  network?: VehicleRentalServiceContent;
 }
 
 export default function FaqsPageLayout({
@@ -34,6 +50,9 @@ export default function FaqsPageLayout({
   description,
   faqs,
   categories,
+  hero,
+  partners,
+  network,
 }: FaqsPageContent) {
   const [searchTerm, setSearchTerm] = useState("");
   const [activeCategory, setActiveCategory] = useState("all");
@@ -65,19 +84,19 @@ export default function FaqsPageLayout({
 
   const categoryLabel = (id: string) =>
     categories.find((category) => category.id === id)?.label ?? id;
+  const heroContent = {
+    eyebrow: `FAQs - ${locationName}`,
+    title: "Frequently Asked",
+    titleHighlight: "Questions",
+    description,
+    backgroundImageAlt: `Frequently asked questions about Urban Cruise in ${locationName}`,
+    vehiclesImageAlt: `Urban Cruise vehicles available for rent in ${locationName}`,
+    ...hero,
+  };
 
   return (
     <div className="min-h-screen bg-white">
-      <Hero
-        content={{
-          eyebrow: `FAQs - ${locationName}`,
-          title: "Frequently Asked",
-          titleHighlight: "Questions",
-          description,
-          backgroundImageAlt: `Frequently asked questions about Urban Cruise in ${locationName}`,
-          vehiclesImageAlt: `Urban Cruise vehicles available for rent in ${locationName}`,
-        }}
-      />
+      <Hero content={heroContent} />
 
       <section className="bg-white py-12 md:py-20">
         <div className="container mx-auto px-4">
@@ -143,7 +162,7 @@ export default function FaqsPageLayout({
               </div>
             ) : (
               <div className="mt-8 grid gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-12">
-                <ul className="space-y-1">
+                <ul className="faq-question-list max-h-[34rem] space-y-1 overflow-y-auto overscroll-contain pr-2 lg:max-h-[540px]">
                   {filteredFaqs.map((faq) => {
                     const active = faq.id === selected.id;
                     return (
@@ -153,14 +172,14 @@ export default function FaqsPageLayout({
                           aria-current={active ? "true" : undefined}
                           aria-controls="faq-answer-panel"
                           onClick={() => setSelectedId(faq.id)}
-                          className={`flex w-full items-center justify-between gap-4 rounded-xl border-l-4 px-4 py-4 text-left transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#03C35E] ${
+                          className={`flex w-full items-center justify-between gap-4 rounded-xl border-l-4 px-4 py-4 text-left transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#03C35E] lg:h-16 ${
                             active
                               ? "border-[#03C35E] bg-[#03C35E]/5 text-[#142236]"
                               : "border-transparent text-gray-600 hover:bg-gray-50 hover:text-[#142236]"
                           }`}
                         >
                           <span
-                            className={`text-base leading-snug ${
+                            className={`text-base leading-snug lg:line-clamp-2 ${
                               active ? "font-semibold" : "font-medium"
                             }`}
                           >
@@ -244,6 +263,7 @@ export default function FaqsPageLayout({
           eyebrow: "Our trusted partner",
           title: "Partnering with",
           titleHighlight: "the best in the industry",
+          ...partners,
         }}
       />
       <DelhiVehicleRentalServiceInIndia
@@ -254,10 +274,29 @@ export default function FaqsPageLayout({
           subtitle: "",
           description:
             "We take pride in delivering comfortable rides, on-time service and memorable journeys for every customer.",
+          ...network,
         }}
       />
 
       <style jsx global>{`
+        .faq-question-list {
+          scrollbar-color: #9ca3af transparent;
+          scrollbar-width: thin;
+        }
+
+        .faq-question-list::-webkit-scrollbar {
+          width: 5px;
+        }
+
+        .faq-question-list::-webkit-scrollbar-track {
+          background: transparent;
+        }
+
+        .faq-question-list::-webkit-scrollbar-thumb {
+          border-radius: 9999px;
+          background: #9ca3af;
+        }
+
         @keyframes faqfade {
           from {
             opacity: 0;

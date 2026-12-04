@@ -19,7 +19,7 @@ export default function GlobalCareersPage() {
         }}
       />
       <WhyJoin />
-      <Perks />
+      <Perks location="delhi" />
       <HiringProcess />
       <OurTrustedPartner
         content={{

@@ -29,6 +29,7 @@ export default function GurugramCareersPage() {
         }}
       />
       <Perks
+        location="gurugram"
         content={{
           eyebrow: "Perks & Benefits",
           title: "What we offer",

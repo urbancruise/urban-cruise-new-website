@@ -19,6 +19,7 @@ import type { AboutUsContent } from "@/app/components/about-us/types";
 import type { TestimonialsPageContent } from "@/app/components/testimonials/types";
 import type { PartnerPageContent } from "@/app/components/partner/types";
 import type { ContactPageContent } from "@/app/components/contact/types";
+import type { FaqsPageCmsContent } from "@/app/components/faqs/ui/FaqsPageLayout";
 import type { JsonLd } from "@/lib/schema";
 
 const CMS_URL = (process.env.CMS_API_URL || "http://localhost:5000").replace(
@@ -236,6 +237,28 @@ export async function getTestimonialsContent(citySlug: string) {
     {
       revalidate: 60,
       tags: ["testimonials", `testimonials:${citySlug}`],
+    }
+  );
+}
+
+// ============================================================
+// FAQS PAGE
+// ============================================================
+export interface FaqsResponse {
+  city: {
+    slug: string;
+    name: string;
+  };
+  content: FaqsPageCmsContent;
+  updatedAt: string;
+}
+
+export async function getFaqsContent(citySlug: string) {
+  return cmsFetch<FaqsResponse>(
+    `/api/public/faqs?city=${encodeURIComponent(citySlug)}`,
+    {
+      revalidate: 60,
+      tags: ["faqs", `faqs:${citySlug}`],
     }
   );
 }

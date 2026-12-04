@@ -1,6 +1,7 @@
 import FaqsPageLayout, {
   type FaqsPageContent,
-} from "./FaqsPageLayout";
+} from "./ui/FaqsPageLayout";
+import { getFaqsPageContent } from "./ui/getFaqsPageContent";
 
 const pageContent: FaqsPageContent = {
   locationName: "Delhi",
@@ -81,6 +82,7 @@ const pageContent: FaqsPageContent = {
   ],
 };
 
-export default function DelhiFaqsPage() {
-  return <FaqsPageLayout {...pageContent} />;
+export default async function DelhiFaqsPage() {
+  const content = await getFaqsPageContent("delhi", pageContent);
+  return <FaqsPageLayout {...content} />;
 }
