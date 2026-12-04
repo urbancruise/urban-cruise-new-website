@@ -4,7 +4,7 @@
 // through another legacy URL.
 // ============================================================
 export const legacyRedirects: Record<string, string> = {
-  "/faqs": "/delhi/faqs",
+  "/global/faqs": "/faqs",
   "/get-a-quotation-trip-information":
     "/delhi/get-a-quotation-route-infomation",
   "/get-a-quotation-route-infomation":
