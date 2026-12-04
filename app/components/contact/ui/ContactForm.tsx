@@ -1,6 +1,8 @@
 "use client";
 
 import { useState, FormEvent } from "react";
+import { usePathname } from "next/navigation";
+import { useLocation } from "@/app/context/LocationContext";
 import {
   FaBus,
   FaPhoneAlt,
@@ -33,7 +35,6 @@ export interface ContactFormContent {
   offices?: ContactDetails["offices"];
 }
 
-const LOCATIONS = ["Delhi", "Mumbai", "Pune", "Gurgaon", "Noida"];
 const SOURCES = ["Google Search", "Instagram", "Friend / Referral", "Facebook", "Others"];
 
 function IconField({
@@ -113,6 +114,21 @@ export default function ContactForm({
 }) {
   const [status, setStatus] = useState<Status>("idle");
   const [submitError, setSubmitError] = useState("");
+  const [locationSelection, setLocationSelection] = useState<{
+    routeSlug: string;
+    name: string;
+  } | null>(null);
+  const pathname = usePathname();
+  const { locationOptions } = useLocation();
+  const locations = locationOptions.filter((option) => !option.isGlobal);
+  const routeLocation = pathname?.split("/").filter(Boolean)[0];
+  const routeOption = locations.find(
+    (option) => option.slug === routeLocation
+  );
+  const selectedLocation =
+    locationSelection?.routeSlug === routeLocation
+      ? locationSelection.name
+      : routeOption?.name || "";
   const eyebrow = content?.eyebrow?.trim() || DEFAULT_CONTENT.eyebrow;
   const title = content?.title?.trim() || DEFAULT_CONTENT.title;
   const titleHighlight =
@@ -288,10 +304,23 @@ export default function ContactForm({
 
               <div className="grid gap-4 md:grid-cols-2">
                 <IconField icon={<FaMapMarkerAlt />} select>
-                  <select name="location" required defaultValue="" className={`${field} appearance-none`}>
+                  <select
+                    name="location"
+                    required
+                    value={selectedLocation}
+                    onChange={(event) =>
+                      setLocationSelection({
+                        routeSlug: routeLocation || "",
+                        name: event.target.value,
+                      })
+                    }
+                    className={`${field} appearance-none`}
+                  >
                     <option value="" disabled>Select Your Location</option>
-                    {LOCATIONS.map((l) => (
-                      <option key={l} value={l}>{l}</option>
+                    {locations.map((location) => (
+                      <option key={location.slug} value={location.name}>
+                        {location.name}
+                      </option>
                     ))}
                   </select>
                 </IconField>
