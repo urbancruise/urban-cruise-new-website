@@ -29,6 +29,7 @@ export default function PuneCareersPage() {
         }}
       />
       <Perks
+        location="pune"
         content={{
           eyebrow: "Perks & Benefits",
           title: "What we offer",

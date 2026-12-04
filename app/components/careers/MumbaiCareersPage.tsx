@@ -29,6 +29,7 @@ export default function MumbaiCareersPage() {
         }}
       />
       <Perks
+        location="mumbai"
         content={{
           eyebrow: "Perks & Benefits",
           title: "What we offer",
