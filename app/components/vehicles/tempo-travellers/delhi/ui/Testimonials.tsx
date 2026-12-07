@@ -8,18 +8,11 @@ import { motion, AnimatePresence } from "framer-motion";
 import {
   FaStar,
   FaMapMarkerAlt,
-  FaCar,
   FaChevronLeft,
   FaChevronRight,
 } from "react-icons/fa";
 import { extractYouTubeId } from "../../../../../lib/youtube";
 
-// COLORS
-const GREEN = "#087F35";
-const LIGHT_GREEN = "#03C35E";
-const ORANGE = "#F7941E";
-const DARK_ORANGE = "#E66F00";
-const NAVY = "#12233F";
 
 // ============================================================
 // TYPES
@@ -378,7 +371,7 @@ export default function Testimonials({ content }: TestimonialsProps) {
     }
 
     return cmsItems
-      .map((item: any, i: number): Testimonial | null => {
+      .map((item, i): Testimonial | null => {
         // Resolve YouTube ID from either videoId or youtubeUrl
         const videoId =
           item.videoId ||
@@ -409,16 +402,15 @@ export default function Testimonials({ content }: TestimonialsProps) {
   // ⭐ KEY FIX: Initialize activeIndex safely (0 if array length < 2)
   const [activeIndex, setActiveIndex] = useState(() => (total >= 2 ? 1 : 0));
   const [isAutoPlaying, setIsAutoPlaying] = useState(true);
-
-  // ⭐ Reset activeIndex whenever testimonials change (e.g., CMS data loads)
-  useEffect(() => {
-    if (total === 0) return;
+  const [previousTotal, setPreviousTotal] = useState(total);
+  if (total !== previousTotal) {
+    setPreviousTotal(total);
     setActiveIndex((prev) => {
       if (prev >= total) return 0;
       if (total >= 2 && prev === 0) return 1;
       return prev;
     });
-  }, [total]);
+  }
 
   // ============================================================
   // PREVIOUS / NEXT
@@ -637,7 +629,7 @@ export default function Testimonials({ content }: TestimonialsProps) {
               </button>
 
               <div className="flex items-center gap-1.5">
-                {testimonials.map((item: any, index: number) => (
+                {testimonials.map((item, index) => (
                   <button
                     key={item.id}
                     type="button"

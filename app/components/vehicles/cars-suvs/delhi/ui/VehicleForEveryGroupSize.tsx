@@ -3,6 +3,7 @@
 import { getCmsImageAlt } from "@/app/lib/cms-image-alt";
 import AboutParagraphs from "@/app/components/home/about/AboutParagraphs";
 
+import type { ReactNode } from "react";
 import Image from "next/image";
 import { useState, useEffect, useRef } from "react";
 import {
@@ -114,8 +115,45 @@ const FALLBACK_VEHICLES = [
   },
 ];
 
+interface CmsGroupVehicle {
+  type?: string;
+  name?: string;
+  detailsUrl?: string;
+  tagline?: string;
+  price?: string;
+  description?: string;
+  mainImage?: string;
+  gallery?: Array<string | { url: string; alt?: string; altText?: string }>;
+  features?: Array<{ label?: string; color?: string }>;
+}
+
 interface Props {
-  content?: any;
+  content?: {
+    eyebrow?: string;
+    title?: string;
+    titleHighlight?: string;
+    subtitle?: string;
+    description?: string;
+    vehicles?: CmsGroupVehicle[];
+  };
+}
+
+interface VehicleCardFeature {
+  label: string;
+  icon: ReactNode;
+  color: string;
+}
+
+interface VehicleCardContent {
+  type: string;
+  name: string;
+  detailsUrl?: string;
+  tagline: string;
+  price: string;
+  description: string;
+  mainImage: string;
+  gallery: GalleryImage[];
+  features: VehicleCardFeature[];
 }
 
 function CurvedShapeLogo({
@@ -303,7 +341,7 @@ function VehicleCard({
   vehicle,
   index,
 }: {
-  vehicle: any;
+  vehicle: VehicleCardContent;
   index: number;
 }) {
   return (
@@ -393,7 +431,7 @@ function VehicleCard({
       </div>
 
       <div className="mx-4 mt-3 grid grid-cols-5 overflow-hidden rounded-[17px] border border-[#E8E8E8] bg-white shadow-[0_5px_20px_rgba(0,0,0,0.06)] sm:mx-5 sm:mt-4">
-        {vehicle.features.map((feature: any, featureIndex: number) => (
+        {vehicle.features.map((feature, featureIndex) => (
           <motion.div
             key={feature.label}
             whileHover={{
@@ -477,9 +515,9 @@ export default function VehicleForEveryGroupSize({ content }: Props) {
     "Whether you're traveling solo, with family, or in a large group, Urban Cruise has the perfect vehicle to accommodate your party size with comfort and style.";
 
   // Map CMS vehicles to the shape this component expects
-  const vehicles =
+  const vehicles: VehicleCardContent[] =
     Array.isArray(content?.vehicles) && content.vehicles.length > 0
-      ? content.vehicles.map((v: any, i: number) => {
+      ? content.vehicles.map((v, i) => {
           const fallbackFeatureIcons = [
             <FaUser key="user" />,
             <FaSnowflake key="ac" />,
@@ -500,7 +538,7 @@ export default function VehicleForEveryGroupSize({ content }: Props) {
               "/images/vehicleforeverygroupsize/7.jpeg",
             mainImageAlt: getCmsImageAlt(v, v.name || "Vehicle"),
             gallery: Array.isArray(v.gallery)
-              ? v.gallery.map((g: any, galleryIndex: number) =>
+              ? v.gallery.map((g, galleryIndex) =>
                   typeof g === "string"
                     ? g
                     : {
@@ -513,7 +551,7 @@ export default function VehicleForEveryGroupSize({ content }: Props) {
                 )
               : FALLBACK_VEHICLES[i]?.gallery || [],
             features: Array.isArray(v.features)
-              ? v.features.map((f: any, fi: number) => ({
+              ? v.features.map((f, fi) => ({
                   label: f.label || "",
                   color: f.color || GREEN,
                   icon: fallbackFeatureIcons[fi] || <FaUser />,
@@ -562,7 +600,7 @@ export default function VehicleForEveryGroupSize({ content }: Props) {
         </motion.div>
 
         <div className="grid w-full grid-cols-1 gap-6 min-[430px]:gap-7 sm:grid-cols-2 sm:gap-6 md:gap-7 lg:grid-cols-2 lg:gap-8 xl:grid-cols-3 xl:gap-9 2xl:grid-cols-3 2xl:gap-10">
-          {vehicles.map((vehicle: any, index: number) => (
+          {vehicles.map((vehicle, index) => (
             <VehicleCard key={`${vehicle.name || "vehicle"}-${index}`} vehicle={vehicle} index={index} />
           ))}
         </div>
