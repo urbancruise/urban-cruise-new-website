@@ -272,7 +272,7 @@ export default function JobApplicationModal({
             >
               Submit Application
             </button>
-            <p className="mt-2 text-center text-xs leading-5 text-amber-800">
+            <p className="mt-2 text-center text-xs leading-5 text-[#029A4A]">
               Online application submission is not enabled yet. You can contact
               our {cityName} team through the{" "}
               <Link

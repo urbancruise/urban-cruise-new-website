@@ -5,12 +5,13 @@ import {
   FaCode,
   FaDatabase,
   FaLaptopCode,
-  FaLightbulb,
   FaPlug,
   FaPuzzlePiece,
   FaShieldAlt,
   FaUsers,
 } from "react-icons/fa";
+import type { IconType } from "react-icons";
+import type { CareerRoleIcon, CareerRolePageContent } from "../types";
 
 const itHighlights = [
   {
@@ -121,58 +122,109 @@ const itGrowthSteps = [
   },
 ];
 
-const itBenefits = [
-  {
-    icon: FaCode,
-    title: "Modern Tech",
-    subtitle: "Technology Environment",
-  },
-  {
-    icon: FaLightbulb,
-    title: "Innovation",
-    subtitle: "Problem Solving Culture",
-  },
-  {
-    icon: FaChartLine,
-    title: "High Growth",
-    subtitle: "Career Opportunities",
-  },
-  {
-    icon: FaUsers,
-    title: "Team Driven",
-    subtitle: "Collaborative Culture",
-  },
+const itBullets = [
+  "Develop and maintain modern web applications",
+  "Build scalable and user-friendly digital solutions",
+  "Work with APIs, databases and modern technologies",
+  "Solve technical problems and improve existing systems",
 ];
 
-export function ItCareerBenefits() {
-  return (
-    <section
-      aria-label="IT team benefits"
-      className="border-t-4 border-[#65C900] bg-gradient-to-b from-[#F0FFD9] to-white px-4 pb-10 pt-5 font-serif sm:px-6"
-    >
-      <div className="mx-auto grid max-w-6xl overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-[0_16px_40px_rgba(20,34,54,0.1)] sm:grid-cols-2 lg:grid-cols-4">
-        {itBenefits.map((item) => {
-          const Icon = item.icon;
+const IT_ICONS: Partial<Record<CareerRoleIcon, IconType>> = {
+  comments: FaCode,
+  target: FaPuzzlePiece,
+  heart: FaUsers,
+  chart: FaChartLine,
+  phone: FaCode,
+  search: FaCode,
+  document: FaCode,
+  refresh: FaCode,
+  trophy: FaCode,
+  handshake: FaUsers,
+  code: FaCode,
+  puzzle: FaPuzzlePiece,
+  database: FaDatabase,
+  bug: FaBug,
+  plug: FaPlug,
+  shield: FaShieldAlt,
+  users: FaUsers,
+};
 
-          return (
-            <div
-              key={item.title}
-              className="flex flex-col items-center border-b border-slate-200 px-5 py-6 text-center last:border-b-0 sm:border-r sm:last:border-r-0 lg:border-b-0"
-            >
-              <Icon size={20} aria-hidden className="text-[#65C900]" />
-              <h3 className="mt-4 font-serif text-lg text-[#142236]">
-                {item.title}
-              </h3>
-              <p className="mt-2 text-sm text-slate-500">{item.subtitle}</p>
-            </div>
-          );
-        })}
-      </div>
-    </section>
-  );
+function contentText(value: string | undefined, fallback: string) {
+  return value?.trim() || fallback;
 }
 
-export default function ItCareerSections() {
+function contentIcon(icon: CareerRoleIcon | undefined, fallback: IconType) {
+  return icon && Object.prototype.hasOwnProperty.call(IT_ICONS, icon)
+    ? IT_ICONS[icon] ?? fallback
+    : fallback;
+}
+
+export default function ItCareerSections({
+  content,
+}: {
+  content?: Pick<
+    CareerRolePageContent,
+    "role" | "responsibilities" | "qualities" | "growth"
+  >;
+}) {
+  const role = content?.role;
+  const roleParagraphs =
+    role?.paragraphs?.filter((item) => item.trim()).length
+      ? role.paragraphs.filter((item) => item.trim())
+      : [
+          "At Urban Cruise, our technology team builds and improves digital systems that support customers, operations and internal teams.",
+          "You will work on real-world problems, develop practical solutions and contribute to products that are used every day.",
+        ];
+  const roleBullets =
+    role?.bullets?.filter((item) => item.trim()).length
+      ? role.bullets.filter((item) => item.trim())
+      : itBullets;
+  const roleHighlights =
+    role?.highlights?.length
+      ? role.highlights.map((item, index) => {
+          const fallback = itHighlights[index % itHighlights.length];
+          return {
+            icon: contentIcon(item.icon, fallback.icon),
+            title: contentText(item.title, fallback.title),
+            description: contentText(item.description, fallback.description),
+          };
+        })
+      : itHighlights;
+  const responsibilities = content?.responsibilities;
+  const responsibilityItems =
+    responsibilities?.items?.length
+      ? responsibilities.items.map((item, index) => {
+          const fallback = itResponsibilities[index % itResponsibilities.length];
+          return {
+            icon: contentIcon(item.icon, fallback.icon),
+            title: contentText(item.title, fallback.title),
+            description: contentText(item.description, fallback.description),
+          };
+        })
+      : itResponsibilities;
+  const qualities = content?.qualities;
+  const qualityItems =
+    qualities?.items?.length
+      ? qualities.items.map((item, index) => {
+          const fallback = itQualities[index % itQualities.length];
+          return {
+            title: contentText(item.title, fallback.title),
+            description: contentText(item.description, fallback.description),
+          };
+        })
+      : itQualities;
+  const growth = content?.growth;
+  const growthSteps =
+    growth?.steps?.length
+      ? growth.steps.map((item, index) => {
+          const fallback = itGrowthSteps[index % itGrowthSteps.length];
+          return {
+            title: contentText(item.title, fallback.title),
+            description: contentText(item.description, fallback.description),
+          };
+        })
+      : itGrowthSteps;
+
   return (
     <>
       <section
@@ -181,36 +233,33 @@ export default function ItCareerSections() {
       >
         <div className="mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-2 lg:gap-14">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#65C900]">
-              The IT Role
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#03C35E]">
+              {contentText(role?.eyebrow, "The IT Role")}
             </p>
             <h2
               id="it-role-title"
               className="mt-4 max-w-xl font-serif text-3xl font-bold leading-tight text-[#142236] sm:text-4xl"
             >
-              Build technology that makes{" "}
-              <span className="text-[#65C900]">business happen.</span>
+              {contentText(role?.title, "Build technology that makes")}{" "}
+              <span className="text-[#03C35E]">
+                {contentText(role?.titleHighlight, "business happen.")}
+              </span>
             </h2>
-            <p className="mt-5 leading-7 text-slate-600">
-              At Urban Cruise, our technology team builds and improves digital
-              systems that support customers, operations and internal teams.
-            </p>
-            <p className="mt-4 leading-7 text-slate-600">
-              You will work on real-world problems, develop practical solutions
-              and contribute to products that are used every day.
-            </p>
+            {roleParagraphs.map((paragraph, index) => (
+              <p
+                key={`${index}-${paragraph}`}
+                className={`${index === 0 ? "mt-5" : "mt-4"} leading-7 text-slate-600`}
+              >
+                {paragraph}
+              </p>
+            ))}
             <ul className="mt-6 space-y-3">
-              {[
-                "Develop and maintain modern web applications",
-                "Build scalable and user-friendly digital solutions",
-                "Work with APIs, databases and modern technologies",
-                "Solve technical problems and improve existing systems",
-              ].map((point) => (
+              {roleBullets.map((point, index) => (
                 <li
-                  key={point}
+                  key={`${index}-${point}`}
                   className="flex items-center gap-3 text-sm text-[#142236]"
                 >
-                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#F0FFD9] text-[#65C900]">
+                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#F0F9E5] text-[#03C35E]">
                     <FaCheck size={11} aria-hidden />
                   </span>
                   {point}
@@ -221,31 +270,32 @@ export default function ItCareerSections() {
 
           <div className="rounded-3xl border border-slate-100 bg-white p-6 shadow-[0_20px_60px_rgba(20,34,54,0.12)] sm:p-9">
             <div className="flex items-center gap-4">
-              <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#F0FFD9] text-2xl text-[#65C900]">
+              <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#F0F9E5] text-2xl text-[#03C35E]">
                 <FaLaptopCode aria-hidden />
               </span>
               <h3 className="font-serif text-xl font-bold text-[#142236]">
-                What makes IT exciting?
+                {contentText(role?.highlightTitle, "What makes IT exciting?")}
               </h3>
             </div>
             <p className="mt-6 leading-7 text-[#142236]">
-              Technology is constantly changing. Every project gives you an
-              opportunity to learn something new, solve challenging problems
-              and build solutions that create real impact.
+              {contentText(
+                role?.highlightDescription,
+                "Technology is constantly changing. Every project gives you an opportunity to learn something new, solve challenging problems and build solutions that create real impact."
+              )}
             </p>
             <div className="mt-6 grid gap-3 sm:grid-cols-2">
-              {itHighlights.map((item) => {
+              {roleHighlights.map((item, index) => {
                 const Icon = item.icon;
 
                 return (
                   <div
-                    key={item.title}
+                    key={`${index}-${item.title}`}
                     className="rounded-xl border border-slate-200 p-4"
                   >
                     <Icon
                       size={18}
                       aria-hidden
-                      className="text-[#65C900]"
+                      className="text-[#03C35E]"
                     />
                     <h4 className="mt-3 font-serif text-sm font-semibold text-[#142236]">
                       {item.title}
@@ -263,34 +313,36 @@ export default function ItCareerSections() {
 
       <section
         aria-labelledby="it-responsibilities-title"
-        className="bg-[#F7FFF0] px-4 py-14 font-serif sm:px-6 md:py-20"
+        className="bg-[#F0F9E5] px-4 py-14 font-serif sm:px-6 md:py-20"
       >
         <div className="mx-auto max-w-6xl">
           <div className="mx-auto max-w-2xl text-center">
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#65C900]">
-              What You&apos;ll Do
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#03C35E]">
+              {contentText(responsibilities?.eyebrow, "What You’ll Do")}
             </p>
             <h2
               id="it-responsibilities-title"
               className="mt-3 font-serif text-3xl font-bold text-[#142236] sm:text-4xl"
             >
-              Build, Solve &amp; Improve
+              {contentText(responsibilities?.title, "Build, Solve & Improve")}
             </h2>
             <p className="mt-4 leading-7 text-slate-600">
-              Work on meaningful technology projects and contribute to
-              products that improve the way Urban Cruise operates.
+              {contentText(
+                responsibilities?.description,
+                "Work on meaningful technology projects and contribute to products that improve the way Urban Cruise operates."
+              )}
             </p>
           </div>
           <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {itResponsibilities.map((item) => {
+            {responsibilityItems.map((item, index) => {
               const Icon = item.icon;
 
               return (
                 <article
-                  key={item.title}
-                  className="rounded-2xl border border-slate-200 bg-white p-6 transition-colors hover:border-[#65C900]"
+                  key={`${index}-${item.title}`}
+                  className="rounded-2xl border border-slate-200 bg-white p-6 transition-colors hover:border-[#03C35E]"
                 >
-                  <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#F0FFD9] text-xl text-[#65C900]">
+                  <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#F0F9E5] text-xl text-[#03C35E]">
                     <Icon aria-hidden />
                   </span>
                   <h3 className="mt-4 font-serif text-lg font-bold text-[#142236]">
@@ -312,27 +364,32 @@ export default function ItCareerSections() {
       >
         <div className="mx-auto max-w-6xl">
           <div className="mx-auto max-w-3xl text-center">
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#65C900]">
-              What We Look For
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#03C35E]">
+              {contentText(qualities?.eyebrow, "What We Look For")}
             </p>
             <h2
               id="it-qualities-title"
               className="mt-3 font-serif text-3xl font-bold text-[#142236] sm:text-4xl"
             >
-              You Don&apos;t Need To Know Everything
+              {contentText(
+                qualities?.title,
+                "You Don’t Need To Know Everything"
+              )}
             </h2>
             <p className="mt-4 leading-7 text-slate-600">
-              Technology changes quickly. What matters is your curiosity,
-              problem-solving ability and willingness to keep learning.
+              {contentText(
+                qualities?.description,
+                "Technology changes quickly. What matters is your curiosity, problem-solving ability and willingness to keep learning."
+              )}
             </p>
           </div>
           <div className="mt-10 grid gap-4 md:grid-cols-2">
-            {itQualities.map((item, index) => (
+            {qualityItems.map((item, index) => (
               <article
                 key={item.title}
                 className="flex items-center gap-4 rounded-2xl border border-slate-200 p-5"
               >
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#F0FFD9] text-sm font-bold text-[#65C900]">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#F0F9E5] text-sm font-bold text-[#03C35E]">
                   {String(index + 1).padStart(2, "0")}
                 </span>
                 <div>
@@ -351,34 +408,36 @@ export default function ItCareerSections() {
 
       <section
         aria-labelledby="it-growth-title"
-        className="bg-[#F7FFF0] px-4 py-14 font-serif sm:px-6 md:py-20"
+        className="bg-[#F0F9E5] px-4 py-14 font-serif sm:px-6 md:py-20"
       >
         <div className="mx-auto max-w-6xl">
           <div className="mx-auto max-w-3xl text-center">
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#65C900]">
-              Career Growth
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#03C35E]">
+              {contentText(growth?.eyebrow, "Career Growth")}
             </p>
             <h2
               id="it-growth-title"
               className="mt-3 font-serif text-3xl font-bold text-[#142236] sm:text-4xl"
             >
-              Grow Your Technology Career
+              {contentText(growth?.title, "Grow Your Technology Career")}
             </h2>
             <p className="mt-4 leading-7 text-slate-600">
-              Start with strong fundamentals, take ownership of projects and
-              gradually move into technical and leadership opportunities.
+              {contentText(
+                growth?.description,
+                "Start with strong fundamentals, take ownership of projects and gradually move into technical and leadership opportunities."
+              )}
             </p>
           </div>
           <ol className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-            {itGrowthSteps.map((step, index) => (
+            {growthSteps.map((step, index) => (
               <li key={step.title} className="relative text-center">
-                {index < itGrowthSteps.length - 1 && (
+                {index < growthSteps.length - 1 && (
                   <span
                     aria-hidden
-                    className="pointer-events-none absolute left-1/2 top-7 hidden h-px w-[calc(100%+2rem)] bg-[#B7E88A] lg:block"
+                    className="pointer-events-none absolute left-1/2 top-7 hidden h-px w-[calc(100%+2rem)] bg-[#C2E8CF] lg:block"
                   />
                 )}
-                <span className="relative z-10 mx-auto flex h-14 w-14 items-center justify-center rounded-full border-4 border-white bg-[#65C900] font-serif text-lg font-bold text-[#142236] shadow-md shadow-lime-200">
+                <span className="relative z-10 mx-auto flex h-14 w-14 items-center justify-center rounded-full border-4 border-white bg-[#03C35E] font-serif text-lg font-bold text-[#142236] shadow-md shadow-[#03C35E]/20">
                   {String(index + 1).padStart(2, "0")}
                 </span>
                 <h3 className="mt-4 font-serif font-bold text-[#142236]">

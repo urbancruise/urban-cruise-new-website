@@ -5,6 +5,7 @@ import React from "react";
 import { useLocation } from "@/app/context/LocationContext";
 import dynamic from "next/dynamic";
 import SectionSkeleton from "@/app/components/shared/SectionSkeleton";
+import type { CareersPageContent } from "@/app/components/careers/types";
 
 // Lazy load careers components for better performance
 const DelhiCareersPage = dynamic(() => import("./careers/DelhiCareersPage"), { loading: SectionSkeleton });
@@ -21,11 +22,18 @@ function CareersComingSoon() {
   );
 }
 
-export default function CareersSelector() {
+export default function CareersSelector({
+  content,
+}: {
+  content?: CareersPageContent | null;
+}) {
   const { location } = useLocation();
 
   // Map locations to their respective careers components
-  const careersMap: Record<string, React.ComponentType> = {
+  const careersMap: Record<
+    string,
+    React.ComponentType<{ content?: CareersPageContent | null }>
+  > = {
     delhi: DelhiCareersPage,
     gurugram: GurugramCareersPage,
     mumbai: MumbaiCareersPage,
@@ -35,6 +43,6 @@ export default function CareersSelector() {
   // Get the appropriate careers component or use a default
   const CareersComponent = careersMap[location] || CareersComingSoon;
 
-  return <CareersComponent />;
+  return <CareersComponent content={content} />;
 }
 

@@ -20,6 +20,7 @@ import type { TestimonialsPageContent } from "@/app/components/testimonials/type
 import type { PartnerPageContent } from "@/app/components/partner/types";
 import type { ContactPageContent } from "@/app/components/contact/types";
 import type { FaqsPageCmsContent } from "@/app/components/faqs/ui/FaqsPageLayout";
+import type { CareersPageContent } from "@/app/components/careers/types";
 import type { JsonLd } from "@/lib/schema";
 
 const CMS_URL = (process.env.CMS_API_URL || "http://localhost:5000").replace(
@@ -215,6 +216,28 @@ export async function getAboutContent(citySlug: string) {
     {
       revalidate: 60,
       tags: ["about", `about:${citySlug}`],
+    }
+  );
+}
+
+// ============================================================
+// CAREERS PAGE
+// ============================================================
+export interface CareersResponse {
+  city: {
+    slug: string;
+    name: string;
+  };
+  content: CareersPageContent;
+  updatedAt: string;
+}
+
+export async function getCareersContent(citySlug: string) {
+  return cmsFetch<CareersResponse>(
+    `/api/public/careers?city=${encodeURIComponent(citySlug)}`,
+    {
+      revalidate: 60,
+      tags: ["careers", `careers:${citySlug}`],
     }
   );
 }

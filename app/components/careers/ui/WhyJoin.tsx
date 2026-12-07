@@ -1,40 +1,53 @@
 import Image from "next/image";
 import { FaBus, FaChartLine, FaLightbulb, FaRocket, FaUsers } from "react-icons/fa";
 import type { IconType } from "react-icons";
+import type {
+  CareerWhyJoinContent,
+  CareerWhyJoinIcon,
+  CareerWhyJoinItem,
+} from "../types";
 
-type Perk = { icon: IconType; title: string; text: string };
+type Perk = Required<Pick<CareerWhyJoinItem, "title" | "text">> & {
+  icon: IconType;
+};
 
 interface WhyJoinProps {
-  content?: {
-    eyebrow?: string;
-    title?: string;
-    titleHighlight?: string;
-    description?: string;
-  };
+  content?: CareerWhyJoinContent;
 }
 
-const perks: Perk[] = [
+const DEFAULT_PERKS: Array<Perk & { iconKey: CareerWhyJoinIcon }> = [
   {
     icon: FaChartLine,
+    iconKey: "growth",
     title: "Fast Growth",
     text: "Work with a rapidly growing travel and transportation company.",
   },
   {
     icon: FaLightbulb,
+    iconKey: "ideas",
     title: "Your Ideas Matter",
     text: "Bring your ideas to the table and help improve how India travels.",
   },
   {
     icon: FaRocket,
+    iconKey: "career",
     title: "Grow With Us",
     text: "Take ownership of your work and build skills that move your career forward.",
   },
   {
     icon: FaUsers,
+    iconKey: "team",
     title: "Great Team",
     text: "Collaborate with passionate people across technology, sales and operations.",
   },
 ];
+
+const PERK_ICONS: Record<CareerWhyJoinIcon, IconType> = {
+  growth: FaChartLine,
+  ideas: FaLightbulb,
+  career: FaRocket,
+  team: FaUsers,
+};
 
 function PerkItem({ perk, side }: { perk: Perk; side: "left" | "right" }) {
   const Icon = perk.icon;
@@ -70,6 +83,21 @@ export default function WhyJoin({ content }: WhyJoinProps) {
   const description =
     content?.description ||
     "Urban Cruise started with a simple idea: travel should be safe, clean and on time. Our drivers, coordinators and support staff make that happen every day, and we treat them like the backbone of the company.";
+  const image = content?.image?.trim();
+  const imageAlt =
+    content?.imageAlt?.trim() || "Urban Cruise team standing beside a bus";
+  const perks =
+    content?.items?.length
+      ? content.items.map((item, index) => {
+          const fallback = DEFAULT_PERKS[index % DEFAULT_PERKS.length];
+          return {
+            icon: item.icon ? PERK_ICONS[item.icon] : fallback.icon,
+            title: item.title?.trim() || fallback.title,
+            text: item.text?.trim() || fallback.text,
+          };
+        })
+      : DEFAULT_PERKS;
+  const splitIndex = Math.ceil(perks.length / 2);
 
   return (
     <section
@@ -100,8 +128,9 @@ export default function WhyJoin({ content }: WhyJoinProps) {
         <div className="mt-14 grid items-center gap-10 lg:grid-cols-[1fr_auto_1fr] lg:gap-12">
           {/* Left perks */}
           <div className="order-2 space-y-8 lg:order-1 lg:space-y-14">
-            <PerkItem perk={perks[0]} side="left" />
-            <PerkItem perk={perks[1]} side="left" />
+            {perks.slice(0, splitIndex).map((perk, index) => (
+              <PerkItem key={`${perk.title}-${index}`} perk={perk} side="left" />
+            ))}
           </div>
 
           {/* Center image */}
@@ -113,20 +142,27 @@ export default function WhyJoin({ content }: WhyJoinProps) {
               <div className="absolute inset-4 rounded-full border-[6px] border-[#03C35E]" />
               {/* image */}
               <div className="relative h-[calc(100%-3.5rem)] w-[calc(100%-3.5rem)] overflow-hidden rounded-full shadow-2xl">
-                <Image
-                  src="/images/careers/team.jpg"
-                  alt="Urban Cruise team standing beside a bus"
-                  fill
-                  className="object-cover"
-                />
+                {image && (
+                  <Image
+                    src={image}
+                    alt={imageAlt}
+                    fill
+                    className="object-cover"
+                  />
+                )}
               </div>
             </div>
           </div>
 
           {/* Right perks */}
           <div className="order-3 space-y-8 lg:space-y-14">
-            <PerkItem perk={perks[2]} side="right" />
-            <PerkItem perk={perks[3]} side="right" />
+            {perks.slice(splitIndex).map((perk, index) => (
+              <PerkItem
+                key={`${perk.title}-${index + splitIndex}`}
+                perk={perk}
+                side="right"
+              />
+            ))}
           </div>
         </div>
       </div>

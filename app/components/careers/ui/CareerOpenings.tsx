@@ -11,12 +11,18 @@ interface CareerOpeningsProps {
   openings: readonly CareerOpening[];
   location: string;
   showLocation?: boolean;
+  sectionContent?: {
+    eyebrow?: string;
+    title?: string;
+    applyLabel?: string;
+  };
 }
 
 export default function CareerOpenings({
   openings,
   location,
   showLocation = false,
+  sectionContent,
 }: CareerOpeningsProps) {
   const [selectedOpening, setSelectedOpening] =
     useState<CareerOpening | null>(null);
@@ -31,14 +37,14 @@ export default function CareerOpenings({
       >
         <div className="mx-auto max-w-5xl">
           <div className="text-center">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#D99A00]">
-              Hiring Now
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#03C35E]">
+              {sectionContent?.eyebrow?.trim() || "Hiring Now"}
             </p>
             <h2
               id="current-job-openings-title"
               className="mt-3 text-3xl font-bold text-[#142236] sm:text-4xl"
             >
-              Current Job Openings
+              {sectionContent?.title?.trim() || "Current Job Openings"}
             </h2>
           </div>
 
@@ -61,7 +67,7 @@ export default function CareerOpenings({
                 {showLocation && (
                   <div className="mt-3 flex items-center gap-2 text-xs text-[#142236]">
                     <span className="font-medium uppercase">Location:</span>
-                    <span className="inline-flex items-center gap-1 rounded-full bg-lime-100 px-2 py-1 font-semibold text-[#527400]">
+                    <span className="inline-flex items-center gap-1 rounded-full bg-[#EAFBF1] px-2 py-1 font-semibold text-[#029A4A]">
                       <FaMapMarkerAlt aria-hidden />
                       {cityName}
                     </span>
@@ -72,7 +78,7 @@ export default function CareerOpenings({
                   <span className="font-medium uppercase">
                     No. of positions:
                   </span>
-                  <span className="rounded-md bg-amber-100 px-2.5 py-1 font-bold">
+                  <span className="rounded-md bg-[#EAFBF1] px-2.5 py-1 font-bold">
                     {opening.positions}
                   </span>
                 </div>
@@ -98,9 +104,10 @@ export default function CareerOpenings({
                 <button
                   type="button"
                   onClick={() => setSelectedOpening(opening)}
-                  className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#03C35E] px-4 py-3 text-sm font-semibold text-[#142236] transition-colors hover:bg-[#02ad53]"
+                  className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#03C35E] px-4 py-3 text-sm font-semibold text-[#142236] transition-colors hover:bg-[#029A4A]"
                 >
-                  Apply Now <span aria-hidden>→</span>
+                  {sectionContent?.applyLabel?.trim() || "Apply Now"}{" "}
+                  <span aria-hidden>→</span>
                 </button>
               </article>
             ))}

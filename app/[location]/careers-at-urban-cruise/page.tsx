@@ -5,6 +5,7 @@ import CareersSelector from "@/app/components/CareersSelector";
 import { createLocationMetadata } from "@/lib/seo";
 import { getCmsSeoMetadata } from "@/lib/cms-seo-metadata";
 import PageJsonLd from "@/app/components/seo/PageJsonLd";
+import { getCareersContent } from "@/lib/cms";
 
 interface CareersPageProps {
   params: Promise<{ location: string }>;
@@ -24,6 +25,7 @@ export default async function CareersPage({ params }: CareersPageProps) {
 
   const valid = await isValidLocationAsync(location);
   if (!valid) notFound();
+  const careers = await getCareersContent(location);
 
   return (
     <>
@@ -32,7 +34,7 @@ export default async function CareersPage({ params }: CareersPageProps) {
         description={`Explore careers and join the Urban Cruise team in ${location}.`}
         path={`/${location}/careers-at-urban-cruise`}
       />
-      <CareersSelector />
+      <CareersSelector content={careers?.content} />
     </>
   );
 }
