@@ -9,55 +9,92 @@ import {
   FaFileSignature,
   FaRocket,
 } from "react-icons/fa";
+import type { IconType } from "react-icons";
+import type {
+  HiringProcessContent,
+  HiringProcessIcon,
+} from "../types";
 
 interface HiringProcessProps {
-  content?: {
-    eyebrow?: string;
-    title?: string;
-    titleHighlight?: string;
-    description?: string;
-  };
+  content?: HiringProcessContent;
 }
 
-const steps = [
+const DEFAULT_STEPS: Array<{
+  icon: IconType;
+  iconKey: HiringProcessIcon;
+  title: string;
+  text: string;
+}> = [
   {
     icon: FaPaperPlane,
+    iconKey: "apply",
     title: "Apply",
     text: "Fill the form below or send your resume on WhatsApp.",
   },
   {
     icon: FaPhoneAlt,
+    iconKey: "screening",
     title: "Screening call",
     text: "A 10-minute call to understand your experience and expectations.",
   },
   {
     icon: FaUserTie,
+    iconKey: "interview",
     title: "Interview",
     text: "Meet the team. Drivers also do a short road test.",
   },
   {
     icon: FaFileSignature,
+    iconKey: "offer",
     title: "Offer",
     text: "We share salary and joining details within 2 days.",
   },
   {
     icon: FaRocket,
+    iconKey: "onboarding",
     title: "Onboarding",
     text: "Documents, uniform and training in your first week.",
   },
 ];
 
+const STEP_ICONS: Record<HiringProcessIcon, IconType> = {
+  apply: FaPaperPlane,
+  screening: FaPhoneAlt,
+  interview: FaUserTie,
+  offer: FaFileSignature,
+  onboarding: FaRocket,
+};
+
 export default function HiringProcess({ content }: HiringProcessProps) {
   const [active, setActive] = useState(0);
-  const current = steps[active];
+  const steps =
+    content?.steps?.length
+      ? content.steps.map((step, index) => {
+          const fallback = DEFAULT_STEPS[index];
+          const iconKey =
+            step.icon && STEP_ICONS[step.icon] ? step.icon : fallback?.iconKey;
+          return {
+            icon: iconKey ? STEP_ICONS[iconKey] : FaRocket,
+            title: step.title?.trim() || fallback?.title || `Step ${index + 1}`,
+            text: step.text?.trim() || fallback?.text || "",
+          };
+        })
+      : DEFAULT_STEPS;
+  const current = steps[Math.min(active, steps.length - 1)];
   const CurrentIcon = current.icon;
   const isLast = active === steps.length - 1;
-  const progress = (active / (steps.length - 1)) * 100;
+  const progress =
+    steps.length < 2 ? 100 : (active / (steps.length - 1)) * 100;
   const eyebrow = content?.eyebrow || "Hiring Process";
   const title = content?.title || "How hiring";
   const titleHighlight = content?.titleHighlight || "works";
   const description =
     content?.description || "Most people hear back within 3 working days.";
+  const stepLabel = content?.stepLabel?.trim() || "Step";
+  const stepOfLabel = content?.stepOfLabel?.trim() || "of";
+  const previousLabel = content?.previousLabel?.trim() || "Previous";
+  const nextStepLabel = content?.nextStepLabel?.trim() || "Next step";
+  const startOverLabel = content?.startOverLabel?.trim() || "Start over";
 
   return (
     <section className="bg-white py-16 md:py-24">
@@ -92,12 +129,12 @@ export default function HiringProcess({ content }: HiringProcessProps) {
               const done = i < active;
               const isActive = i === active;
               return (
-                <li key={title} className="flex w-12 flex-col items-center sm:w-24">
+                <li key={`${title}-${i}`} className="flex w-12 flex-col items-center sm:w-24">
                   <button
                     type="button"
                     role="tab"
                     aria-selected={isActive}
-                    aria-label={`Step ${i + 1}: ${title}`}
+                    aria-label={`${stepLabel} ${i + 1}: ${title}`}
                     onClick={() => setActive(i)}
                     className={`flex h-12 w-12 items-center justify-center rounded-full text-lg font-bold ring-8 ring-white transition-all duration-300 ${
                       isActive
@@ -152,7 +189,7 @@ export default function HiringProcess({ content }: HiringProcessProps) {
 
             <div className="max-w-lg">
               <p className="text-xs font-semibold uppercase tracking-[0.25em] text-[#03C35E]">
-                Step {String(active + 1).padStart(2, "0")} of {String(steps.length).padStart(2, "0")}
+                {stepLabel} {String(active + 1).padStart(2, "0")} {stepOfLabel} {String(steps.length).padStart(2, "0")}
               </p>
               <h3 className="mt-2 text-3xl font-bold text-[#142236] sm:text-4xl">
                 {current.title}
@@ -169,7 +206,7 @@ export default function HiringProcess({ content }: HiringProcessProps) {
               disabled={active === 0}
               className="inline-flex items-center gap-2 rounded-full border border-gray-300 px-5 py-2.5 text-sm font-semibold text-[#142236] transition hover:border-[#03C35E] hover:text-[#03C35E] disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-gray-300 disabled:hover:text-[#142236]"
             >
-              <span aria-hidden>←</span> Previous
+              <span aria-hidden>←</span> {previousLabel}
             </button>
 
             <button
@@ -177,7 +214,7 @@ export default function HiringProcess({ content }: HiringProcessProps) {
               onClick={() => setActive(isLast ? 0 : active + 1)}
               className="group inline-flex items-center gap-3 rounded-full bg-[#03C35E] py-2.5 pl-6 pr-2.5 text-sm font-semibold text-white transition hover:bg-[#142236]"
             >
-              {isLast ? "Start over" : "Next step"}
+              {isLast ? startOverLabel : nextStepLabel}
               <span
                 aria-hidden
                 className="flex h-8 w-8 items-center justify-center rounded-full bg-white text-[#03C35E] transition-all group-hover:rotate-45"

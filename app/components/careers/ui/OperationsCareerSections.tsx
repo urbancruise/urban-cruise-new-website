@@ -9,6 +9,8 @@ import {
   FaRoute,
   FaUsers,
 } from "react-icons/fa";
+import type { IconType } from "react-icons";
+import type { CareerRoleIcon, CareerRolePageContent } from "../types";
 
 const operationsHighlights = [
   {
@@ -118,7 +120,101 @@ const operationsGrowthSteps = [
   },
 ];
 
-export default function OperationsCareerSections() {
+const OPERATIONS_ICONS: Partial<Record<CareerRoleIcon, IconType>> = {
+  bus: FaBus,
+  calendar: FaCalendarCheck,
+  chart: FaChartLine,
+  check: FaClipboardCheck,
+  headset: FaHeadset,
+  bulb: FaLightbulb,
+  route: FaRoute,
+  users: FaUsers,
+};
+
+function contentText(value: string | undefined, fallback: string) {
+  return value?.trim() || fallback;
+}
+
+function contentIcon(icon: CareerRoleIcon | undefined, fallback: IconType) {
+  return icon && Object.prototype.hasOwnProperty.call(OPERATIONS_ICONS, icon)
+    ? OPERATIONS_ICONS[icon] ?? fallback
+    : fallback;
+}
+
+export default function OperationsCareerSections({
+  content,
+}: {
+  content?: Pick<
+    CareerRolePageContent,
+    "role" | "responsibilities" | "qualities" | "growth"
+  >;
+}) {
+  const role = content?.role;
+  const paragraphs =
+    role?.paragraphs?.filter((item) => item.trim()).length
+      ? role.paragraphs.filter((item) => item.trim())
+      : [
+          "At Urban Cruise, Operations is where planning meets execution. You will help coordinate trips, manage schedules, work with vendors and drivers, and ensure every journey is delivered smoothly.",
+          "You will work closely with internal teams, customers and operational partners to solve problems quickly and keep every trip on track.",
+        ];
+  const bullets =
+    role?.bullets?.filter((item) => item.trim()).length
+      ? role.bullets.filter((item) => item.trim())
+      : [
+          "Coordinate daily trips and travel operations.",
+          "Manage vehicle, driver and vendor coordination.",
+          "Monitor trip schedules and operational requirements.",
+          "Handle customer and team coordination.",
+          "Resolve operational issues quickly and effectively.",
+        ];
+  const highlights =
+    role?.highlights?.length
+      ? role.highlights.map((item, index) => {
+          const fallback = operationsHighlights[index % operationsHighlights.length];
+          return {
+            icon: contentIcon(item.icon, fallback.icon),
+            title: contentText(item.title, fallback.title),
+            description: contentText(item.description, fallback.description),
+          };
+        })
+      : operationsHighlights;
+  const responsibilities = content?.responsibilities;
+  const responsibilityItems =
+    responsibilities?.items?.length
+      ? responsibilities.items.map((item, index) => {
+          const fallback =
+            operationsResponsibilities[index % operationsResponsibilities.length];
+          return {
+            icon: contentIcon(item.icon, fallback.icon),
+            title: contentText(item.title, fallback.title),
+            description: contentText(item.description, fallback.description),
+          };
+        })
+      : operationsResponsibilities;
+  const qualities = content?.qualities;
+  const qualityItems =
+    qualities?.items?.length
+      ? qualities.items.map((item, index) => {
+          const fallback = operationsQualities[index % operationsQualities.length];
+          return {
+            title: contentText(item.title, fallback.title),
+            description: contentText(item.description, fallback.description),
+          };
+        })
+      : operationsQualities;
+  const growth = content?.growth;
+  const growthSteps =
+    growth?.steps?.length
+      ? growth.steps.map((item, index) => {
+          const fallback =
+            operationsGrowthSteps[index % operationsGrowthSteps.length];
+          return {
+            title: contentText(item.title, fallback.title),
+            description: contentText(item.description, fallback.description),
+          };
+        })
+      : operationsGrowthSteps;
+
   return (
     <>
       <section
@@ -127,43 +223,38 @@ export default function OperationsCareerSections() {
       >
         <div className="mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-2 lg:gap-14">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#65C900]">
-              The Operations Role
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#03C35E]">
+              {contentText(role?.eyebrow, "The Operations Role")}
             </p>
             <h2
               id="operations-role-title"
               className="mt-4 max-w-xl font-serif text-3xl font-bold leading-tight text-[#142236] sm:text-4xl"
             >
-              <span className="text-red-500">Turn every plan into a </span>
-              <span className="text-[#65C900]">smooth journey.</span>
+              <span className="text-red-500">
+                {contentText(role?.title, "Turn every plan into a")}
+              </span>{" "}
+              <span className="text-[#03C35E]">
+                {contentText(role?.titleHighlight, "smooth journey.")}
+              </span>
             </h2>
-            <p className="mt-5 leading-7 text-slate-600">
-              At Urban Cruise, Operations is where planning meets execution.
-              You will help coordinate trips, manage schedules, work with
-              vendors and drivers, and ensure every journey is delivered
-              smoothly.
-            </p>
-            <p className="mt-4 leading-7 text-slate-600">
-              You will work closely with internal teams, customers and
-              operational partners to solve problems quickly and keep every
-              trip on track.
-            </p>
+            {paragraphs.map((paragraph, index) => (
+              <p
+                key={`${index}-${paragraph}`}
+                className={`${index === 0 ? "mt-5" : "mt-4"} leading-7 text-slate-600`}
+              >
+                {paragraph}
+              </p>
+            ))}
             <ul className="mt-6 space-y-3">
-              {[
-                "Coordinate daily trips and travel operations.",
-                "Manage vehicle, driver and vendor coordination.",
-                "Monitor trip schedules and operational requirements.",
-                "Handle customer and team coordination.",
-                "Resolve operational issues quickly and effectively.",
-              ].map((point) => (
+              {bullets.map((point, index) => (
                 <li
-                  key={point}
+                  key={`${index}-${point}`}
                   className="flex items-center gap-3 text-sm text-[#142236]"
                 >
                   <FaCheck
                     size={14}
                     aria-hidden
-                    className="shrink-0 text-[#65C900]"
+                    className="shrink-0 text-[#03C35E]"
                   />
                   {point}
                 </li>
@@ -171,28 +262,32 @@ export default function OperationsCareerSections() {
             </ul>
           </div>
 
-          <div className="rounded-3xl border border-[#E6EDDF] bg-[#F7FAF5] p-6 sm:p-8">
+          <div className="rounded-3xl border border-[#DCEFE2] bg-[#F0F9E5] p-6 sm:p-8">
             <h3 className="font-serif text-xl font-bold text-[#142236]">
-              What makes Operations exciting?
+              {contentText(
+                role?.highlightTitle,
+                "What makes Operations exciting?"
+              )}
             </h3>
             <p className="mt-3 leading-7 text-slate-600">
-              Every day brings a new challenge. You will coordinate people,
-              vehicles and schedules while learning how a travel business
-              operates behind the scenes.
+              {contentText(
+                role?.highlightDescription,
+                "Every day brings a new challenge. You will coordinate people, vehicles and schedules while learning how a travel business operates behind the scenes."
+              )}
             </p>
             <div className="mt-5 grid gap-3 sm:grid-cols-2">
-              {operationsHighlights.map((item) => {
+              {highlights.map((item, index) => {
                 const Icon = item.icon;
 
                 return (
                   <div
-                    key={item.title}
+                    key={`${index}-${item.title}`}
                     className="rounded-xl border border-slate-200 bg-white p-4"
                   >
                     <Icon
                       size={18}
                       aria-hidden
-                      className="text-[#65C900]"
+                      className="text-[#03C35E]"
                     />
                     <h4 className="mt-3 font-serif text-sm font-semibold text-[#142236]">
                       {item.title}
@@ -210,34 +305,42 @@ export default function OperationsCareerSections() {
 
       <section
         aria-labelledby="operations-responsibilities-title"
-        className="bg-[#F7FAF5] px-4 py-14 font-serif sm:px-6 md:py-20"
+        className="bg-[#F0F9E5] px-4 py-14 font-serif sm:px-6 md:py-20"
       >
         <div className="mx-auto max-w-6xl">
           <div className="mx-auto max-w-3xl text-center">
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#65C900]">
-              What You Will Do
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#03C35E]">
+              {contentText(
+                responsibilities?.eyebrow,
+                "What You Will Do"
+              )}
             </p>
             <h2
               id="operations-responsibilities-title"
               className="mt-3 font-serif text-3xl font-bold text-[#142236] sm:text-4xl"
             >
-              Make every detail work together.
+              {contentText(
+                responsibilities?.title,
+                "Make every detail work together."
+              )}
             </h2>
             <p className="mt-4 leading-7 text-slate-600">
-              Help turn bookings and plans into reliable travel experiences
-              through consistent coordination and follow-through.
+              {contentText(
+                responsibilities?.description,
+                "Help turn bookings and plans into reliable travel experiences through consistent coordination and follow-through."
+              )}
             </p>
           </div>
           <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {operationsResponsibilities.map((item) => {
+            {responsibilityItems.map((item, index) => {
               const Icon = item.icon;
 
               return (
                 <article
-                  key={item.title}
-                  className="rounded-2xl border border-slate-200 bg-white p-6 transition-colors hover:border-[#65C900]"
+                  key={`${index}-${item.title}`}
+                  className="rounded-2xl border border-slate-200 bg-white p-6 transition-colors hover:border-[#03C35E]"
                 >
-                  <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#F0FFD9] text-xl text-[#65C900]">
+                  <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#F0F9E5] text-xl text-[#03C35E]">
                     <Icon aria-hidden />
                   </span>
                   <h3 className="mt-4 font-serif text-lg font-bold text-[#142236]">
@@ -259,27 +362,32 @@ export default function OperationsCareerSections() {
       >
         <div className="mx-auto max-w-6xl">
           <div className="mx-auto max-w-3xl text-center">
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#65C900]">
-              What We Value
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#03C35E]">
+              {contentText(qualities?.eyebrow, "What We Value")}
             </p>
             <h2
               id="operations-qualities-title"
               className="mt-3 font-serif text-3xl font-bold text-[#142236] sm:text-4xl"
             >
-              Skills that help you succeed.
+              {contentText(
+                qualities?.title,
+                "Skills that help you succeed."
+              )}
             </h2>
             <p className="mt-4 leading-7 text-slate-600">
-              We value organised, dependable people who communicate clearly and
-              are ready to learn.
+              {contentText(
+                qualities?.description,
+                "We value organised, dependable people who communicate clearly and are ready to learn."
+              )}
             </p>
           </div>
           <div className="mt-10 grid gap-4 md:grid-cols-2">
-            {operationsQualities.map((item, index) => (
+            {qualityItems.map((item, index) => (
               <article
-                key={item.title}
+                key={`${index}-${item.title}`}
                 className="flex items-center gap-4 rounded-2xl border border-slate-200 p-4"
               >
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#F0FFD9] text-xs font-bold text-[#4D9C00]">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#F0F9E5] text-xs font-bold text-[#029A4A]">
                   {String(index + 1).padStart(2, "0")}
                 </span>
                 <div>
@@ -298,31 +406,33 @@ export default function OperationsCareerSections() {
 
       <section
         aria-labelledby="operations-growth-title"
-        className="bg-[#F7FAF5] px-4 py-14 font-serif sm:px-6 md:py-20"
+        className="bg-[#F0F9E5] px-4 py-14 font-serif sm:px-6 md:py-20"
       >
         <div className="mx-auto max-w-6xl">
           <div className="mx-auto max-w-3xl text-center">
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#65C900]">
-              Your Career Journey
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#03C35E]">
+              {contentText(growth?.eyebrow, "Your Career Journey")}
             </p>
             <h2
               id="operations-growth-title"
               className="mt-3 font-serif text-3xl font-bold text-[#142236] sm:text-4xl"
             >
-              Grow with every experience.
+              {contentText(growth?.title, "Grow with every experience.")}
             </h2>
             <p className="mt-4 leading-7 text-slate-600">
-              Build operational knowledge, take ownership and develop into
-              roles with greater responsibility.
+              {contentText(
+                growth?.description,
+                "Build operational knowledge, take ownership and develop into roles with greater responsibility."
+              )}
             </p>
           </div>
           <ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {operationsGrowthSteps.map((step, index) => (
+            {growthSteps.map((step, index) => (
               <li
                 key={step.title}
                 className="rounded-2xl border border-slate-200 bg-white px-5 pb-5 pt-6 text-center"
               >
-                <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#65C900] font-serif font-bold text-[#142236]">
+                <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#03C35E] font-serif font-bold text-[#142236]">
                   {index + 1}
                 </span>
                 <h3 className="mt-4 font-serif font-bold text-[#142236]">

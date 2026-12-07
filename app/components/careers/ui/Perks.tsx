@@ -8,19 +8,16 @@ import {
   FaCalculator,
   FaBus,
 } from "react-icons/fa";
+import type { IconType } from "react-icons";
 import { CAREER_DEPARTMENTS } from "./careerRoles";
+import type { CareerDepartmentId, CareerPerksContent } from "../types";
 
 interface PerksProps {
   location?: string;
-  content?: {
-    eyebrow?: string;
-    title?: string;
-    titleHighlight?: string;
-    description?: string;
-  };
+  content?: CareerPerksContent;
 }
 
-const departmentIcons = {
+const departmentIcons: Record<CareerDepartmentId, IconType> = {
   sales: FaChartLine,
   it: FaLaptopCode,
   "human-resources": FaUsers,
@@ -36,6 +33,10 @@ export default function Perks({ content, location = "delhi" }: PerksProps) {
   const description =
     content?.description ||
     "Whether you love driving, selling, planning or building technology, there is a team at Urban Cruise where your skills can take us, and your career, further.";
+  const hoverHint = content?.hoverHint?.trim() || "Hover to explore";
+  const cardEyebrow = content?.cardEyebrow?.trim() || "Department";
+  const cardLinkLabel =
+    content?.cardLinkLabel?.trim() || "Explore Department";
 
   return (
     <section id="departments" className="bg-white py-16 md:py-24">
@@ -57,7 +58,16 @@ export default function Perks({ content, location = "delhi" }: PerksProps) {
         {/* Flip cards */}
         <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {CAREER_DEPARTMENTS.map((department, i) => {
-            const Icon = departmentIcons[department.id];
+            const cardContent = content?.departments?.find(
+              (card) => card.id === department.id
+            );
+            const Icon =
+              departmentIcons[cardContent?.icon ?? department.id] ??
+              departmentIcons[department.id];
+            const departmentTitle =
+              cardContent?.title?.trim() || department.title;
+            const departmentDescription =
+              cardContent?.description?.trim() || department.description;
 
             return (
               <Link
@@ -80,20 +90,20 @@ export default function Perks({ content, location = "delhi" }: PerksProps) {
                     </span>
 
                     <h3 className="relative mt-auto text-2xl font-bold text-[#142236]">
-                      {department.title}
+                      {departmentTitle}
                     </h3>
 
                     {/* mobile: no flip, so show description + CTA here */}
                     <p className="relative mt-2 text-sm leading-relaxed text-gray-600 md:hidden">
-                      {department.description}
+                      {departmentDescription}
                     </p>
                     <span className="relative mt-4 inline-flex items-center gap-2 text-sm font-semibold text-[#03C35E] md:hidden">
-                      Explore Department <span aria-hidden>→</span>
+                      {cardLinkLabel} <span aria-hidden>→</span>
                     </span>
 
                     {/* desktop hint */}
                     <span className="relative mt-2 hidden items-center gap-2 text-xs font-medium uppercase tracking-widest text-gray-400 md:inline-flex">
-                      Hover to explore
+                      {hoverHint}
                       <span aria-hidden className="h-px w-8 bg-gray-300" />
                     </span>
                   </div>
@@ -106,18 +116,18 @@ export default function Perks({ content, location = "delhi" }: PerksProps) {
                     />
                     <div className="relative">
                       <p className="text-xs font-semibold uppercase tracking-[0.25em] text-white/70">
-                        Department
+                        {cardEyebrow}
                       </p>
                       <h3 className="mt-1 text-2xl font-bold">
-                        {department.title}
+                        {departmentTitle}
                       </h3>
                       <p className="mt-3 text-sm leading-relaxed text-white/90">
-                        {department.description}
+                        {departmentDescription}
                       </p>
                     </div>
 
                     <span className="relative inline-flex w-fit items-center gap-3 rounded-full bg-white py-2 pl-5 pr-2 text-sm font-semibold text-[#142236]">
-                      Explore Department
+                      {cardLinkLabel}
                       <span
                         aria-hidden
                         className="flex h-8 w-8 items-center justify-center rounded-full bg-[#03C35E] text-white"

@@ -7,58 +7,63 @@ import Perks from "./ui/Perks";
 import WhyJoin from "./ui/WhyJoin";
 import DelhiVehicleRentalServiceInIndia from "../home/vehiclerentalserviceinindia/DelhiVehicleRentalServiceInIndia";
 import OurTrustedPartner from "../ourtrustedpartner/OurTrustedPartner";
+import { withCareerDefaults, type CareersPageContent } from "./types";
 
-export default function PuneCareersPage() {
+export default function PuneCareersPage({
+  content,
+}: {
+  content?: CareersPageContent | null;
+}) {
   return (
     <div className="min-h-screen bg-white">
       <Hero
-        content={{
+        content={withCareerDefaults({
           eyebrow: "Careers at Urban Cruise Pune",
           title: "Join our team and",
           titleHighlight: "drive your career forward",
           description:
             "At Urban Cruise Pune, we value our employees and offer opportunities for growth, learning, and making a difference in the travel industry.",
           backgroundImageAlt: "Careers at Urban Cruise Pune",
-        }}
+        }, content?.hero)}
       />
       <WhyJoin
-        content={{
+        content={withCareerDefaults({
           eyebrow: "Why Join Us",
           title: "Be a part of",
           titleHighlight: "Urban Cruise Pune",
-        }}
+        }, content?.whyJoin)}
       />
       <Perks
         location="pune"
-        content={{
+        content={withCareerDefaults({
           eyebrow: "Perks & Benefits",
           title: "What we offer",
           titleHighlight: "to our team members",
-        }}
+        }, content?.perks)}
       />
       <HiringProcess
-        content={{
+        content={withCareerDefaults({
           eyebrow: "Hiring Process",
           title: "How to",
           titleHighlight: "join our team",
-        }}
+        }, content?.hiringProcess)}
       />
       <OurTrustedPartner
-        content={{
+        content={withCareerDefaults({
           eyebrow: "Our trusted partner",
           title: "Partnering with",
           titleHighlight: "the best in the industry",
-        }}
+        }, content?.partners)}
       />
       <DelhiVehicleRentalServiceInIndia
-        content={{
+        content={withCareerDefaults({
           eyebrow: "Our Network",
           title: "INDIA",
           titleHighlight: "",
           subtitle: "",
           description:
             "We take pride in delivering comfortable rides, on-time service and memorable journeys for every customer.",
-        }}
+        }, content?.network)}
       />
     </div>
   );
