@@ -3,6 +3,8 @@
 
 import { FaSearch, FaCalendar, FaUser, FaTag, FaArrowRight, FaClock, FaEye, FaUniversity, FaBook, FaTree } from "react-icons/fa";
 import { useState } from "react";
+import OurTrustedPartner from "../ourtrustedpartner/OurTrustedPartner";
+import PuneVehicleRentalServiceInIndia from "../home/vehiclerentalserviceinindia/PuneVehicleRentalServiceInIndia";
 
 interface BlogPost {
   id: number;
@@ -209,6 +211,26 @@ export default function PuneBlogPage() {
           </div>
         </div>
       </section>
+      <OurTrustedPartner
+        content={{
+          eyebrow: "Our Trusted Partner",
+          title: "Trusted by",
+          titleHighlight: "leading businesses",
+          subtitle: "India's most trusted travel partner",
+          description:
+            "Urban Cruise provides dependable, comfortable vehicle rental services for businesses and travelers across Pune.",
+        }}
+      />
+      <PuneVehicleRentalServiceInIndia
+        content={{
+          eyebrow: "Our Network",
+          title: "INDIA",
+          titleHighlight: "",
+          subtitle: "Explore vehicle rental services across India",
+          description:
+            "Travel comfortably across Pune and our connected vehicle rental network throughout India.",
+        }}
+      />
     </div>
   );
 }

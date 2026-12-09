@@ -1,4 +1,4 @@
-import BlogSelector from "@/app/components/BlogSelector";
+import GlobalBlogContent from "@/app/components/blog/GlobalBlogPage";
 import PageJsonLd from "@/app/components/seo/PageJsonLd";
 import { getCmsSeoMetadata } from "@/lib/cms-seo-metadata";
 
@@ -20,7 +20,7 @@ export default function GlobalBlogPage() {
         description="Travel inspiration, rental advice, and destination guides from Urban Cruise."
         path="/blog"
       />
-      <BlogSelector />
+      <GlobalBlogContent />
     </>
   );
 }

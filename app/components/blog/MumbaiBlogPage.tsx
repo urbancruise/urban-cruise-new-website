@@ -3,6 +3,8 @@
 
 import { FaSearch, FaCalendar, FaUser, FaTag, FaArrowRight, FaClock, FaEye, FaFilm, FaUmbrellaBeach } from "react-icons/fa";
 import { useState } from "react";
+import OurTrustedPartner from "../ourtrustedpartner/OurTrustedPartner";
+import MumbaiVehicleRentalServiceInIndia from "../home/vehiclerentalserviceinindia/MumbaiVehicleRentalServiceInIndia";
 
 interface BlogPost {
   id: number;
@@ -209,6 +211,26 @@ export default function MumbaiBlogPage() {
           </div>
         </div>
       </section>
+      <OurTrustedPartner
+        content={{
+          eyebrow: "Our Trusted Partner",
+          title: "Trusted by",
+          titleHighlight: "leading businesses",
+          subtitle: "India's most trusted travel partner",
+          description:
+            "Urban Cruise offers reliable and comfortable vehicle rental services for Mumbai businesses, travelers, and production teams.",
+        }}
+      />
+      <MumbaiVehicleRentalServiceInIndia
+        content={{
+          eyebrow: "Our Network",
+          title: "INDIA",
+          titleHighlight: "",
+          subtitle: "Explore vehicle rental services across India",
+          description:
+            "Travel comfortably across Mumbai and our connected vehicle rental network throughout India.",
+        }}
+      />
     </div>
   );
 }

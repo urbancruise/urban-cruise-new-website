@@ -6,6 +6,8 @@ import { useEffect, useState } from "react";
 import { FaArrowRight, FaCalendar } from "react-icons/fa";
 import HeroSelector from "@/app/components/HeroSelector";
 import { getBlogSlug } from "@/app/lib/blogSlug";
+import OurTrustedPartner from "@/app/components/ourtrustedpartner/OurTrustedPartner";
+import VehicleRentalServiceInIndiaSelector from "@/app/components/VehicleRentalServiceInIndiaSelector";
 
 interface WebsiteBlog {
   id: number;
@@ -33,6 +35,32 @@ interface BlogHeroContent {
   backgroundImageAlt?: string;
   vehiclesImage?: string;
   vehiclesImageAlt?: string;
+  partners?: {
+    eyebrow?: string;
+    title?: string;
+    titleHighlight?: string;
+    subtitle?: string;
+    description?: string;
+    logos?: Array<{
+      name: string;
+      logo: string;
+      logoAlt?: string;
+      logoPublicId?: string;
+    }>;
+  };
+  network?: {
+    eyebrow?: string;
+    title?: string;
+    titleHighlight?: string;
+    subtitle?: string;
+    description?: string;
+    cities?: Array<{
+      name: string;
+      state: string;
+      image: string;
+      imageAlt?: string;
+    }>;
+  };
 }
 
 const POSTS_PER_PAGE = 8;
@@ -320,6 +348,8 @@ export default function ManagedBlogPage({
           </div>
         </div>
       </section>
+      <OurTrustedPartner content={data.hero?.partners} />
+      <VehicleRentalServiceInIndiaSelector content={data.hero?.network} />
     </div>
   );
 }

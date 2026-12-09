@@ -11,6 +11,32 @@ interface BlogHeroContent {
   vehiclesImage?: string;
   vehiclesImageAlt?: string;
   vehiclesImagePublicId?: string;
+  partners?: {
+    eyebrow?: string;
+    title?: string;
+    titleHighlight?: string;
+    subtitle?: string;
+    description?: string;
+    logos?: Array<{
+      name: string;
+      logo: string;
+      logoAlt?: string;
+      logoPublicId?: string;
+    }>;
+  };
+  network?: {
+    eyebrow?: string;
+    title?: string;
+    titleHighlight?: string;
+    subtitle?: string;
+    description?: string;
+    cities?: Array<{
+      name: string;
+      state: string;
+      image: string;
+      imageAlt?: string;
+    }>;
+  };
 }
 
 const CMS_URL = (process.env.CMS_API_URL || "http://localhost:5000").replace(
