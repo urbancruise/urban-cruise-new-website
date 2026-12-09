@@ -13,11 +13,10 @@ import {
 import { IoIosArrowBack, IoIosArrowForward } from "react-icons/io";
 import { MdOutlineBeachAccess } from "react-icons/md";
 import { motion, AnimatePresence } from "framer-motion";
+import type { VehicleForEveryOccasionCard, VehicleForEveryOccasionContent, VehicleForEveryOccasionTab } from "@/app/components/vehicles/vehicleForEveryOccasion.types";
 
-const GREEN = "#03C35E";
-const ORANGE = "#F7941E";
 
-const FALLBACK_OCCASIONS = [
+const FALLBACK_OCCASIONS: VehicleForEveryOccasionTab[] = [
   {
     id: "wedding",
     label: "WEDDING TRAVEL",
@@ -148,7 +147,7 @@ const FALLBACK_OCCASIONS = [
 ];
 
 interface Props {
-  content?: any;
+  content?: VehicleForEveryOccasionContent;
 }
 
 function CurvedShapeLogo({
@@ -207,7 +206,7 @@ function OccasionTabs({
   activeIndex,
   onChange,
 }: {
-  occasions: any[];
+  occasions: VehicleForEveryOccasionTab[];
   activeIndex: number;
   onChange: (index: number) => void;
 }) {
@@ -380,7 +379,7 @@ function FeatureItem({ text }: { text: string }) {
   );
 }
 
-function FeaturedOccasionCard({ card, direction }: { card: any; direction: number }) {
+function FeaturedOccasionCard({ card, direction }: { card: VehicleForEveryOccasionCard; direction: number }) {
   return (
     <AnimatePresence mode="wait">
       <motion.div
@@ -498,13 +497,13 @@ export default function VehicleForEveryOccasion({ content }: Props) {
 
   const occasions =
     Array.isArray(content?.tabs) && content.tabs.length > 0
-      ? content.tabs.map((t: any) => ({
+      ? content.tabs.map(t => ({
           id: t.slug || t.label?.toLowerCase().replace(/\s+/g, "-") || "tab",
           label: t.label || "",
-          icon: iconMap[t.slug] || <FaUsers />,
+          icon: iconMap[t.slug || ""] || <FaUsers />,
           cards:
             Array.isArray(t.cards) && t.cards.length > 0
-              ? t.cards.map((c: any) => ({
+              ? t.cards.map(c => ({
                   title: c.title || "",
                   highlight: c.highlight || "",
                   description: c.description || "",

@@ -1,5 +1,6 @@
 import type { VehicleRentalServiceContent } from "../VehicleRentalServiceInIndiaSelector";
 import type { TrustedPartnerContent } from "../ourtrustedpartner/OurTrustedPartner";
+import type { AboutProps } from "../about-us/ui/About";
 import type { HeroProps } from "./ui/Hero";
 import type { CareerDepartment, CareerOpening } from "./ui/careerRoles";
 
@@ -184,6 +185,7 @@ export interface CareerRolePageContent {
 
 export interface CareersPageContent {
   hero?: NonNullable<HeroProps["content"]>;
+  about?: NonNullable<AboutProps["content"]>;
   whyJoin?: CareerWhyJoinContent;
   perks?: CareerPerksContent;
   hiringProcess?: HiringProcessContent;

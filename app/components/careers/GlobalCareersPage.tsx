@@ -1,5 +1,6 @@
 import OurTrustedPartner from "../ourtrustedpartner/OurTrustedPartner";
 import Hero from "./ui/Hero";
+import About from "../about-us/ui/About";
 import HiringProcess from "./ui/HiringProcess";
 import Perks from "./ui/Perks";
 import WhyJoin from "./ui/WhyJoin";
@@ -22,6 +23,15 @@ export default function GlobalCareersPage({
             "Join a team helping people travel more comfortably. Explore opportunities across operations, sales, technology, customer support, and more.",
           backgroundImageAlt: "Careers at Urban Cruise",
         }, content?.hero)}
+      />
+      <About
+        content={withCareerDefaults({
+          eyebrow: "Who we are",
+          title: "Driven by comfort,",
+          titleHighlight: "trusted across India",
+          ctaText: "Explore Opportunities",
+          ctaHref: "/careers-at-urban-cruise",
+        }, content?.about)}
       />
       <WhyJoin
         content={withCareerDefaults(

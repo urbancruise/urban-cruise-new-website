@@ -2,6 +2,7 @@
 "use client";
 
 import Hero from "./ui/Hero";
+import About from "../about-us/ui/About";
 import HiringProcess from "./ui/HiringProcess";
 import Perks from "./ui/Perks";
 import WhyJoin from "./ui/WhyJoin";
@@ -25,6 +26,15 @@ export default function MumbaiCareersPage({
             "At Urban Cruise Mumbai, we value our employees and offer opportunities for growth, learning, and making a difference in the travel industry.",
           backgroundImageAlt: "Careers at Urban Cruise Mumbai",
         }, content?.hero)}
+      />
+      <About
+        content={withCareerDefaults({
+          eyebrow: "Who we are",
+          title: "Driven by comfort,",
+          titleHighlight: "trusted by Mumbai",
+          ctaText: "Explore Openings",
+          ctaHref: "/mumbai/careers-at-urban-cruise",
+        }, content?.about)}
       />
       <WhyJoin
         content={withCareerDefaults({

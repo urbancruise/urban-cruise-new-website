@@ -3,6 +3,8 @@
 
 import { FaSearch, FaCalendar, FaUser, FaTag, FaArrowRight, FaClock, FaEye, FaBuilding, FaBriefcase } from "react-icons/fa";
 import { useState } from "react";
+import OurTrustedPartner from "../ourtrustedpartner/OurTrustedPartner";
+import GurugramVehicleRentalServiceInIndia from "../home/vehiclerentalserviceinindia/GurugramVehicleRentalServiceInIndia";
 
 interface BlogPost {
   id: number;
@@ -209,6 +211,26 @@ export default function GurugramBlogPage() {
           </div>
         </div>
       </section>
+      <OurTrustedPartner
+        content={{
+          eyebrow: "Our Trusted Partner",
+          title: "Trusted by",
+          titleHighlight: "leading businesses",
+          subtitle: "India's most trusted corporate travel partner",
+          description:
+            "Urban Cruise supports Gurugram businesses with dependable corporate travel and comfortable vehicle rental services.",
+        }}
+      />
+      <GurugramVehicleRentalServiceInIndia
+        content={{
+          eyebrow: "Our Network",
+          title: "INDIA",
+          titleHighlight: "",
+          subtitle: "Explore vehicle rental services across India",
+          description:
+            "Travel comfortably across Gurugram and our connected vehicle rental network throughout India.",
+        }}
+      />
     </div>
   );
 }

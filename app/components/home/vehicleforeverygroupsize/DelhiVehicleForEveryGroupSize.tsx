@@ -223,7 +223,34 @@ const FALLBACK_VEHICLES: VehicleGroupSizeItem[] = [
 // ============================================================
 // NORMALIZE CMS VEHICLE
 // ============================================================
-function normalizeVehicle(raw: any, index: number): VehicleGroupSizeItem {
+interface CmsVehicleInput {
+  type?: string;
+  name?: string;
+  detailsUrl?: string;
+  tagline?: string;
+  price?: string | number;
+  description?: string;
+  mainImage?: string;
+  mainImageAlt?: string;
+  gallery?: Array<string | CmsVehicleGalleryImage | null>;
+  images?: Array<string | CmsVehicleGalleryImage | null>;
+  features?: Array<CmsVehicleFeature | null>;
+  seats?: string;
+}
+
+interface CmsVehicleGalleryImage {
+  url?: string;
+  publicId?: string;
+  alt?: string;
+}
+
+interface CmsVehicleFeature {
+  label?: string;
+  name?: string;
+  color?: string;
+}
+
+function normalizeVehicle(raw: CmsVehicleInput, index: number): VehicleGroupSizeItem {
   const fallback = FALLBACK_VEHICLES[index % FALLBACK_VEHICLES.length];
 
   const gallery =
@@ -236,12 +263,14 @@ function normalizeVehicle(raw: any, index: number): VehicleGroupSizeItem {
   let features: Array<{ label: string; color?: string }> = [];
   if (Array.isArray(raw?.features) && raw.features.length > 0) {
     features = raw.features
-      .filter((f: any) => f && (f.label || f.name))
-      .map((f: any) => ({
+      .filter(
+        (f): f is CmsVehicleFeature => Boolean(f && (f.label || f.name))
+      )
+      .map((f) => ({
         label: String(f.label || f.name || "").trim(),
         color: f.color || "#03C35E",
       }))
-      .filter((f: any) => f.label.length > 0);
+      .filter((f) => f.label.length > 0);
   }
 
   if (features.length === 0) {
@@ -253,7 +282,9 @@ function normalizeVehicle(raw: any, index: number): VehicleGroupSizeItem {
 
   const mainImage =
     raw?.mainImage ||
-    (Array.isArray(gallery) && gallery[0]?.url) ||
+    (Array.isArray(gallery) && typeof gallery[0] !== "string"
+      ? gallery[0]?.url
+      : null) ||
     (typeof gallery?.[0] === "string" ? gallery[0] : null) ||
     fallback.mainImage;
 
@@ -265,12 +296,12 @@ function normalizeVehicle(raw: any, index: number): VehicleGroupSizeItem {
 
   const normalizedGallery = Array.isArray(gallery)
     ? gallery
-        .map((g: any) =>
+        .map((g) =>
           typeof g === "string"
             ? { url: g, publicId: "", alt: "" }
             : { url: g?.url || "", publicId: g?.publicId || "", alt: g?.alt || "" }
         )
-        .filter((g: any) => g.url)
+        .filter((g) => g.url)
     : [];
 
   return {
@@ -287,12 +318,12 @@ function normalizeVehicle(raw: any, index: number): VehicleGroupSizeItem {
     mainImageAlt,
     gallery:
       normalizedGallery.length > 0
-        ? normalizedGallery.map((g: any) => g.url)
+        ? normalizedGallery.map((g) => g.url)
         : fallback.gallery,
     galleryAlts:
       normalizedGallery.length > 0
         ? normalizedGallery.map(
-            (g: any, i: number) =>
+            (g, i) =>
               g.alt || `${raw?.name || fallback.name} - image ${i + 1}`
           )
         : fallback.galleryAlts || [],
