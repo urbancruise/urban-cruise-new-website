@@ -55,37 +55,56 @@ export function LocationProvider({ children }: { children: React.ReactNode }) {
   // ── Fetch active cities from CMS on mount ──
   useEffect(() => {
     let cancelled = false;
-    (async () => {
+
+    const refreshLocations = async () => {
       const options = await fetchAvailableLocationsClient();
       if (cancelled) return;
       setLocationOptions(options);
       setAvailableLocations(
         options.filter((o) => !o.isGlobal).map((o) => o.slug)
       );
-    })();
+    };
+
+    const handleFocus = () => {
+      void refreshLocations();
+    };
+    const handleVisibilityChange = () => {
+      if (!document.hidden) void refreshLocations();
+    };
+
+    void refreshLocations();
+    window.addEventListener("focus", handleFocus);
+    document.addEventListener("visibilitychange", handleVisibilityChange);
+
     return () => {
       cancelled = true;
+      window.removeEventListener("focus", handleFocus);
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
     };
   }, []);
 
   // ── Sync location from URL ──
   useEffect(() => {
-    const segments = pathname?.split("/").filter(Boolean);
-    if (segments && segments.length > 0) {
-      const first = segments[0];
-      if (first === GLOBAL_LOCATION.slug) {
-        setLocationState("global");
-        setSelectedLocation(null);
-      } else if (availableLocations.includes(first)) {
-        setLocationState(first);
-        setSelectedLocation(first);
+    const timer = window.setTimeout(() => {
+      const segments = pathname?.split("/").filter(Boolean);
+      if (segments && segments.length > 0) {
+        const first = segments[0];
+        if (first === GLOBAL_LOCATION.slug) {
+          setLocationState("global");
+          setSelectedLocation(null);
+        } else if (availableLocations.includes(first)) {
+          setLocationState(first);
+          setSelectedLocation(first);
+        } else {
+          setSelectedLocation(null);
+        }
       } else {
         setSelectedLocation(null);
       }
-    } else {
-      setSelectedLocation(null);
-    }
-    isSwitchingRef.current = false;
+      isSwitchingRef.current = false;
+    }, 0);
+
+    return () => window.clearTimeout(timer);
   }, [pathname, availableLocations]);
 
   useEffect(() => {
