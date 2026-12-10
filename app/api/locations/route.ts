@@ -7,8 +7,6 @@ const CMS_URL = (process.env.CMS_API_URL || "http://localhost:5000").replace(
 );
 const CMS_API_KEY = process.env.CMS_API_KEY || "";
 
-export const revalidate = 300;
-
 export async function GET() {
   try {
     if (!CMS_API_KEY) {
@@ -20,7 +18,7 @@ export async function GET() {
         "x-api-key": CMS_API_KEY,
         Accept: "application/json",
       },
-      next: { revalidate: 300, tags: ["cities"] },
+      cache: "no-store",
     });
 
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -50,8 +48,7 @@ export async function GET() {
       { cities: cleaned },
       {
         headers: {
-          "Cache-Control":
-            "public, s-maxage=300, stale-while-revalidate=600",
+          "Cache-Control": "no-store, max-age=0",
         },
       }
     );
