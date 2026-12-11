@@ -460,9 +460,9 @@ function CurvedGallery({
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
-      <div className="relative flex h-[65px] w-full items-end justify-center sm:h-[85px] md:h-[105px]">
+      <div className="relative flex h-[65px] w-full items-end justify-center sm:h-[72px] md:h-[82px] xl:h-[105px]">
         <div
-          className="absolute left-[1%] top-[-8%] z-10 h-[95px] w-[125px] overflow-hidden border-[4px] border-white rounded-2xl sm:h-[95px] sm:w-[125px] md:h-[95px] md:w-[125px]"
+          className="absolute left-0 top-[-8%] z-10 h-[75px] w-[34%] overflow-hidden rounded-2xl border-[3px] border-white sm:h-[75px] sm:w-[31%] md:h-[85px] md:w-[32%] xl:h-[95px] xl:w-[34%]"
           style={{ clipPath: "polygon(0% 0%, 100% 0%, 100% 90%, 0% 100%)" }}
         >
           <Image
@@ -475,7 +475,7 @@ function CurvedGallery({
         </div>
 
         <div
-          className="absolute left-1/2 top-[-8%] z-20 h-[95px] w-[126px] -translate-x-1/2 overflow-hidden border-[4px] rounded-2xl border-white sm:h-[95px] sm:w-[150px] md:h-[95px] md:w-[126px]"
+          className="absolute left-1/2 top-[-8%] z-20 h-[75px] w-[34%] -translate-x-1/2 overflow-hidden rounded-2xl border-[3px] border-white sm:h-[75px] sm:w-[31%] md:h-[85px] md:w-[32%] xl:h-[95px] xl:w-[34%]"
           onClick={nextSlide}
           style={{ clipPath: "polygon(0% 0%, 100% 0%, 100% 90%, 0% 90%)" }}
         >
@@ -489,7 +489,7 @@ function CurvedGallery({
         </div>
 
         <div
-          className="absolute right-[1%] top-[-8%] z-10 h-[95px] w-[125px] overflow-hidden border-[4px] rounded-2xl border-white sm:h-[95px] sm:w-[125px] md:h-[95px] md:w-[125px]"
+          className="absolute right-0 top-[-8%] z-10 h-[75px] w-[34%] overflow-hidden rounded-2xl border-[3px] border-white sm:h-[75px] sm:w-[31%] md:h-[85px] md:w-[32%] xl:h-[95px] xl:w-[34%]"
           style={{ clipPath: "polygon(0% 0%, 100% 0%, 100% 100%, 0% 90%)" }}
         >
           <Image
@@ -578,7 +578,7 @@ function VehicleCard({
       }}
       className="group relative flex h-full w-full flex-col overflow-hidden rounded-[22px] p-1.5 border border-[#E8E8E8] bg-white shadow-[0_8px_35px_rgba(0,0,0,0.08)] transition-shadow duration-300 hover:shadow-[0_20px_60px_rgba(0,0,0,0.15)]"
     >
-      <div className="relative w-full aspect-[16/10] overflow-hidden rounded-t-3xl bg-white">
+      <div className="relative w-full aspect-[16/10] overflow-hidden rounded-t-3xl bg-white sm:aspect-[16/8] xl:aspect-[16/10]">
         <motion.div
           className="relative h-full w-full"
           whileHover={{ scale: 1.05 }}
@@ -624,7 +624,7 @@ function VehicleCard({
         </div>
       )}
 
-      <div className="grid grid-cols-1 gap-2 px-2.5 pt-4 sm:grid-cols-[1fr_auto] sm:items-center sm:px-2.5 sm:pt-4 md:px-2.5 md:pt-4 lg:-mt-6 xl:px-2.5 xl:pt-4 2xl:px-2.5 2xl:pt-4">
+      <div className="grid grid-cols-1 gap-2 px-2.5 pt-4 sm:grid-cols-[1fr_auto] sm:items-center sm:px-2.5 sm:pt-3 md:px-2.5 md:pt-3 lg:-mt-6 xl:px-2.5 xl:pt-4 2xl:px-2.5 2xl:pt-4">
         <div className="min-w-0">
           <h3 className="truncate text-[20px] font-extrabold leading-tight tracking-[-0.04em] text-[#142236] min-[375px]:text-[21px] sm:text-[22px] md:text-[24px]">
             {vehicle.name}
@@ -689,14 +689,14 @@ function VehicleCard({
       )}
 
       {vehicle.description && (
-        <div className="px-4 pt-3 sm:px-5 sm:pt-4">
+        <div className="px-4 pt-3 sm:px-5 sm:pt-3 xl:pt-4">
           <div className="text-justify text-[10px] font-medium leading-[1.6] text-[#344054] min-[375px]:text-[10.5px] sm:text-[11px] md:text-xs lg:text-[13px]">
             <AboutParagraphs paragraphs={[vehicle.description]} wordLimit={40} />
           </div>
         </div>
       )}
 
-      <div className="mt-auto grid grid-cols-2 gap-3 px-4 pb-2 pt-4 sm:gap-4 sm:px-5 sm:pb-2 sm:pt-5">
+      <div className="mt-auto grid grid-cols-2 gap-3 px-4 pb-2 pt-4 sm:gap-4 sm:px-5 sm:pb-2 sm:pt-3 xl:pt-5">
         <MotionLink
           whileHover={{
             scale: 1.03,
@@ -820,7 +820,7 @@ export default function DelhiVehicleForEveryGroupSize({
               {category.vehicles.map((vehicle, index) => (
                 <div
                   key={`${vehicle.name}-${index}`}
-                  className="flex w-[85%] shrink-0 snap-start self-stretch bg-white sm:w-[calc(50%_-_0.75rem)] xl:w-[calc(33.333%_-_1.5rem)]"
+                  className="flex w-[85%] shrink-0 snap-start self-stretch bg-white sm:w-[calc(45%_-_0.75rem)] xl:w-[calc(33.333%_-_1.5rem)]"
                 >
                   <div className="flex min-h-full w-full bg-white">
                     <VehicleCard vehicle={vehicle} index={index} />

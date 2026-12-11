@@ -247,15 +247,14 @@ function CenterTestimonialCard({
         </span>
       </div>
       <h3
-        className="absolute left-[76px] top-[28px] z-20 break-words text-[13px] font-extrabold leading-tight text-[#087F35] sm:text-[14px]"
-        style={{ maxWidth: "calc(50% - 123px)" }}
+        className="absolute left-[18px] top-[72px] z-20 w-[44%] break-words text-[11px] font-extrabold leading-tight text-[#087F35] sm:text-[12px] lg:left-[76px] lg:top-[28px] lg:w-auto lg:max-w-[calc(50%-123px)] lg:text-[14px]"
       >
         {testimonial.name}
       </h3>
       <div className="absolute left-1/2 top-0 z-50 -translate-x-1/2 -translate-y-1/2">
         <Avatar testimonial={testimonial} large />
       </div>
-      <div className="relative z-20 flex min-h-[285px] flex-col items-center px-8 pt-[72px] sm:min-h-[305px] sm:pt-[78px] lg:min-h-[285px] xl:min-h-[290px]">
+      <div className="relative z-20 flex min-h-[285px] flex-col items-center px-8 pt-[108px] sm:min-h-[305px] sm:pt-[108px] lg:min-h-[285px] lg:pt-[72px] xl:min-h-[290px]">
         <p
           className={`max-w-[315px] text-center text-[11px] font-medium leading-[1.55] text-[#303944] sm:text-[11.5px] sm:leading-[1.6] ${
             isMessageExpanded ? "" : "line-clamp-4"
@@ -456,7 +455,52 @@ export default function DelhiTestimonials({ content }: TestimonialsProps) {
           </div>
         )}
 
-        <div className="relative lg:hidden">
+        {total >= 3 && (
+          <div className="relative hidden items-center md:flex lg:hidden">
+            <button
+              type="button"
+              onClick={previous}
+              aria-label="Previous testimonial"
+              className="absolute left-[-12px] z-50 flex h-[40px] w-[40px] items-center justify-center rounded-full border border-[#dce8d8] bg-[#E8F3DF] text-[16px] text-[#087F35] shadow-sm"
+            >
+              <FaChevronLeft />
+            </button>
+            <div className="grid w-full grid-cols-[1fr_1.25fr_1fr] items-center gap-0">
+              <div className="relative z-10 mr-[-10px] pt-[10px]">
+                <SideTestimonialCard
+                  testimonial={prevTestimonial}
+                  side="left"
+                  onClick={previous}
+                />
+              </div>
+              <div className="relative z-30">
+                <AnimatePresence mode="wait">
+                  <CenterTestimonialCard
+                    key={active.id ?? active.name}
+                    testimonial={active}
+                  />
+                </AnimatePresence>
+              </div>
+              <div className="relative z-10 ml-[-10px] pt-[10px]">
+                <SideTestimonialCard
+                  testimonial={nextTestimonial}
+                  side="right"
+                  onClick={next}
+                />
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={next}
+              aria-label="Next testimonial"
+              className="absolute right-[-12px] z-50 flex h-[40px] w-[40px] items-center justify-center rounded-full bg-[#F7941E] text-white shadow-[0_5px_15px_rgba(247,148,30,0.25)]"
+            >
+              <FaChevronRight />
+            </button>
+          </div>
+        )}
+
+        <div className={total >= 3 ? "relative md:hidden" : "relative"}>
           <AnimatePresence mode="wait">
             <motion.div
               key={active.id ?? active.name}
