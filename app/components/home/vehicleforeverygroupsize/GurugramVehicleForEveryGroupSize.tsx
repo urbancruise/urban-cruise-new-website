@@ -26,6 +26,9 @@ import type {
 import { getVehicleUrl } from "@/app/lib/vehicleUrlMappings";
 import AboutParagraphs from "../about/AboutParagraphs";
 import QuickCallForm from "../../shared/QuickCallForm";
+import VehicleGroupSizeCategorySlider, {
+  groupVehiclesByCategory,
+} from "./VehicleGroupSizeCategorySlider";
 
 const GREEN = "#03C35E";
 const ORANGE = "#F7941E";
@@ -562,13 +565,12 @@ function VehicleCard({
       transition={{ duration: 0.5, delay: index * 0.1 }}
       viewport={{ once: true, margin: "-50px" }}
       whileHover={{
-        y: -12,
-        scale: 1.02,
+        boxShadow: "0 20px 60px rgba(0,0,0,0.15)",
         transition: { duration: 0.3, ease: "easeOut" },
       }}
       className="group relative flex h-full w-full flex-col overflow-hidden rounded-[22px] p-1.5 border border-[#E8E8E8] bg-white shadow-[0_8px_35px_rgba(0,0,0,0.08)] transition-shadow duration-300 hover:shadow-[0_20px_60px_rgba(0,0,0,0.15)]"
     >
-      <div className="relative w-full aspect-[16/10] overflow-hidden rounded-t-3xl bg-gray-100">
+      <div className="relative w-full aspect-[16/10] overflow-hidden rounded-t-3xl bg-white">
         <motion.div
           className="relative h-full w-full"
           whileHover={{ scale: 1.05 }}
@@ -761,6 +763,7 @@ export default function GurugramVehicleForEveryGroupSize({
     Array.isArray(cms.vehicles) && cms.vehicles.length > 0
       ? cms.vehicles.map((v, i) => normalizeVehicle(v, i))
       : FALLBACK_VEHICLES;
+  const vehicleCategories = groupVehiclesByCategory(vehicles);
 
   return (
     <section className="relative w-full overflow-hidden bg-white px-0 py-8 sm:py-12 md:py-14 lg:py-16">
@@ -800,13 +803,23 @@ export default function GurugramVehicleForEveryGroupSize({
           <div className="relative hidden w-full items-center justify-center lg:flex lg:justify-end" />
         </motion.div>
 
-        <div className="grid w-full grid-cols-1 gap-6 min-[430px]:gap-7 sm:grid-cols-2 sm:gap-6 md:gap-7 lg:grid-cols-2 lg:gap-8 xl:grid-cols-3 xl:gap-9 2xl:grid-cols-3 2xl:gap-10">
-          {vehicles.map((vehicle, index) => (
-            <VehicleCard
-              key={`${vehicle.name}-${index}`}
-              vehicle={vehicle}
-              index={index}
-            />
+        <div className="space-y-7 sm:space-y-8 lg:space-y-10">
+          {vehicleCategories.map((category) => (
+            <VehicleGroupSizeCategorySlider
+              key={category.label}
+              label={category.label}
+            >
+              {category.vehicles.map((vehicle, index) => (
+                <div
+                  key={`${vehicle.name}-${index}`}
+                  className="flex w-[85%] shrink-0 snap-start self-stretch bg-white sm:w-[calc(50%_-_0.75rem)] xl:w-[calc(33.333%_-_1.5rem)]"
+                >
+                  <div className="flex min-h-full w-full bg-white">
+                    <VehicleCard vehicle={vehicle} index={index} />
+                  </div>
+                </div>
+              ))}
+            </VehicleGroupSizeCategorySlider>
           ))}
         </div>
       </div>
