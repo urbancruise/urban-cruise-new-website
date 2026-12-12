@@ -3,6 +3,7 @@
 import { useState, type FormEvent } from "react";
 import { FaVideo } from "react-icons/fa";
 import VideoCallStage from "@/app/components/chatbot/VideoCallStage";
+import { chatbotApiUrl } from "@/lib/api-urls";
 
 interface InviteCall {
   roomId: string;
@@ -24,7 +25,7 @@ export default function VideoCallInvite({ inviteToken }: { inviteToken: string }
     try {
       const permissionStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
       permissionStream.getTracks().forEach(track => track.stop());
-      const response = await fetch("/api/chat/video-invites/join", {
+      const response = await fetch(chatbotApiUrl("/api/chat/video-invites/join"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ inviteToken, displayName: name }),

@@ -23,7 +23,7 @@ import type { FaqsPageCmsContent } from "@/app/components/faqs/ui/FaqsPageLayout
 import type { CareersPageContent } from "@/app/components/careers/types";
 import type { JsonLd } from "@/lib/schema";
 
-const CMS_URL = (process.env.CMS_API_URL || "http://localhost:5000").replace(
+const CMS_URL = (process.env.CMS_API_URL || "http://localhost:8000").replace(
   /\/$/,
   ""
 );
@@ -85,15 +85,8 @@ export async function fetchCmsContactInquiryApi(
   });
 }
 
-interface FetchOptions {
-  revalidate?: number;
-  tags?: string[];
-  noStore?: boolean;
-}
-
 async function cmsFetch<T>(
-  path: string,
-  { revalidate = 60, tags = [], noStore = false }: FetchOptions = {}
+  path: string
 ): Promise<T | null> {
   console.log("[cms] fetch:", `${CMS_URL}${path}`, {
     hasKey: !!CMS_API_KEY,
@@ -110,8 +103,7 @@ async function cmsFetch<T>(
         "x-api-key": CMS_API_KEY,
         Accept: "application/json",
       },
-      next: noStore ? undefined : { revalidate, tags },
-      cache: noStore ? "no-store" : undefined,
+      cache: "force-cache",
     });
 
     console.log("[cms] response:", path, res.status);
@@ -146,11 +138,89 @@ export interface CitiesResponse {
   cities: CityEntry[];
 }
 
+export interface WebsiteBlogHeroContent {
+  eyebrow?: string;
+  title?: string;
+  titleHighlight?: string;
+  description?: string;
+  backgroundImage?: string;
+  backgroundImageAlt?: string;
+  backgroundImagePublicId?: string;
+  vehiclesImage?: string;
+  vehiclesImageAlt?: string;
+  vehiclesImagePublicId?: string;
+  partners?: {
+    eyebrow?: string;
+    title?: string;
+    titleHighlight?: string;
+    subtitle?: string;
+    description?: string;
+    logos?: Array<{
+      name: string;
+      logo: string;
+      logoAlt?: string;
+      logoPublicId?: string;
+    }>;
+  };
+  network?: {
+    eyebrow?: string;
+    title?: string;
+    titleHighlight?: string;
+    subtitle?: string;
+    description?: string;
+    cities?: Array<{
+      name: string;
+      state: string;
+      image: string;
+      imageAlt?: string;
+    }>;
+  };
+}
+
+export interface WebsiteBlog {
+  id: number;
+  slug?: string | null;
+  title: string;
+  authorName: string;
+  paragraph: string;
+  image: string;
+  categories: string[];
+  citySlugs: string[];
+  createdAt: string;
+}
+
+export interface WebsiteBlogsResponse {
+  hero: WebsiteBlogHeroContent | null;
+  blogs: WebsiteBlog[];
+  categories: string[];
+}
+
 export async function getCities() {
-  return cmsFetch<CitiesResponse>("/api/public/cities", {
-    revalidate: 300,
-    tags: ["cities"],
+  return cmsFetch<CitiesResponse>("/api/public/cities");
+}
+
+export async function getWebsiteBlogs(
+  citySlug?: string
+): Promise<WebsiteBlogsResponse> {
+  if (!CMS_API_KEY) {
+    throw new Error("CMS_API_KEY is required to generate static blog pages");
+  }
+
+  const url = new URL(`${CMS_URL}/api/public/blogs`);
+  if (citySlug) url.searchParams.set("city", citySlug);
+
+  const response = await fetch(url, {
+    headers: {
+      "x-api-key": CMS_API_KEY,
+      Accept: "application/json",
+    },
+    cache: "force-cache",
   });
+  if (!response.ok) {
+    throw new Error(`CMS blog request failed with status ${response.status}`);
+  }
+
+  return (await response.json()) as WebsiteBlogsResponse;
 }
 
 // ============================================================
@@ -190,11 +260,7 @@ export interface HomeResponse {
 
 export async function getHomeSections(citySlug: string) {
   return cmsFetch<HomeResponse>(
-    `/api/public/home?city=${encodeURIComponent(citySlug)}`,
-    {
-      revalidate: 60,
-      tags: ["home", `home:${citySlug}`],
-    }
+    `/api/public/home?city=${encodeURIComponent(citySlug)}`
   );
 }
 
@@ -212,11 +278,7 @@ export interface AboutUsResponse {
 
 export async function getAboutContent(citySlug: string) {
   return cmsFetch<AboutUsResponse>(
-    `/api/public/about?city=${encodeURIComponent(citySlug)}`,
-    {
-      revalidate: 60,
-      tags: ["about", `about:${citySlug}`],
-    }
+    `/api/public/about?city=${encodeURIComponent(citySlug)}`
   );
 }
 
@@ -234,11 +296,7 @@ export interface CareersResponse {
 
 export async function getCareersContent(citySlug: string) {
   return cmsFetch<CareersResponse>(
-    `/api/public/careers?city=${encodeURIComponent(citySlug)}`,
-    {
-      revalidate: 60,
-      tags: ["careers", `careers:${citySlug}`],
-    }
+    `/api/public/careers?city=${encodeURIComponent(citySlug)}`
   );
 }
 
@@ -256,11 +314,7 @@ export interface TestimonialsResponse {
 
 export async function getTestimonialsContent(citySlug: string) {
   return cmsFetch<TestimonialsResponse>(
-    `/api/public/testimonials?city=${encodeURIComponent(citySlug)}`,
-    {
-      revalidate: 60,
-      tags: ["testimonials", `testimonials:${citySlug}`],
-    }
+    `/api/public/testimonials?city=${encodeURIComponent(citySlug)}`
   );
 }
 
@@ -278,11 +332,7 @@ export interface FaqsResponse {
 
 export async function getFaqsContent(citySlug: string) {
   return cmsFetch<FaqsResponse>(
-    `/api/public/faqs?city=${encodeURIComponent(citySlug)}`,
-    {
-      revalidate: 60,
-      tags: ["faqs", `faqs:${citySlug}`],
-    }
+    `/api/public/faqs?city=${encodeURIComponent(citySlug)}`
   );
 }
 
@@ -300,11 +350,7 @@ export interface PartnerResponse {
 
 export async function getPartnerContent(citySlug: string) {
   return cmsFetch<PartnerResponse>(
-    `/api/public/partner?city=${encodeURIComponent(citySlug)}`,
-    {
-      revalidate: 60,
-      tags: ["partner", `partner:${citySlug}`],
-    }
+    `/api/public/partner?city=${encodeURIComponent(citySlug)}`
   );
 }
 
@@ -322,11 +368,7 @@ export interface ContactResponse {
 
 export async function getContactContent(citySlug: string) {
   return cmsFetch<ContactResponse>(
-    `/api/public/contact?city=${encodeURIComponent(citySlug)}`,
-    {
-      revalidate: 60,
-      tags: ["contact", `contact:${citySlug}`],
-    }
+    `/api/public/contact?city=${encodeURIComponent(citySlug)}`
   );
 }
 
@@ -340,8 +382,7 @@ export interface VehiclesResponse {
 
 export async function getVehicles(citySlug: string) {
   return cmsFetch<VehiclesResponse>(
-    `/api/public/vehicles?city=${encodeURIComponent(citySlug)}`,
-    { revalidate: 60, tags: ["vehicles", `vehicles:${citySlug}`] }
+    `/api/public/vehicles?city=${encodeURIComponent(citySlug)}`
   );
 }
 
@@ -373,11 +414,7 @@ function resolveCity(location: string): string {
 export async function getVehicle(location: string, vehicleSlug: string) {
   const citySlug = resolveCity(location);
   return cmsFetch<VehicleDetailResponse>(
-    `/api/public/vehicles?city=${encodeURIComponent(citySlug)}&slug=${encodeURIComponent(vehicleSlug)}`,
-    {
-      revalidate: 60,
-      tags: ["vehicles", `vehicle:${citySlug}:${vehicleSlug}`],
-    }
+    `/api/public/vehicles?city=${encodeURIComponent(citySlug)}&slug=${encodeURIComponent(vehicleSlug)}`
   );
 }
 
@@ -421,19 +458,13 @@ export interface SeoResponse {
 
 export async function getSeoByPath(path: string) {
   const encoded = encodeURIComponent(path);
-  return cmsFetch<SeoResponse>(`/api/public/seo?path=${encoded}`, {
-    revalidate: 300,
-    tags: ["seo", `seo:${path}`],
-  });
+  return cmsFetch<SeoResponse>(`/api/public/seo?path=${encoded}`);
 }
 
 export async function getSeoBySlug(slug: string, citySlug?: string) {
   const params = new URLSearchParams({ slug });
   if (citySlug) params.set("city", citySlug);
-  return cmsFetch<SeoResponse>(`/api/public/seo?${params.toString()}`, {
-    revalidate: 300,
-    tags: ["seo"],
-  });
+  return cmsFetch<SeoResponse>(`/api/public/seo?${params.toString()}`);
 }
 
 // ============================================================
@@ -449,8 +480,5 @@ export interface SitemapResponse {
 }
 
 export async function getSitemap() {
-  return cmsFetch<SitemapResponse>(`/api/public/seo/sitemap`, {
-    revalidate: 3600,
-    tags: ["sitemap"],
-  });
+  return cmsFetch<SitemapResponse>(`/api/public/seo/sitemap`);
 }

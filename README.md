@@ -19,48 +19,61 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 ## Location redirects
 
 Location detection is disabled by default, so `/` remains the global version of
-the site. To enable location redirects, set both variables to `true`:
+the site. For the static export, enable the browser geolocation redirect with:
 
 ```env
-LOCATION_REDIRECT_ENABLED=true
 NEXT_PUBLIC_LOCATION_REDIRECT_ENABLED=true
 ```
 
-The server-side proxy uses the deployment's city header when available. If no
-city header is available, the global page requests browser geolocation and
-redirects to a supported city when it can be identified. This fallback works
-on `http://localhost:3000` as well as production HTTPS.
+Static hosting cannot read the deployment's city header. If the visitor denies
+geolocation or the browser cannot determine a supported city, `/` stays on the
+global page.
 
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Static CloudPanel deployment
+
+The website uses Next.js static export. Run `npm run build` and deploy the generated `out/`
+directory to CloudPanel. Set these variables for the build:
+
+```env
+CMS_API_URL=http://localhost:8000
+CMS_API_KEY=your-server-only-cms-api-key
+NEXT_PUBLIC_CMS_API_URL=http://localhost:8000
+NEXT_PUBLIC_CHATBOT_API_URL=http://localhost:8001
+NEXT_PUBLIC_CHAT_REALTIME_URL=http://localhost:8002
+```
+
+In production, use the public HTTPS API URLs for the CMS, chatbot, and realtime service. Keep
+`CMS_API_KEY` server-only; never prefix it with `NEXT_PUBLIC_`. The website fetches page content
+from the CMS during the build. CMS content changes appear on the website after rebuilding and
+redeploying `out/`; static hosting does not support the previous on-demand revalidation endpoint.
+
+Set `WEBSITE_ORIGIN` in both the CMS and chatbot environments to the exact website origin, such as
+`https://www.urbancruise.in`. The chatbot realtime service must also include that origin in
+`CHATBOT_REALTIME_ALLOWED_ORIGINS`. The CMS and chatbot APIs are called directly by the browser,
+so their CORS configuration must allow the website origin.
+Static export cannot run Next.js request middleware. Configure any required
+legacy redirects, server-side location redirects, and response security headers
+in CloudPanel/Nginx.
+
 ## Chatbot real-time connection
 
-The site-wide chat launcher offers both 24×7 chat and live video chat. It proxies `/api/chat/*`
-to the chatbot app, so set `CHATBOT_API_URL` to that server URL. Video calls require the chatbot
-database migrations and the shared realtime service. Set
-`NEXT_PUBLIC_CHAT_REALTIME_URL` to the browser-reachable service URL in this app's environment
-(for example, `http://localhost:5002` in local development). Configure the same URL in the CMS and
-chatbot apps, and add this website's exact origin to `CHATBOT_REALTIME_ALLOWED_ORIGINS` in the
-chatbot service environment. If the realtime service is unavailable, the widget continues checking
-for agent replies through the existing REST API. The website hosts video-call invitation links at
-`/video-call/invite/:inviteToken`. Opt-in recordings are created locally in the requesting browser;
-after recording stops, a download link remains available in the call.
+The site-wide chat launcher offers both 24×7 chat and live video chat, using the chatbot API
+directly. Video calls require the chatbot database migrations and the shared realtime service. If
+the realtime service is unavailable, the widget continues checking for agent replies through the
+REST API. Video-call invitation links use `/video-call/invite/?token=...` so the invitation page
+can be included in the static export. Opt-in recordings are created locally in the requesting
+browser; after recording stops, a download link remains available in the call.
+Set the chatbot's server-only `APP_BASE_URL` to the website origin so invite links
+created from the chatbot dashboard point to the static website.
 The 24×7 chat restores conversation history per city, supports city-aware FAQ search and consented
 travel enquiries, and forwards messages to the agent queue during staffed hours.
 Chat sessions and both live and scheduled video calls carry the city selected on the current
 website route. The chatbot uses that city for agent routing and city-specific FAQ answers, with
 global FAQs as fallback.
-
-## CMS website cache revalidation
-
-To clear cached website content immediately after a CMS publish or update,
-configure `REVALIDATE_SECRET` in this website's server environment and set the
-same server-only value in the CMS environment. The CMS also needs
-`WEBSITE_ORIGIN` pointing to this website (for example,
-`http://localhost:3000` locally). Never expose the secret through a
-`NEXT_PUBLIC_*` variable. Restart both apps after changing these values.
 
 ## Learn More
 

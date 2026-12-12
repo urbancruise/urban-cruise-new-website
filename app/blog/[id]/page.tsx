@@ -1,14 +1,31 @@
 import ManagedBlogDetailPage from "@/app/components/blog/ManagedBlogDetailPage";
+import { getWebsiteBlogs } from "@/lib/cms";
+import { getBlogSlug } from "@/app/lib/blogSlug";
 
 interface BlogDetailPageProps {
   params: Promise<{ id: string }>;
-  searchParams: Promise<{ city?: string }>;
 }
 
-export default async function BlogDetailPage({
-  params,
-  searchParams,
-}: BlogDetailPageProps) {
-  const [{ id }, { city }] = await Promise.all([params, searchParams]);
-  return <ManagedBlogDetailPage blogIdentifier={id} citySlug={city} />;
+export async function generateStaticParams() {
+  const { blogs } = await getWebsiteBlogs();
+  return blogs.flatMap((blog) => {
+    const identifiers = new Set([
+      getBlogSlug(blog),
+      `blog-${blog.id}`,
+      String(blog.id),
+    ]);
+    return [...identifiers]
+      .filter((id) => /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id))
+      .map((id) => ({ id }));
+  });
+}
+
+export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
+  const [{ id }, blogData] = await Promise.all([params, getWebsiteBlogs()]);
+  return (
+    <ManagedBlogDetailPage
+      blogIdentifier={id}
+      initialBlogs={blogData.blogs}
+    />
+  );
 }

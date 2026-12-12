@@ -2,130 +2,27 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { FaArrowRight, FaCalendar } from "react-icons/fa";
 import HeroSelector from "@/app/components/HeroSelector";
 import { getBlogSlug } from "@/app/lib/blogSlug";
 import OurTrustedPartner from "@/app/components/ourtrustedpartner/OurTrustedPartner";
 import VehicleRentalServiceInIndiaSelector from "@/app/components/VehicleRentalServiceInIndiaSelector";
-
-interface WebsiteBlog {
-  id: number;
-  slug?: string | null;
-  title: string;
-  authorName: string;
-  paragraph: string;
-  image: string;
-  categories: string[];
-  citySlugs: string[];
-  createdAt: string;
-}
-
-interface WebsiteBlogsResponse {
-  hero: BlogHeroContent | null;
-  blogs: WebsiteBlog[];
-}
-
-interface BlogHeroContent {
-  eyebrow?: string;
-  title?: string;
-  titleHighlight?: string;
-  description?: string;
-  backgroundImage?: string;
-  backgroundImageAlt?: string;
-  vehiclesImage?: string;
-  vehiclesImageAlt?: string;
-  partners?: {
-    eyebrow?: string;
-    title?: string;
-    titleHighlight?: string;
-    subtitle?: string;
-    description?: string;
-    logos?: Array<{
-      name: string;
-      logo: string;
-      logoAlt?: string;
-      logoPublicId?: string;
-    }>;
-  };
-  network?: {
-    eyebrow?: string;
-    title?: string;
-    titleHighlight?: string;
-    subtitle?: string;
-    description?: string;
-    cities?: Array<{
-      name: string;
-      state: string;
-      image: string;
-      imageAlt?: string;
-    }>;
-  };
-}
+import type { WebsiteBlog, WebsiteBlogsResponse } from "@/lib/cms";
 
 const POSTS_PER_PAGE = 8;
 
 export default function ManagedBlogPage({
   location,
   citySlug,
+  initialData,
 }: {
   location: string;
   citySlug?: string;
+  initialData: WebsiteBlogsResponse;
 }) {
-  const [data, setData] = useState<WebsiteBlogsResponse>({
-    hero: null,
-    blogs: [],
-  });
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
+  const data = initialData;
   const [currentPage, setCurrentPage] = useState(1);
-
-  useEffect(() => {
-    const controller = new AbortController();
-
-    async function loadBlogs(showLoading = true) {
-      if (showLoading) {
-        setLoading(true);
-        setCurrentPage(1);
-      }
-      setError("");
-      try {
-        const query = citySlug
-          ? `?${new URLSearchParams({ city: citySlug }).toString()}`
-          : "";
-        const response = await fetch(`/api/blogs${query}`, {
-          signal: controller.signal,
-        });
-        const result = (await response.json()) as WebsiteBlogsResponse & {
-          error?: string;
-        };
-        if (!response.ok) {
-          throw new Error(result.error || "Could not load blog posts.");
-        }
-        setData({
-          hero: result.hero || null,
-          blogs: result.blogs || [],
-        });
-      } catch (loadError) {
-        if (loadError instanceof Error && loadError.name === "AbortError") return;
-        setError(
-          loadError instanceof Error
-            ? loadError.message
-            : "Could not load blog posts."
-        );
-      } finally {
-        if (!controller.signal.aborted) setLoading(false);
-      }
-    }
-
-    void loadBlogs();
-    const refreshOnFocus = () => void loadBlogs(false);
-    window.addEventListener("focus", refreshOnFocus);
-    return () => {
-      controller.abort();
-      window.removeEventListener("focus", refreshOnFocus);
-    };
-  }, [citySlug]);
 
   const recentPosts = data.blogs.slice(0, 5);
   const pageCount = Math.ceil(data.blogs.length / POSTS_PER_PAGE);
@@ -150,44 +47,12 @@ export default function ManagedBlogPage({
 
       <section className="bg-white py-16 md:py-20">
         <div className="mx-auto w-full max-w-[1440px] px-4 xs:px-5 sm:px-8 md:px-10 lg:px-12 xl:px-16">
-          {error && (
-            <p role="alert" className="mx-auto max-w-4xl rounded-xl bg-red-50 p-4 text-sm text-red-700">
-              {error}
-            </p>
-          )}
-          {loading && (
-            <p role="status" className="sr-only">
-              Loading blog posts...
-            </p>
-          )}
-          {!loading && !error && data.blogs.length === 0 && (
+          {data.blogs.length === 0 && (
             <p className="py-12 text-center text-gray-500">No published blog posts yet.</p>
           )}
           <div className="mx-auto grid items-start gap-10 sm:gap-12 md:gap-14 lg:grid-cols-[minmax(0,2fr)_minmax(260px,1fr)] lg:gap-10 xl:gap-16">
             <div className="flex min-w-0 flex-col gap-6">
-              {loading
-                ? Array.from({ length: POSTS_PER_PAGE }, (_, index) => (
-                    <article
-                      key={`blog-skeleton-${index}`}
-                      aria-hidden="true"
-                      className="flex animate-pulse flex-col overflow-hidden rounded-2xl border border-gray-100 bg-white md:min-h-[300px] md:flex-row"
-                    >
-                      <div className="h-40 shrink-0 bg-gray-200 sm:h-48 md:h-auto md:w-[44%]" />
-                      <div className="flex flex-1 flex-col gap-4 p-4 sm:p-5 md:p-6">
-                        <div className="h-4 w-2/5 rounded bg-gray-200" />
-                        <div className="h-6 w-4/5 rounded bg-gray-200" />
-                        <div className="space-y-2">
-                          <div className="h-4 rounded bg-gray-200" />
-                          <div className="h-4 w-5/6 rounded bg-gray-200" />
-                          <div className="h-4 w-2/3 rounded bg-gray-200" />
-                        </div>
-                        <div className="mt-auto flex justify-end">
-                          <div className="h-10 w-32 rounded-full bg-gray-200" />
-                        </div>
-                      </div>
-                    </article>
-                  ))
-                : pagePosts.map((post) => (
+              {pagePosts.map((post) => (
                 <article
                   key={post.id}
                   className="group flex flex-col overflow-hidden rounded-2xl border border-gray-100 bg-white transition-shadow duration-300 hover:shadow-lg md:min-h-[300px] md:flex-row"
@@ -224,7 +89,7 @@ export default function ManagedBlogPage({
                           {category}
                         </span>
                       ))}
-                      {!loading && !error && pageCount > 1 && (
+                      {pageCount > 1 && (
                         <nav
                       aria-label="Blog pagination"
                       className="flex flex-wrap items-center justify-center gap-2 pt-4"
@@ -292,22 +157,7 @@ export default function ManagedBlogPage({
                 Recent Uploads
               </h2>
               <div className="flex flex-col gap-4">
-                {loading
-                  ? Array.from({ length: 3 }, (_, index) => (
-                      <div
-                        key={`recent-skeleton-${index}`}
-                        aria-hidden="true"
-                        className="flex animate-pulse items-start gap-3"
-                      >
-                        <div className="h-16 w-20 shrink-0 rounded-lg bg-gray-200" />
-                        <div className="flex min-w-0 flex-1 flex-col gap-2 pt-1">
-                          <div className="h-4 w-full rounded bg-gray-200" />
-                          <div className="h-4 w-4/5 rounded bg-gray-200" />
-                          <div className="mt-1 h-3 w-2/5 rounded bg-gray-200" />
-                        </div>
-                      </div>
-                    ))
-                  : recentPosts.map((post) => (
+                {recentPosts.map((post) => (
                     <Link
                       key={post.id}
                       href={blogDetailHref(post)}
@@ -340,7 +190,7 @@ export default function ManagedBlogPage({
                       </div>
                     </Link>
                     ))}
-                {!loading && recentPosts.length === 0 && (
+                {recentPosts.length === 0 && (
                   <p className="text-sm text-gray-500">No recent posts.</p>
                 )}
               </div>

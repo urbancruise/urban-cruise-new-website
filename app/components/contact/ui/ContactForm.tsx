@@ -3,6 +3,7 @@
 import { useState, FormEvent } from "react";
 import { usePathname } from "next/navigation";
 import { useLocation } from "@/app/context/LocationContext";
+import { cmsApiUrl } from "@/lib/api-urls";
 import {
   FaBus,
   FaPhoneAlt,
@@ -163,7 +164,7 @@ export default function ContactForm({
     };
 
     try {
-      const res = await fetch("/api/contact", {
+      const res = await fetch(cmsApiUrl("/api/public/contact-inquiries"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(data),

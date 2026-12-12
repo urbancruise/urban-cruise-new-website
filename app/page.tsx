@@ -19,8 +19,6 @@ import LocationRedirect from "@/app/components/LocationRedirect";
 import JsonLd from "@/app/components/seo/JsonLd";
 import { createSiteMetadata } from "@/lib/seo";
 
-export const revalidate = 60;
-
 export async function generateMetadata(): Promise<Metadata> {
   return (await getCmsSeoMetadata("/")) ?? createSiteMetadata();
 }

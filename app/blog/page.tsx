@@ -1,6 +1,7 @@
 import GlobalBlogContent from "@/app/components/blog/GlobalBlogPage";
 import PageJsonLd from "@/app/components/seo/PageJsonLd";
 import { getCmsSeoMetadata } from "@/lib/cms-seo-metadata";
+import { getWebsiteBlogs } from "@/lib/cms";
 
 export async function generateMetadata() {
   return (
@@ -12,7 +13,9 @@ export async function generateMetadata() {
   );
 }
 
-export default function GlobalBlogPage() {
+export default async function GlobalBlogPage() {
+  const blogData = await getWebsiteBlogs();
+
   return (
     <>
       <PageJsonLd
@@ -20,7 +23,7 @@ export default function GlobalBlogPage() {
         description="Travel inspiration, rental advice, and destination guides from Urban Cruise."
         path="/blog"
       />
-      <GlobalBlogContent />
+      <GlobalBlogContent initialData={blogData} />
     </>
   );
 }

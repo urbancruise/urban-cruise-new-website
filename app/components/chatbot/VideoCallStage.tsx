@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 import { io, type Socket } from "socket.io-client";
+import { chatbotApiUrl } from "@/lib/api-urls";
 import {
   FaComments,
   FaExpand,
@@ -190,7 +191,7 @@ function useVideoCallRoom({ ticket, participantId }: UseVideoCallRoomOptions) {
         }
         streamRef.current = localStreamValue;
         setLocalStream(localStreamValue);
-        const socket = io(process.env.NEXT_PUBLIC_CHAT_REALTIME_URL || "http://localhost:5002", {
+        const socket = io(process.env.NEXT_PUBLIC_CHAT_REALTIME_URL || "http://localhost:8002", {
           auth: { ticket },
         });
         socketRef.current = socket;
@@ -548,7 +549,7 @@ export default function VideoCallStage({
     setSendingMessage(true);
     try {
       const endpoint = role === "agent" ? "/api/agent/video-messages" : "/api/chat/video-messages";
-      const response = await fetch(endpoint, {
+      const response = await fetch(chatbotApiUrl(endpoint), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ ticket, text }),
@@ -567,16 +568,19 @@ export default function VideoCallStage({
     setInviteLoading(true);
     setInviteError("");
     try {
-      const response = await fetch(`/api/chat/video-rooms/${encodeURIComponent(roomId)}/invites`, {
+      const response = await fetch(chatbotApiUrl(`/api/chat/video-rooms/${encodeURIComponent(roomId)}/invites`), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ ticket }),
       });
       const data = await response.json() as { inviteUrl?: string };
       if (!response.ok || !data.inviteUrl) throw new Error("Could not create a participant invite.");
-      const inviteToken = data.inviteUrl.split("/").pop();
+      const inviteToken = new URL(data.inviteUrl).searchParams.get("token");
       if (!inviteToken) throw new Error("Could not create a participant invite.");
-      const websiteInviteUrl = new URL(`/video-call/invite/${inviteToken}`, window.location.origin).toString();
+      const websiteInviteUrl = new URL(
+        `/video-call/invite?token=${encodeURIComponent(inviteToken)}`,
+        window.location.origin,
+      ).toString();
       setInviteUrl(websiteInviteUrl);
       await navigator.clipboard.writeText(websiteInviteUrl).catch(() => undefined);
     } catch (error) {
@@ -603,7 +607,7 @@ export default function VideoCallStage({
     }
     if (!room.ended) {
       try {
-        const response = await fetch(`/api/chat/video-rooms/${encodeURIComponent(roomId)}/end`, {
+        const response = await fetch(chatbotApiUrl(`/api/chat/video-rooms/${encodeURIComponent(roomId)}/end`), {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ ticket }),

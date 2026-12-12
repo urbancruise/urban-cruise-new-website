@@ -1,26 +1,17 @@
 
-import { redirect } from "next/navigation";
+"use client";
 
-export default async function LegacyBookingPage({
-  params,
-  searchParams,
-}: {
-  params: Promise<{ location: string }>;
-  searchParams: Promise<Record<string, string | string[] | undefined>>;
-}) {
-  const [{ location }, query] = await Promise.all([params, searchParams]);
-  const queryString = new URLSearchParams();
+import { useEffect } from "react";
+import { useParams } from "next/navigation";
 
-  for (const [key, value] of Object.entries(query)) {
-    if (Array.isArray(value)) {
-      value.forEach((item) => queryString.append(key, item));
-    } else if (value !== undefined) {
-      queryString.set(key, value);
-    }
-  }
+export default function LegacyBookingPage() {
+  const { location } = useParams<{ location: string }>();
 
-  const suffix = queryString.toString();
-  redirect(
-    `/${location}/get-a-quotation-route-infomation${suffix ? `?${suffix}` : ""}`,
-  );
+  useEffect(() => {
+    window.location.replace(
+      `/${encodeURIComponent(location)}/get-a-quotation-route-infomation${window.location.search}`,
+    );
+  }, [location]);
+
+  return <p className="p-6 text-center">Redirecting to the quote form...</p>;
 }

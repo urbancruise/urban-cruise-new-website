@@ -14,6 +14,7 @@ import {
   FaUserTie,
 } from "react-icons/fa";
 import { useLocation } from "@/app/context/LocationContext";
+import { cmsApiUrl } from "@/lib/api-urls";
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
@@ -143,7 +144,9 @@ export default function OfferPopup() {
     const loadOffer = async () => {
       try {
         const response = await fetch(
-          `/api/offer-popup?city=${encodeURIComponent(location)}`,
+          cmsApiUrl(
+            `/api/public/offer-popup?city=${encodeURIComponent(location)}`
+          ),
           { cache: "no-store", signal: controller.signal }
         );
 
@@ -221,7 +224,7 @@ export default function OfferPopup() {
 
     setIsSubmitting(true);
     try {
-      const response = await fetch("/api/quick-calls", {
+      const response = await fetch(cmsApiUrl("/api/public/quick-calls"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

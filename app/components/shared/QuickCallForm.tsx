@@ -3,6 +3,7 @@
 
 import { FaPhoneAlt, FaUser, FaArrowRight } from "react-icons/fa";
 import { useState, type FormEvent } from "react";
+import { cmsApiUrl } from "@/lib/api-urls";
 
 interface QuickCallContent {
   icon?: string;
@@ -58,7 +59,7 @@ export default function QuickCallForm({
 
     setIsSubmitting(true);
     try {
-      const response = await fetch("/api/quick-calls", {
+      const response = await fetch(cmsApiUrl("/api/public/quick-calls"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

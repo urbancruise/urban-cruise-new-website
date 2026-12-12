@@ -14,7 +14,13 @@ import { getVehicleSeoContent } from "@/lib/vehicle-seo";
 import { serviceSchema, webPageSchema } from "@/lib/schema";
 
 import { getVehicle, getSeoByPath } from "@/lib/cms";
+import { getWebsiteBlogs } from "@/lib/cms";
 import { getCmsSeoMetadata } from "@/lib/cms-seo-metadata";
+import { getAvailableLocations } from "@/app/lib/location";
+import { vehicleUrlMappings } from "@/app/lib/vehicleUrlMappings";
+import { serviceUrlMappings } from "@/app/lib/serviceUrlMappings";
+import { CAREER_DEPARTMENTS } from "@/app/components/careers/ui/careerRoles";
+import { getBlogSlug } from "@/app/lib/blogSlug";
 
 import VehicleSelector from "@/app/components/VehicleSelector";
 import ServiceSelector from "@/app/components/ServiceSelector";
@@ -24,10 +30,7 @@ import { getCareerDepartmentBySlug } from "@/app/components/careers/ui/careerRol
 import JsonLd from "@/app/components/seo/JsonLd";
 import Breadcrumb from "@/app/components/seo/Breadcrumb";
 
-// ============================================================
-// CONFIG
-// ============================================================
-export const revalidate = 60;
+export const dynamicParams = false;
 
 // ============================================================
 // TYPES
@@ -37,6 +40,31 @@ interface PageProps {
     location: string;
     vehicle: string;
   }>;
+}
+
+export async function generateStaticParams({
+  params: { location },
+}: {
+  params: { location: string };
+}) {
+  const [locations, blogData] = await Promise.all([
+    getAvailableLocations(),
+    getWebsiteBlogs(location),
+  ]);
+  if (!locations.some((entry) => entry.slug === location && !entry.isGlobal)) {
+    return [];
+  }
+
+  const slugs = new Set([
+    ...Object.values(vehicleUrlMappings[location] ?? {}),
+    ...Object.values(serviceUrlMappings[location] ?? {}),
+    ...CAREER_DEPARTMENTS.map((department) => department.slug),
+    ...blogData.blogs.map(getBlogSlug),
+  ]);
+
+  return [...slugs]
+    .filter((slug) => /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug))
+    .map((vehicle) => ({ vehicle }));
 }
 
 // ============================================================
@@ -253,10 +281,12 @@ export default async function DynamicPage({ params }: PageProps) {
   const serviceType = SERVICE_SLUG_TO_TYPE[vehicle];
 
   if (!vehicleType && !serviceType) {
+    const blogData = await getWebsiteBlogs(location);
     return (
       <ManagedBlogDetailPage
         blogIdentifier={vehicle}
         citySlug={location}
+        initialBlogs={blogData.blogs}
       />
     );
   }

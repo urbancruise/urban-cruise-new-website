@@ -10,6 +10,7 @@ import { HiSparkles } from "react-icons/hi2";
 import { MdOutlineSupportAgent } from "react-icons/md";
 import { io } from "socket.io-client";
 import { useLocation } from "@/app/context/LocationContext";
+import { chatbotApiUrl } from "@/lib/api-urls";
 import ChatLeadForm, { type ChatLeadFormValues } from "@/app/components/chatbot/ChatLeadForm";
 
 const VideoCallWidget = dynamic(() => import("@/app/components/chatbot/VideoCallWidget"), { ssr: false });
@@ -139,8 +140,10 @@ export default function ChatWidgetEmbed() {
       setError("");
       try {
         const [configResponse, categoriesResponse] = await Promise.all([
-          fetch("/api/chat/config", { cache: "no-store" }),
-          fetch("/api/chat/faqs/categories", { cache: "no-store" }),
+          fetch(chatbotApiUrl("/api/chat/config"), { cache: "no-store" }),
+          fetch(chatbotApiUrl("/api/chat/faqs/categories"), {
+            cache: "no-store",
+          }),
         ]);
 
         if (!configResponse.ok || !categoriesResponse.ok) {
@@ -158,7 +161,7 @@ export default function ChatWidgetEmbed() {
         let token = "";
         let history: ChatMessage[] = [];
         if (storedToken && /^[a-f0-9]{64}$/i.test(storedToken)) {
-          const historyResponse = await fetch("/api/chat/messages", {
+          const historyResponse = await fetch(chatbotApiUrl("/api/chat/messages"), {
             headers: { Authorization: `Bearer ${storedToken}` },
             cache: "no-store",
           });
@@ -182,7 +185,7 @@ export default function ChatWidgetEmbed() {
         }
 
         if (!token) {
-          const sessionResponse = await fetch("/api/chat/sessions", {
+          const sessionResponse = await fetch(chatbotApiUrl("/api/chat/sessions"), {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ languageCode: "en", locationSlug }),
@@ -241,7 +244,7 @@ export default function ChatWidgetEmbed() {
 
     async function refreshHistory() {
       try {
-        const response = await fetch("/api/chat/messages", {
+        const response = await fetch(chatbotApiUrl("/api/chat/messages"), {
           headers: { Authorization: `Bearer ${sessionToken}` },
           cache: "no-store",
         });
@@ -353,7 +356,7 @@ export default function ChatWidgetEmbed() {
       if (polling) return;
       polling = true;
       try {
-        const response = await fetch("/api/chat/messages", {
+        const response = await fetch(chatbotApiUrl("/api/chat/messages"), {
           headers: { Authorization: `Bearer ${sessionToken}` },
           cache: "no-store",
         });
@@ -474,7 +477,7 @@ export default function ChatWidgetEmbed() {
     setError("");
     addMessage("user", input.text);
     try {
-      const response = await fetch("/api/chat/messages", {
+      const response = await fetch(chatbotApiUrl("/api/chat/messages"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ ...input, sessionToken, languageCode: language }),
@@ -536,7 +539,7 @@ export default function ChatWidgetEmbed() {
 
     const idempotencyKey = leadIdempotencyKey.current ?? crypto.randomUUID();
     leadIdempotencyKey.current = idempotencyKey;
-    const response = await fetch("/api/chat/leads", {
+    const response = await fetch(chatbotApiUrl("/api/chat/leads"), {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({

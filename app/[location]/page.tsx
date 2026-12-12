@@ -22,8 +22,6 @@ import DownloadApp from "@/app/components/download-app/DownloadApp";
 import JsonLd from "@/app/components/seo/JsonLd";
 import Breadcrumb from "@/app/components/seo/Breadcrumb";
 
-export const revalidate = 60;
-
 interface PageProps {
   params: Promise<{ location: string }>;
 }

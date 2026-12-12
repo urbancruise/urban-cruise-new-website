@@ -15,22 +15,7 @@ import {
   getBlogSlug,
   getBlogSlugFromTitle,
 } from "@/app/lib/blogSlug";
-
-interface WebsiteBlog {
-  id: number;
-  slug?: string | null;
-  title: string;
-  authorName: string;
-  paragraph: string;
-  image: string;
-  categories: string[];
-  citySlugs: string[];
-  createdAt: string;
-}
-
-interface BlogResponse {
-  blogs: WebsiteBlog[];
-}
+import type { WebsiteBlog } from "@/lib/cms";
 
 interface TableOfContentsItem {
   id: string;
@@ -118,60 +103,18 @@ function flattenTableOfContents(
 export default function ManagedBlogDetailPage({
   blogIdentifier,
   citySlug,
+  initialBlogs,
 }: {
   blogIdentifier: string;
   citySlug?: string;
+  initialBlogs: WebsiteBlog[];
 }) {
-  const [blogs, setBlogs] = useState<WebsiteBlog[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
+  const blogs = initialBlogs;
   const [tableOfContents, setTableOfContents] = useState<TableOfContentsItem[]>([]);
   const [isTableOfContentsOpen, setIsTableOfContentsOpen] = useState(true);
   const blogContentRef = useRef<HTMLDivElement>(null);
   const pathname = usePathname();
   const router = useRouter();
-
-  useEffect(() => {
-    const controller = new AbortController();
-
-    async function loadBlogs(showLoading = true) {
-      if (showLoading) setLoading(true);
-      setError("");
-
-      try {
-        const query = citySlug
-          ? `?${new URLSearchParams({ city: citySlug }).toString()}`
-          : "";
-        const response = await fetch(`/api/blogs${query}`, {
-          signal: controller.signal,
-        });
-        const result = (await response.json()) as BlogResponse & {
-          error?: string;
-        };
-        if (!response.ok) {
-          throw new Error(result.error || "Could not load blog posts.");
-        }
-        setBlogs(result.blogs || []);
-      } catch (loadError) {
-        if (loadError instanceof Error && loadError.name === "AbortError") return;
-        setError(
-          loadError instanceof Error
-            ? loadError.message
-            : "Could not load blog posts."
-        );
-      } finally {
-        if (!controller.signal.aborted) setLoading(false);
-      }
-    }
-
-    void loadBlogs();
-    const refreshOnFocus = () => void loadBlogs(false);
-    window.addEventListener("focus", refreshOnFocus);
-    return () => {
-      controller.abort();
-      window.removeEventListener("focus", refreshOnFocus);
-    };
-  }, [citySlug]);
 
   const blog = blogs.find(
     (post) =>
@@ -266,46 +209,7 @@ export default function ManagedBlogDetailPage({
     <main className="min-h-screen bg-[#f6f8f7] pb-10 pt-24 sm:pb-12 sm:pt-28 md:pb-16 md:pt-32">
       <div className="mx-auto grid w-full max-w-[1440px] items-start gap-8 px-4 xs:px-5 sm:px-8 md:px-10 lg:grid-cols-[minmax(0,2fr)_minmax(260px,1fr)] lg:gap-10 lg:px-12 xl:gap-16 xl:px-16">
         <section className="min-w-0">
-          {loading && (
-            <>
-              <p role="status" className="sr-only">
-                Loading blog post...
-              </p>
-              <article
-                aria-hidden="true"
-                className="animate-pulse overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm sm:rounded-3xl"
-              >
-                <div className="aspect-[16/9] max-h-[520px] bg-gray-200 sm:aspect-[16/8]" />
-                <div className="space-y-5 p-5 sm:p-7 md:p-9 lg:p-10">
-                  <div className="h-4 w-2/5 rounded bg-gray-200" />
-                  <div className="flex gap-2">
-                    <div className="h-6 w-20 rounded-full bg-gray-200" />
-                    <div className="h-6 w-24 rounded-full bg-gray-200" />
-                  </div>
-                  <div className="space-y-2">
-                    <div className="h-8 w-4/5 rounded bg-gray-200" />
-                    <div className="h-8 w-3/5 rounded bg-gray-200" />
-                  </div>
-                  <div className="space-y-3 pt-2">
-                    {Array.from({ length: 8 }, (_, index) => (
-                      <div
-                        key={`paragraph-skeleton-${index}`}
-                        className={`h-4 rounded bg-gray-200 ${
-                          index % 3 === 2 ? "w-3/4" : "w-full"
-                        }`}
-                      />
-                    ))}
-                  </div>
-                </div>
-              </article>
-            </>
-          )}
-          {error && (
-            <p role="alert" className="rounded-xl bg-red-50 p-4 text-sm text-red-700">
-              {error}
-            </p>
-          )}
-          {!loading && !error && !blog && (
+          {!blog && (
             <div className="rounded-xl border border-gray-100 p-6 text-center">
               <p className="text-gray-600">Blog post not found.</p>
               <Link
@@ -316,7 +220,7 @@ export default function ManagedBlogDetailPage({
               </Link>
             </div>
           )}
-          {!loading && blog && (
+          {blog && (
             <article className="overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm sm:rounded-3xl">
                 <div className="relative aspect-[16/9] max-h-[520px] overflow-hidden bg-gray-100 sm:aspect-[16/8]">
                   <Image
@@ -415,22 +319,7 @@ export default function ManagedBlogDetailPage({
             <span className="h-1 w-8 rounded-full bg-[#03C35E]" />
           </div>
           <div className="flex flex-col gap-4">
-            {loading
-              ? Array.from({ length: 3 }, (_, index) => (
-                  <div
-                    key={`related-skeleton-${index}`}
-                    aria-hidden="true"
-                    className="flex animate-pulse items-start gap-3 border-b border-gray-100 pb-4 last:border-0 last:pb-0"
-                  >
-                    <div className="h-[72px] w-24 shrink-0 rounded-xl bg-gray-200" />
-                    <div className="flex min-w-0 flex-1 flex-col gap-2 py-1">
-                      <div className="h-4 w-full rounded bg-gray-200" />
-                      <div className="h-4 w-4/5 rounded bg-gray-200" />
-                      <div className="mt-1 h-3 w-3/5 rounded bg-gray-200" />
-                    </div>
-                  </div>
-                ))
-              : relatedPosts.map((post) => (
+            {relatedPosts.map((post) => (
               <article
                 key={post.id}
                 className="group flex items-start gap-3 border-b border-gray-100 pb-4 last:border-0 last:pb-0"
@@ -458,7 +347,7 @@ export default function ManagedBlogDetailPage({
                 </div>
               </article>
                 ))}
-            {!loading && blog && relatedPosts.length === 0 && (
+            {blog && relatedPosts.length === 0 && (
               <div className="rounded-xl bg-gray-50 p-4">
                 <p className="text-sm leading-relaxed text-gray-600">
                   No related posts in this category yet.

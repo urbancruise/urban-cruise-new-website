@@ -23,6 +23,7 @@ import {
 } from "react-icons/fa";
 import { MdOutlineLuggage } from "react-icons/md";
 import type { IconType } from "react-icons";
+import { cmsApiUrl } from "@/lib/api-urls";
 
 const vehicleOptions = [
   {
@@ -384,13 +385,13 @@ export default function GetAQuotePage() {
       throw new Error("Enter your full name and a valid 10 digit phone number.");
     }
 
-    const response = await fetch("/api/quotes", {
+    const response = await fetch(cmsApiUrl("/api/public/quotes"), {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         full_name: formData.name,
         phone_number: `+91 ${formData.phone}`,
-        city_name: cityName,
+        city: cityName,
       }),
     });
     const draft = await readApiResponse<{
@@ -446,27 +447,32 @@ export default function GetAQuotePage() {
         setQuoteDraft(draft);
       }
 
-      const response = await fetch(`/api/quotes/${draft.quote_id}`, {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          quote_token: draft.quote_token,
-          full_name: formData.name,
-          phone_number: phoneNumber,
-          city_name: cityName,
-          email: formData.email,
-          message: formData.message,
-          pickup_address: formData.pickup,
-          pickup_date: formData.pickupDate,
-          drop_address: formData.drop,
-          drop_date: formData.dropDate,
-          travel_itinerary: formData.itinerary,
-          passenger_count: Number(formData.passengers),
-          luggage_count: Number(formData.luggage),
-          vehicle_category: selectedCategory,
-          vehicle_name: selectedVehicle,
-        }),
-      });
+      const response = await fetch(
+        cmsApiUrl(`/api/public/quotes/${draft.quote_id}`),
+        {
+          method: "PUT",
+          headers: {
+            "Content-Type": "application/json",
+            "x-quote-token": draft.quote_token,
+          },
+          body: JSON.stringify({
+            full_name: formData.name,
+            phone_number: phoneNumber,
+            city: cityName,
+            email: formData.email,
+            message: formData.message,
+            pickup_address: formData.pickup,
+            pickup_date: formData.pickupDate,
+            drop_address: formData.drop,
+            drop_date: formData.dropDate,
+            travel_itinerary: formData.itinerary,
+            passenger_count: Number(formData.passengers),
+            luggage_count: Number(formData.luggage),
+            vehicle_category: selectedCategory,
+            vehicle_name: selectedVehicle,
+          }),
+        },
+      );
       await readApiResponse<unknown>(response);
       setHasSubmitted(true);
       setShowThankYou(true); // open the Thank You popup

@@ -1,4 +1,6 @@
 // app/lib/location.ts
+import { cmsApiUrl } from "@/lib/api-urls";
+
 // Fallback if CMS is unreachable
 export const FALLBACK_LOCATIONS = ["delhi", "gurugram", "mumbai", "pune"];
 
@@ -96,7 +98,7 @@ export async function getAvailableLocations(): Promise<LocationOption[]> {
       ? cms.cities.map((c) => ({
           slug: c.slug || slugify(c.name),
           name: c.name,
-          imageUrl: (c as any).image_url || null,
+          imageUrl: c.image_url || null,
         }))
       : FALLBACK_LOCATIONS.map((slug) => ({
           slug,
@@ -139,7 +141,9 @@ export async function fetchAvailableLocationsClient(): Promise<
   LocationOption[]
 > {
   try {
-    const res = await fetch("/api/locations", { cache: "no-store" });
+    const res = await fetch(cmsApiUrl("/api/public/cities"), {
+      cache: "no-store",
+    });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = (await res.json()) as {
       cities: Array<{

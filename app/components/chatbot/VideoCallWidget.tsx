@@ -15,6 +15,7 @@ import {
   FaVideo,
 } from "react-icons/fa";
 import VideoCallStage from "@/app/components/chatbot/VideoCallStage";
+import { chatbotApiUrl } from "@/lib/api-urls";
 
 const CALL_START_HOUR = 11;
 const CALL_END_HOUR = 19;
@@ -95,7 +96,7 @@ export default function VideoCallWidget({
   const getCurrentSessionToken = async (): Promise<string> => {
     if (sessionToken) return sessionToken;
 
-    const res = await fetch("/api/chat/sessions", {
+    const res = await fetch(chatbotApiUrl("/api/chat/sessions"), {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ languageCode: "en", locationSlug }),
@@ -117,7 +118,7 @@ export default function VideoCallWidget({
       const currentToken = await getCurrentSessionToken();
       const mediaPermission = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
       mediaPermission.getTracks().forEach(track => track.stop());
-      const requestResponse = await fetch("/api/chat/video-request", {
+      const requestResponse = await fetch(chatbotApiUrl("/api/chat/video-request"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -174,7 +175,7 @@ export default function VideoCallWidget({
       const [hours, minutes] = selectedTime.split(":").map(Number);
       const callDate = new Date(`${selectedDateValue}T00:00:00`);
       callDate.setHours(hours, minutes, 0, 0);
-      const response = await fetch("/api/chat/video-request", {
+      const response = await fetch(chatbotApiUrl("/api/chat/video-request"), {
         method: isRescheduling ? "PATCH" : "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(isRescheduling
@@ -227,7 +228,7 @@ export default function VideoCallWidget({
 
   const endCall = () => {
     if (callRoomId && callTicket) {
-      void fetch(`/api/chat/video-rooms/${encodeURIComponent(callRoomId)}/end`, {
+      void fetch(chatbotApiUrl(`/api/chat/video-rooms/${encodeURIComponent(callRoomId)}/end`), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ ticket: callTicket }),

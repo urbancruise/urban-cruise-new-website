@@ -5,6 +5,7 @@ import BlogSelector from "@/app/components/BlogSelector";
 import { createLocationMetadata } from "@/lib/seo";
 import { getCmsSeoMetadata } from "@/lib/cms-seo-metadata";
 import PageJsonLd from "@/app/components/seo/PageJsonLd";
+import { getWebsiteBlogs } from "@/lib/cms";
 
 interface BlogPageProps {
   params: Promise<{ location: string }>;
@@ -24,6 +25,7 @@ export default async function BlogPage({ params }: BlogPageProps) {
 
   const valid = await isValidLocationAsync(location);
   if (!valid) notFound();
+  const blogData = await getWebsiteBlogs(location);
 
   return (
     <>
@@ -32,7 +34,7 @@ export default async function BlogPage({ params }: BlogPageProps) {
         description={`Travel guides and vehicle rental advice for ${location} from Urban Cruise.`}
         path={`/${location}/blog`}
       />
-      <BlogSelector citySlug={location} />
+      <BlogSelector citySlug={location} initialData={blogData} />
     </>
   );
 }
