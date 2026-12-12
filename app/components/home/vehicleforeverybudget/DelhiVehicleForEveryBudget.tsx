@@ -134,7 +134,8 @@ export default function DelhiVehicleForEveryBudget({
     content?.description ??
     "From economical rides to premium and luxury vehicles, Urban Cruise offers a wide range of vehicles to match your travel needs, comfort, and budget.";
   const illustration =
-    content?.illustration ?? "/images/vehicleforeverybudget/5.webp";
+    content?.illustration?.trim() ||
+    "/images/vehicleforeverybudget/5.webp";
 
   // ✅ FIX: illustration alt tag
   const illustrationAlt =

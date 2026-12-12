@@ -56,7 +56,10 @@ export default function HowItWorks({ content }: HowItWorksProps) {
           number: s.number || String(i + 1).padStart(2, "0"),
           title: s.title || "",
           description: s.description || "",
-          image: s.image || FALLBACK_STEPS[i]?.image || "",
+          image:
+            s.image ||
+            FALLBACK_STEPS[i]?.image ||
+            "/images/howitworks/1st.webp",
           imageAlt: getCmsImageAlt(s, s.title || "Travel booking step"),
           color: i % 2 === 0 ? GREEN : ORANGE,
         }))

@@ -12,9 +12,6 @@ import {
   FaCheckCircle,
 } from "react-icons/fa";
 
-const GREEN = "#03C35E";
-const DARK_GREEN = "#087F35";
-const ORANGE = "#F7941E";
 
 type Benefit = {
   number: string;

@@ -1,7 +1,8 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import type { MouseEvent } from "react";
+import Image from "next/image";
 
 const stats = [
   { id: 1, value: '10', label: 'Handpicked resorts' },
@@ -406,10 +407,13 @@ function ResortCard({ resort }: { resort: ResortContent }) {
           }}
         >
           {resort.images.map((img, idx) => (
-            <img
+            <Image
               key={idx}
               src={img}
               alt={`${resort.name} - image ${idx + 1}`}
+              width={600}
+              height={336}
+              unoptimized
               className="w-full h-full object-cover shrink-0"
             />
           ))}

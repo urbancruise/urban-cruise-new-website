@@ -1,7 +1,7 @@
 // app/components/LocationModal.tsx
 "use client";
 
-import { useState, useEffect, useRef, useMemo } from "react";
+import { useState, useEffect, useRef, useMemo, useCallback } from "react";
 import { useLocation } from "@/app/context/LocationContext";
 import { formatLocationName } from "@/app/lib/location";
 import Image from "next/image";
@@ -88,6 +88,12 @@ export default function LocationModal({
   const [activeFilter, setActiveFilter] = useState<string>("all");
   const modalRef = useRef<HTMLDivElement>(null);
 
+  const closeModal = useCallback(() => {
+    setSearchTerm("");
+    setActiveFilter("all");
+    onClose();
+  }, [onClose]);
+
   // Close on outside click
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -95,7 +101,7 @@ export default function LocationModal({
         modalRef.current &&
         !modalRef.current.contains(event.target as Node)
       ) {
-        onClose();
+        closeModal();
       }
     };
     if (isOpen) {
@@ -106,28 +112,20 @@ export default function LocationModal({
       document.removeEventListener("mousedown", handleClickOutside);
       document.body.style.overflow = "unset";
     };
-  }, [isOpen, onClose]);
+  }, [isOpen, closeModal]);
 
   // Close on ESC
   useEffect(() => {
     const handleEsc = (event: KeyboardEvent) => {
-      if (event.key === "Escape") onClose();
+      if (event.key === "Escape") closeModal();
     };
     if (isOpen) document.addEventListener("keydown", handleEsc);
     return () => document.removeEventListener("keydown", handleEsc);
-  }, [isOpen, onClose]);
-
-  // Reset UI state on open
-  useEffect(() => {
-    if (isOpen) {
-      setSearchTerm("");
-      setActiveFilter("all");
-    }
-  }, [isOpen]);
+  }, [isOpen, closeModal]);
 
   const handleLocationSelect = (loc: string) => {
     setLocation(loc);
-    onClose();
+    closeModal();
   };
 
   const handlePillClick = (loc: string) => {
@@ -166,7 +164,7 @@ export default function LocationModal({
       >
         {/* Close button */}
         <button
-          onClick={onClose}
+          onClick={closeModal}
           className="absolute right-2 sm:right-3 md:right-4 top-2 sm:top-3 md:top-4 z-10 w-7 h-7 sm:w-8 sm:h-8 md:w-9 md:h-9 rounded-full bg-gray-100 hover:bg-gray-200 flex items-center justify-center text-gray-500 transition-all duration-300 hover:scale-110"
           aria-label="Close modal"
         >

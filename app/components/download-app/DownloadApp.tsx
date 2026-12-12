@@ -588,7 +588,7 @@ export default function DownloadApp({ content }: DownloadAppProps) {
 
         <div className="mt-10 sm:mt-12 md:mt-14 lg:mt-16">
           <div className="flex w-full max-w-[800px] flex-col overflow-hidden rounded-2xl border border-[#dfe5df] bg-white px-4 py-3 shadow-sm sm:flex-row sm:px-0 sm:py-0">
-            {stats.map((stat: any, index: number) => {
+            {stats.map((stat: DownloadAppStat, index: number) => {
               const Icon = getStatIcon(stat.icon);
               return (
                 <div

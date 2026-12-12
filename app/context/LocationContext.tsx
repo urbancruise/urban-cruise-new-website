@@ -120,6 +120,14 @@ export function LocationProvider({ children }: { children: React.ReactNode }) {
   const getLocationUrl = (path: string) => {
     const currentPathSegments = pathname?.split("/").filter(Boolean) || [];
 
+    if (path === "/book") {
+      const routeLocation = currentPathSegments[0];
+      if (routeLocation && availableLocations.includes(routeLocation)) {
+        return `/${routeLocation}/get-a-quotation-route-infomation`;
+      }
+      return "/get-a-quotation-trip-information";
+    }
+
     if (path === "/faqs") {
       const routeLocation = currentPathSegments[0];
       if (routeLocation && availableLocations.includes(routeLocation)) {
@@ -139,9 +147,6 @@ export function LocationProvider({ children }: { children: React.ReactNode }) {
 
     // Global OR no location selected → return path as-is
     if (!selectedLocation || selectedLocation === GLOBAL_LOCATION.slug) {
-      if (path === "/book") {
-        return "/delhi/get-a-quotation-route-infomation";
-      }
       return path || "/";
     }
 

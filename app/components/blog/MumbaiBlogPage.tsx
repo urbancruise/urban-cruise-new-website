@@ -1,7 +1,7 @@
 // app/components/blog/MumbaiBlogPage.tsx
 "use client";
 
-import { FaSearch, FaCalendar, FaUser, FaTag, FaArrowRight, FaClock, FaEye, FaFilm, FaUmbrellaBeach } from "react-icons/fa";
+import { FaSearch, FaCalendar, FaUser, FaArrowRight, FaClock } from "react-icons/fa";
 import { useState } from "react";
 import OurTrustedPartner from "../ourtrustedpartner/OurTrustedPartner";
 import MumbaiVehicleRentalServiceInIndia from "../home/vehiclerentalserviceinindia/MumbaiVehicleRentalServiceInIndia";

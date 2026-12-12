@@ -325,9 +325,14 @@ function ThankYouModal({
   );
 }
 
-export default function GetAQuotePage() {
+export default function GetAQuotePage({
+  location: providedLocation,
+}: {
+  location?: string;
+} = {}) {
   const router = useRouter();
-  const { location } = useParams<{ location: string }>();
+  const params = useParams<{ location?: string }>();
+  const location = providedLocation ?? params.location ?? "global";
   const searchParams = useSearchParams();
   const cityName = location
     .split("-")

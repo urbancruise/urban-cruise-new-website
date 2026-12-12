@@ -31,7 +31,11 @@ export default function PartnershipProgram({ content }) {
   const paragraph =
     content?.paragraph?.trim() ||
     "We are growing rapidly and need partners who are passionate about travel and want to change the bus rental landscape in India. Join us and maximize earnings from your vehicles.";
-  const image = content?.image?.trim() || "/images/partnership/team-meeting.webp";
+  const image =
+    content?.image?.trim() &&
+    content.image.trim() !== "/images/partnership/team-meeting.webp"
+      ? content.image.trim()
+      : "/images/hero/vehicleImage.webp";
   const imageAlt =
     content?.imageAlt?.trim() || "Urban Cruise team meeting with fleet partners";
   const badgeText = content?.badgeText?.trim() || "7 cities and growing";

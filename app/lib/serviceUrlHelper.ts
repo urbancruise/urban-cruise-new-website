@@ -93,25 +93,70 @@ export function isVehiclePath(path: string): boolean {
   return VEHICLE_PATHS.some(p => cleanPath.includes(p));
 }
 
+const GLOBAL_SERVICE_URLS: Record<string, string> = {
+  'jim-corbett': '/jim-corbett',
+  'delhi-to-jim-corbett-vehicle-rental': '/jim-corbett',
+  'do-dham-yatra-package': '/do-dham-yatra-package',
+  'char-dham-yatra-package': '/char-dham-yatra-package',
+  'pilgrimage-vehicle-rental': '/pilgrimage-vehicle-rental',
+  'wedding-cars-and-bus-rental-delhi': '/wedding',
+  'corporate-travel-rental-service': '/corporate-travel-rental-service',
+  'vacation-bus-and-car-rentals-in-delhi': '/vacations',
+  'bus-and-car-rental-for-local-travel': '/bus-and-car-rental-for-local-travel',
+  'bus-rental-for-local-travel-sightseeing-in-mumbai-mumbai-darshan-airport-transfer':
+    '/bus-and-car-rental-for-local-travel',
+};
+
+const LOCATION_SERVICE_URLS: Record<string, Record<string, string>> = {
+  delhi: {
+    'delhi-to-jim-corbett-vehicle-rental':
+      '/delhi/delhi-to-jim-corbett-vehicle-rental',
+    'wedding-cars-and-bus-rental-delhi':
+      '/delhi/wedding-cars-and-bus-rental-delhi',
+    'vacation-bus-and-car-rentals-in-delhi':
+      '/delhi/vacation-bus-and-car-rentals-in-delhi',
+  },
+  gurugram: {
+    'delhi-to-jim-corbett-vehicle-rental':
+      '/gurugram/gurugram-to-jim-corbett-vehicle-rental',
+    'wedding-cars-and-bus-rental-delhi':
+      '/gurugram/wedding-cars-and-bus-rental-gurugram',
+    'vacation-bus-and-car-rentals-in-delhi':
+      '/gurugram/vacation-bus-and-car-rentals-in-gurugram',
+  },
+  mumbai: {
+    'delhi-to-jim-corbett-vehicle-rental':
+      '/mumbai/mumbai-to-jim-corbett-vehicle-rental',
+    'pilgrimage-vehicle-rental':
+      '/mumbai/pilgrimage-tours-in-mumbai-pilgrimage-bus-rental-in-mumbai',
+    'corporate-travel-rental-service':
+      '/mumbai/corporate-bus-service-in-mumbai-corporate-travel-in-mumbai',
+    'bus-and-car-rental-for-local-travel':
+      '/mumbai/bus-rental-for-local-travel-sightseeing-in-mumbai-mumbai-darshan-airport-transfer',
+    'wedding-cars-and-bus-rental-delhi':
+      '/mumbai/wedding-car-rental-in-mumbai-wedding-bus-rental-in-mumbai',
+    'vacation-bus-and-car-rentals-in-delhi':
+      '/mumbai/vacation-bus-rentals-in-mumbai-holiday-tours-in-mumbai',
+  },
+  pune: {
+    'delhi-to-jim-corbett-vehicle-rental':
+      '/pune/pune-to-jim-corbett-vehicle-rental',
+    'wedding-cars-and-bus-rental-delhi':
+      '/pune/wedding-cars-and-bus-rental-pune',
+    'vacation-bus-and-car-rentals-in-delhi':
+      '/pune/vacation-bus-and-car-rentals-in-pune',
+  },
+};
+
 export function getFullServiceUrl(location: string, path: string): string {
   const cleanPath = path.startsWith('/') ? path.slice(1) : path;
 
-  if (
-    location === 'global' &&
-    (cleanPath === 'jim-corbett' ||
-      cleanPath === 'delhi-to-jim-corbett-vehicle-rental')
-  ) {
-    return '/jim-corbett';
+  if (location === 'global') {
+    return GLOBAL_SERVICE_URLS[cleanPath] ?? `/${cleanPath}`;
   }
 
-  if (
-    location === 'global' &&
-    (cleanPath === 'bus-and-car-rental-for-local-travel' ||
-      cleanPath ===
-        'bus-rental-for-local-travel-sightseeing-in-mumbai-mumbai-darshan-airport-transfer')
-  ) {
-    return '/bus-and-car-rental-for-local-travel';
-  }
+  const locationUrl = LOCATION_SERVICE_URLS[location]?.[cleanPath];
+  if (locationUrl) return locationUrl;
   
   // If path already has location, return as is
   if (AVAILABLE_LOCATIONS.includes(cleanPath.split('/')[0])) {

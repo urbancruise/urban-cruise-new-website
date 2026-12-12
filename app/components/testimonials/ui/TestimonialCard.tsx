@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import {
   FaStar,
   FaCheckCircle,
@@ -50,9 +51,12 @@ export default function TestimonialCard({ item }: TestimonialCardProps) {
       {/* ── FLOATING AVATAR ── */}
       <div className="relative -mt-7 ml-6 flex items-end justify-between">
         <div className="relative">
-          <img
+          <Image
             src={item.avatar}
             alt={`${item.name} profile`}
+            width={56}
+            height={56}
+            unoptimized
             loading="lazy"
             className="h-14 w-14 rounded-full border-4 border-white bg-white object-cover shadow-md"
           />

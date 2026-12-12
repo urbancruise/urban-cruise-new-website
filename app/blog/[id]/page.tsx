@@ -6,9 +6,11 @@ interface BlogDetailPageProps {
   params: Promise<{ id: string }>;
 }
 
+export const dynamicParams = false;
+
 export async function generateStaticParams() {
   const { blogs } = await getWebsiteBlogs();
-  return blogs.flatMap((blog) => {
+  const params = blogs.flatMap((blog) => {
     const identifiers = new Set([
       getBlogSlug(blog),
       `blog-${blog.id}`,
@@ -18,6 +20,8 @@ export async function generateStaticParams() {
       .filter((id) => /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id))
       .map((id) => ({ id }));
   });
+
+  return params.length > 0 ? params : [{ id: "blog-unavailable" }];
 }
 
 export default async function BlogDetailPage({ params }: BlogDetailPageProps) {

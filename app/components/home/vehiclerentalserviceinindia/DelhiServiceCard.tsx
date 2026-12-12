@@ -50,8 +50,14 @@ export default function DelhiServiceCard({ content }: Props) {
   const description =
     cms.description ||
     "We take pride in delivering comfortable rides, on-time service and memorable journeys for every customer.";
-  const cities: ServiceCityItem[] =
+  const sourceCities =
     cms.cities && cms.cities.length > 0 ? cms.cities : FALLBACK_CITIES;
+  const cities: ServiceCityItem[] = sourceCities.map((city, index) => ({
+    ...city,
+    image:
+      city.image?.trim() ||
+      FALLBACK_CITIES[index % FALLBACK_CITIES.length].image,
+  }));
   const [slideIndex, setSlideIndex] = useState(0);
   const [isHovered, setIsHovered] = useState(false);
   const [isFocused, setIsFocused] = useState(false);

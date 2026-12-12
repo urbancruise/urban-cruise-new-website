@@ -5,8 +5,6 @@
 // ============================================================
 export const legacyRedirects: Record<string, string> = {
   "/global/faqs": "/faqs",
-  "/get-a-quotation-trip-information":
-    "/delhi/get-a-quotation-route-infomation",
   "/get-a-quotation-route-infomation":
     "/mumbai/get-a-quotation-route-infomation",
   "/hire-car-on-rent-suv-on-rent": "/delhi/car-rental-delhi",

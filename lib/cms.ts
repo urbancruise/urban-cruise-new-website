@@ -28,6 +28,19 @@ const CMS_URL = (process.env.CMS_API_URL || "http://localhost:8000").replace(
   ""
 );
 const CMS_API_KEY = process.env.CMS_API_KEY || "";
+let cmsUnavailableWarningShown = false;
+const CMS_FETCH_CACHE =
+  process.env.NODE_ENV === "development" ? "no-store" : "force-cache";
+
+function warnCmsUnavailable(error: unknown) {
+  if (cmsUnavailableWarningShown) return;
+
+  cmsUnavailableWarningShown = true;
+  const detail = error instanceof Error ? error.message : "Unknown fetch error";
+  console.warn(
+    `[cms] ${CMS_URL} unavailable; using fallback content (${detail})`
+  );
+}
 
 export async function fetchCmsQuoteApi(
   path: string,
@@ -88,10 +101,6 @@ export async function fetchCmsContactInquiryApi(
 async function cmsFetch<T>(
   path: string
 ): Promise<T | null> {
-  console.log("[cms] fetch:", `${CMS_URL}${path}`, {
-    hasKey: !!CMS_API_KEY,
-  });
-
   if (!CMS_API_KEY) {
     console.warn("[cms] CMS_API_KEY not set; using fallback content where available");
     return null;
@@ -103,10 +112,8 @@ async function cmsFetch<T>(
         "x-api-key": CMS_API_KEY,
         Accept: "application/json",
       },
-      cache: "force-cache",
+      cache: CMS_FETCH_CACHE,
     });
-
-    console.log("[cms] response:", path, res.status);
 
     if (!res.ok) {
       if (res.status === 404) return null;
@@ -116,6 +123,11 @@ async function cmsFetch<T>(
 
     return (await res.json()) as T;
   } catch (err) {
+    if (err instanceof TypeError) {
+      warnCmsUnavailable(err);
+      return null;
+    }
+
     console.error(`[cms] fetch failed: ${path}`, err);
     return null;
   }
@@ -195,6 +207,12 @@ export interface WebsiteBlogsResponse {
   categories: string[];
 }
 
+const EMPTY_WEBSITE_BLOGS: WebsiteBlogsResponse = {
+  hero: null,
+  blogs: [],
+  categories: [],
+};
+
 export async function getCities() {
   return cmsFetch<CitiesResponse>("/api/public/cities");
 }
@@ -203,24 +221,33 @@ export async function getWebsiteBlogs(
   citySlug?: string
 ): Promise<WebsiteBlogsResponse> {
   if (!CMS_API_KEY) {
-    throw new Error("CMS_API_KEY is required to generate static blog pages");
+    console.warn("[cms] CMS_API_KEY not set; using empty blog fallback");
+    return EMPTY_WEBSITE_BLOGS;
   }
 
   const url = new URL(`${CMS_URL}/api/public/blogs`);
   if (citySlug) url.searchParams.set("city", citySlug);
 
-  const response = await fetch(url, {
-    headers: {
-      "x-api-key": CMS_API_KEY,
-      Accept: "application/json",
-    },
-    cache: "force-cache",
-  });
-  if (!response.ok) {
-    throw new Error(`CMS blog request failed with status ${response.status}`);
-  }
+  try {
+    const response = await fetch(url, {
+      headers: {
+        "x-api-key": CMS_API_KEY,
+        Accept: "application/json",
+      },
+      cache: CMS_FETCH_CACHE,
+    });
+    if (!response.ok) {
+      throw new Error(`CMS blog request failed with status ${response.status}`);
+    }
 
-  return (await response.json()) as WebsiteBlogsResponse;
+    return (await response.json()) as WebsiteBlogsResponse;
+  } catch (error) {
+    if (error instanceof TypeError) {
+      warnCmsUnavailable(error);
+      return EMPTY_WEBSITE_BLOGS;
+    }
+    throw error;
+  }
 }
 
 // ============================================================

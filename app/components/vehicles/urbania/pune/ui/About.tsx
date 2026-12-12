@@ -3,7 +3,7 @@
 import AboutParagraphs from "@/app/components/home/about/AboutParagraphs";
 
 import { BsFillBusFrontFill } from "react-icons/bs";
-import { FaCarSide, FaBus, FaCar, FaBusAlt } from "react-icons/fa";
+import { FaBus, FaCar, FaBusAlt } from "react-icons/fa";
 import { IoCarSport } from "react-icons/io5";
 import { toYouTubeEmbedUrl } from "../../../../../lib/youtube";
 

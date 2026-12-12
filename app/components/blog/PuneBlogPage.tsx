@@ -1,7 +1,7 @@
 // app/components/blog/PuneBlogPage.tsx
 "use client";
 
-import { FaSearch, FaCalendar, FaUser, FaTag, FaArrowRight, FaClock, FaEye, FaUniversity, FaBook, FaTree } from "react-icons/fa";
+import { FaSearch, FaCalendar, FaUser, FaArrowRight, FaClock } from "react-icons/fa";
 import { useState } from "react";
 import OurTrustedPartner from "../ourtrustedpartner/OurTrustedPartner";
 import PuneVehicleRentalServiceInIndia from "../home/vehiclerentalserviceinindia/PuneVehicleRentalServiceInIndia";

@@ -10,7 +10,6 @@ import Testimonial from "./ui/Testimonial";
 import Faqs from "./ui/Faqs";
 import VehicleRentalServiceInIndia from "./ui/VehicleRentalServiceInIndia";
 import OurTrustedPartner from "./ui/OurTrustedPartner";
-import OurServices from "./ui/OurServices";
 import AboutService from "./ui/AboutService";
 import Wildlife from "./ui/Wildlife";
 import SafariZones from "./ui/SafariZones";

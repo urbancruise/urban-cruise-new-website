@@ -2,7 +2,7 @@
 
 import { getCmsImageAlt } from "@/app/lib/cms-image-alt";
 
-import React, { useState, useEffect, useCallback, useMemo } from "react";
+import { useState, useEffect, useCallback, useMemo } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import {

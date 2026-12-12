@@ -10,8 +10,7 @@ const DEFAULT_PARAGRAPHS = [
   "Our mission is simple: to deliver the best travel experience at the best price with 24x7 customer support and professional drivers.",
 ];
 
-// Default image: file ko public/images/about-us.jpg me rakhein
-const FALLBACK_IMAGE = "/images/about-us.jpg";
+const FALLBACK_IMAGE = "/images/hero/vehicleImage.webp";
 
 interface AboutServiceContent {
   eyebrow?: string;

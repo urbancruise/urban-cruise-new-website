@@ -1,6 +1,7 @@
 'use client';
 
-import React, { useState } from 'react';
+import { useState } from 'react';
+import Image from "next/image";
 
 const attractions: AttractionContent[] = [
   {
@@ -142,9 +143,12 @@ export default function TouristAttractions({
             >
 
               {/* Background Image */}
-              <img
+              <Image
                 src={item.image}
                 alt={item.imageAlt || item.name}
+                fill
+                sizes="(max-width: 768px) 100vw, 33vw"
+                unoptimized
                 className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
               />
 

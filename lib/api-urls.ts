@@ -1,5 +1,7 @@
 const CMS_API_URL = (
-  process.env.NEXT_PUBLIC_CMS_API_URL || "http://localhost:8000"
+  process.env.NEXT_PUBLIC_CMS_API_URL ||
+  process.env.NEXT_PUBLIC_CMS_URL ||
+  "http://localhost:8000"
 ).replace(/\/$/, "");
 
 const CHATBOT_API_URL = (

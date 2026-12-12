@@ -37,7 +37,8 @@ export default function About({ content }: AboutProps) {
         "Transparent pricing, no hidden charges",
         "24/7 customer support",
       ];
-  const image = content?.image?.trim() || "/images/about/about.webp";
+  const image =
+    content?.image?.trim() || "/images/hero/vehicleImage.webp";
   const imageAlt =
     content?.imageAlt?.trim() || "Urban Cruise vehicles and chauffeur service";
   const badgeValue = content?.badgeValue?.trim() || "10+";

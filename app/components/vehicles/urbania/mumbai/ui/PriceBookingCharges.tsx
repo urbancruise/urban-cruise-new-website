@@ -11,17 +11,12 @@ import {
   FaBus,
   FaTag,
   FaCalendarAlt,
-  FaUsers,
   FaArrowRight,
 } from "react-icons/fa";
 
 /* =========================================================
    COLORS
 ========================================================= */
-const GREEN = "#188A31";
-const LIGHT_GREEN = "#03C35E";
-const ORANGE = "#F7941E";
-const DARK = "#142236";
 
 /* =========================================================
    TYPES

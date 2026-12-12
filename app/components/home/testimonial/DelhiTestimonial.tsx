@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -14,9 +14,6 @@ import type {
   TestimonialsProps,
   TestimonialItem,
 } from "@/app/components/TestimonialSelector";
-
-const GREEN = "#087F35";
-const ORANGE = "#F7941E";
 
 const FALLBACK_TESTIMONIALS: TestimonialItem[] = [
   {
@@ -148,7 +145,8 @@ function Avatar({
         <Image
           src={testimonial.avatar}
           alt={testimonial.avatarAlt || testimonial.name}
-          fill
+          width={large ? 94 : 70}
+          height={large ? 94 : 70}
           sizes={large ? "94px" : "70px"}
           className="relative z-20 object-cover object-center"
         />
@@ -310,10 +308,6 @@ export default function DelhiTestimonials({ content }: TestimonialsProps) {
   const [activeIndex, setActiveIndex] = useState(testimonials.length > 1 ? 1 : 0);
   const [isAutoPlaying, setIsAutoPlaying] = useState(true);
   const total = testimonials.length;
-
-  useEffect(() => {
-    setActiveIndex(total > 1 ? 1 : 0);
-  }, [total]);
 
   const previous = useCallback(() => {
     setIsAutoPlaying(false);

@@ -2,7 +2,7 @@
 "use client";
 import { getCmsImageAlt } from "@/app/lib/cms-image-alt";
 
-import React, { useState } from "react";
+import { useState } from "react";
 import { motion } from "framer-motion";
 import Image from "next/image";
 import { ServicesInVariousCitiesPlacement } from "@/app/components/vehicles/ServicesInVariousCities";

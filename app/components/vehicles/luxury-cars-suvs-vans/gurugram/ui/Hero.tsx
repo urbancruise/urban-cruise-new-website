@@ -1,4 +1,5 @@
 "use client";
+import Image from "next/image";
 
 import QuickCallForm from "../../../../shared/QuickCallForm";
 
@@ -38,7 +39,7 @@ export default function Hero({ content, meta }: HeroProps) {
         "
       >
         {/* BACKGROUND */}
-        <img
+        <Image fill sizes="100vw" unoptimized
           src={backgroundImage}
           alt={backgroundImageAlt}
           className="absolute inset-0 w-full h-full object-cover object-center"
@@ -104,7 +105,7 @@ export default function Hero({ content, meta }: HeroProps) {
             px-2 sm:px-4 top-[52%] xs:top-[51%] sm:top-[30%] md:top-[26%] lg:top-[36%] xl:top-[34%]
           "
         >
-          <img
+          <Image width={1200} height={675} sizes="(max-width: 1080px) 100vw, 1080px" unoptimized
             src={vehiclesImage}
             alt={vehiclesImageAlt}
             className="

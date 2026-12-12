@@ -143,10 +143,18 @@ export default function VideoCallWidget({
       setInCall(true);
       setStep(3);
     } catch (error) {
+      if (error instanceof DOMException && error.name === "NotFoundError") {
+        setCallError("No camera or microphone was found. Connect a device and try again.");
+        return;
+      }
+
+      if (error instanceof DOMException && error.name === "NotAllowedError") {
+        setCallError(`Camera and microphone access is blocked for ${window.location.host}. Allow both in your browser's site settings, then try again.`);
+        return;
+      }
+
       console.error("Could not start the video call.", error);
-      setCallError(error instanceof Error && error.name === "NotAllowedError"
-        ? `Camera and microphone access is blocked for ${window.location.host}. Allow both in your browser's site settings, then try again.`
-        : error instanceof Error ? error.message : "Could not start the video call. Please try again.");
+      setCallError(error instanceof Error ? error.message : "Could not start the video call. Please try again.");
     } finally {
       setStartingCall(false);
     }

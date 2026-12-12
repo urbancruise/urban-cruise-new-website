@@ -18,7 +18,6 @@ import SafariTypes from "./ui/SafariTypes";
 import SafariPlatforms from "./ui/SafariPlatforms";
 import ResortGuide from "./ui/ResortGuide";
 import TouristAttractions from "./ui/TouristAttractions";
-import OurServices from "./ui/OurServices";
 
 export default function GurugramJimCorbettPage({
   cmsSections,

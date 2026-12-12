@@ -415,9 +415,9 @@ export default function CompressionWithVehicle({
 
   // Keep index in range if the list shrinks
   useEffect(() => {
-    if (currentIndex >= total && total > 0) {
-      setCurrentIndex(0);
-    }
+    if (currentIndex < total || total === 0) return;
+    const resetId = window.setTimeout(() => setCurrentIndex(0), 0);
+    return () => window.clearTimeout(resetId);
   }, [total, currentIndex]);
 
   const pair = vehiclePairs[currentIndex];

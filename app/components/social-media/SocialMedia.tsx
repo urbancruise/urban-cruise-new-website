@@ -1,7 +1,7 @@
 // components/social-media/SocialMedia.tsx
 "use client";
 
-import React, { useState } from "react";
+import { useState } from "react";
 import {
   FaChevronLeft,
   FaChevronRight,

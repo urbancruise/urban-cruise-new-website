@@ -30,7 +30,7 @@ import {
   FaUsers,
   FaVanShuttle,
 } from "react-icons/fa6";
-import { useState, type FormEvent } from "react";
+import { useState } from "react";
 import Image from "next/image";
 
 const quickLinks = [
@@ -133,11 +133,6 @@ export default function Footer() {
   const currentYear = new Date().getFullYear();
   const { location, getLocationUrl } = useLocation();
   const locationConfig = getLocationConfig(location);
-  const [email, setEmail] = useState("");
-  const [subscribeStatus, setSubscribeStatus] = useState<
-    "idle" | "success" | "error"
-  >("idle");
-
   // State for dropdown toggles
   const [openCategories, setOpenCategories] = useState<{
     [key: string]: boolean;
@@ -156,15 +151,6 @@ export default function Footer() {
       ...prev,
       [category]: false,
     }));
-  };
-
-  const handleSubscribe = (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    if (email) {
-      setSubscribeStatus("success");
-      setEmail("");
-      setTimeout(() => setSubscribeStatus("idle"), 3000);
-    }
   };
 
   // Responsive logo sizes

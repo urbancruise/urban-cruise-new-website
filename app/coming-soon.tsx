@@ -32,7 +32,6 @@ export default function ComingSoon() {
 
   // Countdown (client-only to avoid hydration mismatch)
   useEffect(() => {
-    setTime(getTimeLeft());
     const id = setInterval(() => setTime(getTimeLeft()), 1000);
     return () => clearInterval(id);
   }, []);

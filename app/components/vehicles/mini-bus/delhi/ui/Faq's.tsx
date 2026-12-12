@@ -13,7 +13,6 @@ import {
 
 const GREEN = "#087F35";
 const LIGHT_GREEN = "#03C35E";
-const ORANGE = "#F7941E";
 
 const FALLBACK_FAQ_DATA = [
   {

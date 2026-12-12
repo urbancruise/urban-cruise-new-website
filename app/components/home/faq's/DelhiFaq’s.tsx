@@ -19,7 +19,6 @@ import type { FaqsContent, FaqsProps, FaqItem } from "@/app/components/FaqsSelec
 
 const GREEN = "#087F35";
 const LIGHT_GREEN = "#03C35E";
-const ORANGE = "#F7941E";
 
 // ======================================================
 // FALLBACK FAQS
@@ -317,7 +316,8 @@ export default function DelhiFaqs({ content }: FaqsProps) {
 
   // Reset open FAQ if CMS content changes
   useEffect(() => {
-    setOpenFaq(0);
+    const resetId = window.setTimeout(() => setOpenFaq(0), 0);
+    return () => window.clearTimeout(resetId);
   }, [content]);
 
   return (

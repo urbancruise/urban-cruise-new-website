@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -15,8 +15,6 @@ import type {
   TestimonialItem,
 } from "@/app/components/TestimonialSelector";
 
-const GREEN = "#087F35";
-const ORANGE = "#F7941E";
 
 const FALLBACK_TESTIMONIALS: TestimonialItem[] = [
   {
@@ -312,7 +310,11 @@ export default function GurugramTestimonials({ content }: TestimonialsProps) {
   const total = testimonials.length;
 
   useEffect(() => {
-    setActiveIndex(total > 1 ? 1 : 0);
+    const resetId = window.setTimeout(
+      () => setActiveIndex(total > 1 ? 1 : 0),
+      0,
+    );
+    return () => window.clearTimeout(resetId);
   }, [total]);
 
   const previous = useCallback(() => {

@@ -10,23 +10,23 @@ const robotoCondensed = Roboto_Condensed({
 const zones: SafariZoneContent[] = [
   {
     name: "Dhikala Zone",
-    image: "/images/zones/dhikala.png",
+    image: "/images/hero/Hero image section bus.webp",
     distance: "30–40 km",
     duration: "4–5 hrs",
     best: "Tigers & Elephants",
     description:
       "The crown jewel of Jim Corbett National Park, known for the highest tiger sightings and stunning views of the Ramganga reservoir. Spot tigers, elephants, leopards, and exotic birds, with the option of an overnight stay inside the forest rest house.",
-    href: "/safari/dhikala",
+    href: "/jim-corbett",
   },
   {
     name: "Bijrani Zone",
-    image: "/images/zones/bijrani.png",
+    image: "/images/hero/vehicleImage.webp",
     distance: "20–30 km",
     duration: "3–4 hrs",
     best: "Deer & Elephants",
     description:
       "One of the most welcoming safari zones, perfect for first-time visitors. A blend of dense forest and open grassland creates ideal conditions for frequent sightings of deer, elephants, and sometimes tigers.",
-    href: "/safari/bijrani",
+    href: "/jim-corbett",
   },
 ];
 

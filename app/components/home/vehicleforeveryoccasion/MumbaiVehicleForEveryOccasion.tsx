@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import {
   FaBriefcase,
@@ -26,8 +26,6 @@ import type {
 } from "@/app/components/VehicleForEveryOccasionSelector";
 import QuickCallForm from "../../shared/QuickCallForm";
 
-const GREEN = "#03C35E";
-const ORANGE = "#F7941E";
 const MotionLink = motion.create(Link);
 
 function QuickCallDialog({ onClose }: { onClose: () => void }) {
@@ -695,21 +693,21 @@ export default function MumbaiVehicleForEveryOccasion({
     );
   };
 
-  const startAutoPlay = () => {
+  const startAutoPlay = useCallback(() => {
     if (intervalRef.current) clearInterval(intervalRef.current);
     if (currentCards.length <= 1) return;
     intervalRef.current = setInterval(() => {
       setSlideIndex((prev) => (prev + 1) % currentCards.length);
       setDirection(1);
     }, 5000);
-  };
+  }, [currentCards.length]);
 
   useEffect(() => {
     startAutoPlay();
     return () => {
       if (intervalRef.current) clearInterval(intervalRef.current);
     };
-  }, [safeActiveIndex, currentCards.length]);
+  }, [safeActiveIndex, currentCards.length, startAutoPlay]);
 
   if (!currentCard) {
     return null;
