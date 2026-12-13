@@ -661,7 +661,7 @@ function ComparisonCard({ side, vehicle, rows }: ComparisonCardProps) {
               <div className="flex items-center justify-center">
                 <Icon size={21} style={{ color: primary }} />
               </div>
-              <div className="grid grid-cols-[40%_60%] items-center gap-2">
+              <div className="grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-center gap-2">
                 <span className="text-[12px] font-semibold leading-tight text-[#142236]">
                   {row.label}
                 </span>
@@ -680,7 +680,7 @@ function ComparisonCard({ side, vehicle, rows }: ComparisonCardProps) {
           <div className="flex justify-center">
             <FaIndianRupeeSign size={20} style={{ color: primary }} />
           </div>
-          <div className="grid grid-cols-[40%_60%] items-center gap-2">
+          <div className="grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-center gap-2">
             <span className="text-[12px] font-semibold text-[#142236]">
               Price Range
             </span>

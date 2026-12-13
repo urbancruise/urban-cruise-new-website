@@ -290,7 +290,7 @@ function ResortSlider({ resorts }: { resorts: ResortContent[] }) {
           onClick={prevSlide}
           disabled={maxIndex === 0}
           aria-label="Previous resorts"
-          className="absolute left-0 top-1/2 z-20 flex h-10 w-10 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-[#D5EBD9] bg-[#E8F4E9] text-[#27843B] shadow-[0_4px_15px_rgba(3,195,94,0.12)] transition-all duration-300 hover:bg-[#DDF3E5] disabled:cursor-not-allowed disabled:opacity-40 sm:h-11 sm:w-11"
+          className="absolute left-0 top-1/2 z-20 flex h-10 w-10 translate-x-0 -translate-y-1/2 items-center justify-center rounded-full border border-[#D5EBD9] bg-[#E8F4E9] text-[#27843B] shadow-[0_4px_15px_rgba(3,195,94,0.12)] transition-all duration-300 hover:bg-[#DDF3E5] disabled:cursor-not-allowed disabled:opacity-40 sm:h-11 sm:w-11 sm:-translate-x-1/2"
         >
           <svg
             className="h-5 w-5"
@@ -311,7 +311,7 @@ function ResortSlider({ resorts }: { resorts: ResortContent[] }) {
           onClick={nextSlide}
           disabled={maxIndex === 0}
           aria-label="Next resorts"
-          className="absolute right-0 top-1/2 z-20 flex h-10 w-10 translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-[#F7941E] bg-[#F7941E] text-white shadow-[0_6px_18px_rgba(247,148,30,0.28)] transition-all duration-300 hover:bg-[#E8840A] disabled:cursor-not-allowed disabled:opacity-40 sm:h-11 sm:w-11"
+          className="absolute right-0 top-1/2 z-20 flex h-10 w-10 translate-x-0 -translate-y-1/2 items-center justify-center rounded-full border border-[#F7941E] bg-[#F7941E] text-white shadow-[0_6px_18px_rgba(247,148,30,0.28)] transition-all duration-300 hover:bg-[#E8840A] disabled:cursor-not-allowed disabled:opacity-40 sm:h-11 sm:w-11 sm:translate-x-1/2"
         >
           <svg
             className="h-5 w-5"

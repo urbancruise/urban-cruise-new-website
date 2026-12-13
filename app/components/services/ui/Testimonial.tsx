@@ -11,10 +11,7 @@ import type {
 import { extractYouTubeId } from "@/app/lib/youtube";
 import { isRecord, readRecords, readText } from "./cms-content";
 
-const sectionComponents: Record<
-  ServiceLocation,
-  ComponentType<TestimonialsProps>
-> = {
+const sectionComponents: Record<ServiceLocation, ComponentType<TestimonialsProps>> = {
   delhi: dynamic(() => import("../../home/testimonial/DelhiTestimonial"), { loading: SectionSkeleton }),
   gurugram: dynamic(() => import("../../home/testimonial/GurugramTestimonial"), { loading: SectionSkeleton }),
   mumbai: dynamic(() => import("../../home/testimonial/MumbaiTestimonial"), { loading: SectionSkeleton }),

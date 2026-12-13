@@ -502,7 +502,24 @@ export default function MumbaiTestimonials({ content }: TestimonialsProps) {
           </div>
         )}
 
-        <div className={total >= 3 ? "relative md:hidden" : "relative"}>
+        {total === 2 && (
+          <div className="mx-auto hidden w-full max-w-[900px] grid-cols-2 gap-6 md:grid">
+            {testimonials.map((testimonial) => (
+              <CenterTestimonialCard
+                key={testimonial.id ?? testimonial.name}
+                testimonial={testimonial}
+              />
+            ))}
+          </div>
+        )}
+
+        <div
+          className={
+            total >= 2
+              ? "relative md:hidden"
+              : "relative mx-auto w-full md:max-w-[520px]"
+          }
+        >
           <AnimatePresence mode="wait">
             <motion.div
               key={active.id ?? active.name}

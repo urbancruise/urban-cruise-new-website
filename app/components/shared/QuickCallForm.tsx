@@ -109,7 +109,7 @@ export default function QuickCallForm({
           <h2 className="text-base sm:text-lg md:text-2xl font-bold text-[#142236]">
             {title}
           </h2>
-          <p className="mt-1 text-[8px] sm:text-[9px] md:text-xs text-gray-500">
+          <p className="mt-1 text-[10px] sm:text-[10px] md:text-xs text-gray-500">
             {subtitle}
           </p>
         </div>
@@ -118,7 +118,7 @@ export default function QuickCallForm({
           className="mt-2.5 xs:mt-3 sm:mt-3.5 md:mt-4 lg:mt-4.5 xl:mt-5 flex flex-col xs:flex-col sm:flex-row gap-2 xs:gap-2 sm:gap-2.5 md:gap-2.5 lg:gap-3"
           onSubmit={handleSubmit}
         >
-          <div className="flex items-center gap-2 xs:gap-2.5 sm:gap-2.5 md:gap-3 flex-[2] h-9 xs:h-9.5 sm:h-10 md:h-10.5 lg:h-11 xl:h-12 px-2.5 xs:px-3 sm:px-3.5 md:px-3.5 lg:px-4 rounded-lg border border-gray-200 bg-white transition-all focus-within:border-[#03C35E] focus-within:ring-2 focus-within:ring-[#03C35E]/10 ">
+          <div className="flex items-center gap-2 xs:gap-2.5 sm:gap-2.5 md:gap-3 flex-[2] h-11 xl:h-12 px-2.5 xs:px-3 sm:px-3.5 md:px-3.5 lg:px-4 rounded-lg border border-gray-200 bg-white transition-all focus-within:border-[#03C35E] focus-within:ring-2 focus-within:ring-[#03C35E]/10 ">
             <FaUser className=" text-gray-400 text-[10px] xs:text-[10px] sm:text-[11px] md:text-xs lg:text-sm shrink-0 " />
             <input
               type="text"
@@ -127,11 +127,11 @@ export default function QuickCallForm({
               aria-label="Your name"
               autoComplete="name"
               required
-              className="h-9 xs:h-9.5 sm:h-10 md:h-10.5 lg:h-11 w-full outline-none border-none bg-transparent text-[10px] xs:text-[10.5px] sm:text-[11px] md:text-xs lg:text-sm text-gray-800 placeholder:text-gray-400 "
+              className="h-11 xl:h-12 w-full outline-none border-none bg-transparent text-xs sm:text-xs md:text-xs lg:text-sm text-gray-800 placeholder:text-gray-400 "
             />
           </div>
 
-          <div className="flex items-center gap-2 xs:gap-2.5 sm:gap-2.5 md:gap-3 flex-[2] h-9 xs:h-9.5 sm:h-10 md:h-10.5 lg:h-11 xl:h-12 px-2.5 xs:px-3 sm:px-3.5 md:px-3.5 lg:px-4 rounded-lg border border-gray-200 bg-white transition-all focus-within:border-[#03C35E] focus-within:ring-2 focus-within:ring-[#03C35E]/10">
+          <div className="flex items-center gap-2 xs:gap-2.5 sm:gap-2.5 md:gap-3 flex-[2] h-11 xl:h-12 px-2.5 xs:px-3 sm:px-3.5 md:px-3.5 lg:px-4 rounded-lg border border-gray-200 bg-white transition-all focus-within:border-[#03C35E] focus-within:ring-2 focus-within:ring-[#03C35E]/10">
             <FaPhoneAlt className="text-gray-400 text-[10px] xs:text-[10px] sm:text-[11px] md:text-xs lg:text-sm shrink-0" />
             <input
               type="tel"
@@ -148,14 +148,14 @@ export default function QuickCallForm({
                   .replace(/\D/g, "")
                   .slice(0, 10);
               }}
-              className=" h-9 xs:h-9.5 sm:h-10 md:h-10.5 lg:h-11 w-full outline-none border-none bg-transparent text-[10px] xs:text-[10.5px] sm:text-[11px] md:text-xs lg:text-sm text-gray-800 placeholder:text-gray-400 "
+              className="h-11 xl:h-12 w-full outline-none border-none bg-transparent text-xs sm:text-xs md:text-xs lg:text-sm text-gray-800 placeholder:text-gray-400 "
             />
           </div>
 
           <button
             type="submit"
             disabled={isSubmitting}
-            className="h-9 xs:h-9.5 sm:h-10 md:h-10.5 lg:h-11 xl:h-12 w-full xs:w-full sm:w-auto sm:min-w-[100px] md:min-w-[120px] lg:min-w-[140px] xl:min-w-[160px] 2xl:min-w-[175px] px-3 xs:px-4 sm:px-4.5 md:px-5 lg:px-5.5 xl:px-6 rounded-lg bg-[#03C35E] hover:bg-[#02A950] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-70 text-white text-[10px] xs:text-[10.5px] sm:text-[11px] md:text-xs lg:text-sm font-semibold flex items-center justify-center gap-2 xs:gap-2 sm:gap-2.5 md:gap-2.5 lg:gap-3 shadow-[0_6px_18px_rgba(3,195,94,0.25)] transition-all duration-300 "
+            className="h-11 xl:h-12 w-full xs:w-full sm:w-auto sm:min-w-[100px] md:min-w-[120px] lg:min-w-[140px] xl:min-w-[160px] 2xl:min-w-[175px] px-3 xs:px-4 sm:px-4.5 md:px-5 lg:px-5.5 xl:px-6 rounded-lg bg-[#03C35E] hover:bg-[#02A950] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-70 text-xs sm:text-xs md:text-xs lg:text-sm font-semibold flex items-center justify-center gap-2 xs:gap-2 sm:gap-2.5 md:gap-2.5 lg:gap-3 shadow-[0_6px_18px_rgba(3,195,94,0.25)] transition-all duration-300 "
           >
             <span>{isSubmitting ? "Submitting..." : submitLabel}</span>
             <FaArrowRight className="text-[9px] xs:text-[9px] sm:text-[10px] md:text-[10px] lg:text-xs" />

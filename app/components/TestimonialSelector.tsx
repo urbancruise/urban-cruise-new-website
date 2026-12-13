@@ -57,10 +57,7 @@ export default function TestimonialSelector({ content }: TestimonialsProps) {
   const pathSegments = pathname?.split("/").filter(Boolean) ?? [];
   const isGlobalRoute = pathSegments.length === 0;
 
-  const map: Record<
-    string,
-    React.ComponentType<TestimonialsProps>
-  > = {
+  const map: Record<string, React.ComponentType<TestimonialsProps>> = {
     delhi: DelhiTestimonials,
     gurugram: GurugramTestimonials,
     mumbai: MumbaiTestimonials,
@@ -69,11 +66,7 @@ export default function TestimonialSelector({ content }: TestimonialsProps) {
 
   const Component = isGlobalRoute
     ? DefaultTestimonials
-    : map[pathSegments[0]] ||
-      map[selectedLocation || ""] ||
-      DefaultTestimonials;
-
-  if (!Component) return null;
+    : map[pathSegments[0]] || map[selectedLocation || ""] || DefaultTestimonials;
 
   return <Component content={content} />;
 }

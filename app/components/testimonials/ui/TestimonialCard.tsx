@@ -2,10 +2,8 @@
 
 import Image from "next/image";
 import {
-  FaStar,
   FaCheckCircle,
   FaMapMarkerAlt,
-  FaQuoteRight,
   FaRegCalendarAlt,
 } from "react-icons/fa";
 import StarRating from "./StarRating";
@@ -17,77 +15,59 @@ interface TestimonialCardProps {
 
 export default function TestimonialCard({ item }: TestimonialCardProps) {
   return (
-    <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl bg-white shadow-[0_4px_24px_rgba(20,34,54,0.06)] ring-1 ring-gray-100 transition-all duration-500 hover:-translate-y-1.5 hover:shadow-[0_20px_50px_rgba(20,34,54,0.12)]">
-      {/* ── COLORED HEADER BLOCK ── */}
-      <div className="relative overflow-hidden bg-[#142236] px-6 pb-10 pt-5">
-        <div className="pointer-events-none absolute -right-8 -top-8 h-28 w-28 rounded-full bg-[#03C35E]/10" />
-        <div className="pointer-events-none absolute -bottom-10 -left-6 h-24 w-24 rounded-full bg-white/5" />
-        <FaQuoteRight className="pointer-events-none absolute right-3 top-3 text-[56px] leading-none text-white/[0.07]" />
-
-        <div className="relative flex items-center justify-between">
-          <div className="flex items-center gap-1.5 rounded-full bg-white/10 px-2.5 py-1 backdrop-blur-sm">
-            <FaStar className="text-[11px] text-[#F5A623]" />
-            <span className="text-[11px] font-bold text-white">
-              {item.rating.toFixed(1)}
-            </span>
-          </div>
-          <span className="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-[#03C35E]">
-            <FaCheckCircle className="text-[10px]" />
-            Verified
-          </span>
-        </div>
-
-        <div className="relative mt-3">
-          <h3 className="text-lg font-extrabold leading-tight text-white">
-            {item.name}
-          </h3>
-          <p className="mt-1 flex items-center gap-1 text-[11px] font-medium text-white/60">
-            <FaMapMarkerAlt className="text-[#03C35E]" />
-            {item.location}
-          </p>
-        </div>
+    <article className="relative flex h-full min-h-[285px] flex-col overflow-visible rounded-[18px] border border-[#e7e7e7] bg-white shadow-[0_10px_35px_rgba(0,0,0,0.1)] transition-shadow duration-300 hover:shadow-[0_14px_35px_rgba(0,0,0,0.14)]">
+      <div className="absolute right-0 top-0 z-10 flex h-[48px] w-[53%] items-center justify-center rounded-tr-[18px] rounded-bl-[18px] bg-[#087F35]">
+        <StarRating rating={item.rating} />
       </div>
 
-      {/* ── FLOATING AVATAR ── */}
-      <div className="relative -mt-7 ml-6 flex items-end justify-between">
-        <div className="relative">
-          <Image
-            src={item.avatar}
-            alt={`${item.name} profile`}
-            width={56}
-            height={56}
-            unoptimized
-            loading="lazy"
-            className="h-14 w-14 rounded-full border-4 border-white bg-white object-cover shadow-md"
-          />
-          <span className="absolute -bottom-0.5 -right-0.5 flex h-5 w-5 items-center justify-center rounded-full bg-[#03C35E] ring-2 ring-white">
-            <FaCheckCircle className="text-[9px] text-white" />
-          </span>
-        </div>
-
-        <span className="mb-2 mr-5 inline-flex items-center gap-1 rounded-full bg-gray-50 px-2.5 py-1 text-[10px] font-semibold text-gray-500 ring-1 ring-gray-100">
-          <FaRegCalendarAlt className="text-[9px]" />
-          {item.date}
-        </span>
+      <div className="absolute left-[20px] top-[18px] z-10 font-serif text-[65px] font-black leading-none text-[#087F35] opacity-95">
+        &ldquo;
       </div>
 
-      {/* ── BODY CONTENT ── */}
-      <div className="flex flex-1 flex-col px-6 pb-6 pt-4">
-        <p className="flex-1 text-[14px] leading-7 text-gray-600">
+      <div className="absolute left-1/2 top-0 z-20 -translate-x-1/2 -translate-y-1/2">
+        <Image
+          src={item.avatar}
+          alt={`${item.name} profile`}
+          width={88}
+          height={88}
+          unoptimized
+          loading="lazy"
+          className="h-[70px] w-[70px] rounded-full border-[3px] border-white bg-[#edf3ed] object-cover shadow-[0_3px_12px_rgba(0,0,0,0.14)] sm:h-[78px] sm:w-[78px]"
+        />
+      </div>
+
+      <h3 className="absolute left-[18px] top-[72px] z-20 w-[44%] break-words text-[11px] font-extrabold leading-tight text-[#087F35] sm:text-[12px]">
+        {item.name}
+      </h3>
+
+      <span className="absolute right-4 top-[62px] z-20 inline-flex items-center gap-1 text-[9px] font-bold uppercase tracking-wide text-[#087F35]">
+        <FaCheckCircle />
+        Verified
+      </span>
+
+      <div className="relative z-10 flex flex-1 flex-col items-center px-6 pb-5 pt-[108px] sm:px-8">
+        <p className="max-w-[360px] text-center text-[11px] font-medium leading-[1.6] text-[#303944] sm:text-[12px]">
           &ldquo;{item.content}&rdquo;
         </p>
 
-        <div className="mt-5 flex items-center justify-between border-t border-gray-100 pt-4">
-          <span className="inline-flex items-center gap-1.5 rounded-lg bg-[#03C35E]/10 px-3 py-1.5 text-[11px] font-bold uppercase tracking-wide text-[#087F35]">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#03C35E]" />
-            {item.service}
-          </span>
+        <div className="mt-3 h-[2px] w-[32px] bg-[#087F35]" />
 
-          <StarRating rating={item.rating} />
+        <div className="mt-2 flex items-center gap-1 text-[10px] text-[#303944] sm:text-[11px]">
+          <FaMapMarkerAlt className="text-[#087F35]" />
+          <span>{item.location}</span>
+        </div>
+
+        <div className="mt-auto flex w-full flex-wrap items-center justify-between gap-2 border-t border-gray-100 pt-4">
+          <span className="inline-flex max-w-full items-center gap-1 text-[10px] font-semibold text-gray-500">
+            <FaRegCalendarAlt className="shrink-0 text-[9px]" />
+            {item.date}
+          </span>
+          <span className="inline-flex max-w-full items-center gap-1.5 rounded-lg bg-[#03C35E]/10 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-[#087F35]">
+            <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#03C35E]" />
+            <span className="break-words">{item.service}</span>
+          </span>
         </div>
       </div>
-
-      <div className="absolute bottom-0 left-0 h-1 w-0 bg-gradient-to-r from-[#03C35E] to-[#087F35] transition-all duration-500 group-hover:w-full" />
     </article>
   );
 }

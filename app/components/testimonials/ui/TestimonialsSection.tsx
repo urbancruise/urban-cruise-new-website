@@ -86,40 +86,49 @@ export default function TestimonialsSection({
   };
 
   return (
-    <section className="relative overflow-hidden bg-[#F7F9F8] py-16 md:py-24">
-      <div className="pointer-events-none absolute -right-32 top-20 h-80 w-80 rounded-full bg-[#03C35E]/5 blur-3xl" />
-      <div className="pointer-events-none absolute -left-32 bottom-20 h-80 w-80 rounded-full bg-[#03C35E]/5 blur-3xl" />
+    <section className="relative overflow-hidden bg-white py-10 sm:py-12 md:py-14 lg:py-16 xl:py-20">
+      <div className="pointer-events-none absolute left-[7%] top-[60px] select-none font-serif text-[170px] font-black leading-none text-[#087F35]/[0.055]">
+        &ldquo;
+      </div>
+      <div className="pointer-events-none absolute right-[7%] top-[55px] rotate-180 select-none font-serif text-[170px] font-black leading-none text-[#F7941E]/[0.055]">
+        &ldquo;
+      </div>
 
-      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="relative z-10 mx-auto w-full max-w-[1440px] px-3 min-[375px]:px-4 min-[430px]:px-5 sm:px-6 md:px-8 lg:px-9 xl:px-10 2xl:px-12">
         {/* SECTION HEADING */}
-        <div className="mb-12 flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
-          <div className="max-w-2xl">
-            <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#03C35E]/20 bg-white px-4 py-2 text-sm font-bold text-[#087F35]">
-              <span className="h-2 w-2 rounded-full bg-[#03C35E]" />
-              {eyebrow}
+        <div className="mb-9 grid w-full items-center gap-7 sm:mb-12 md:mb-14 lg:mb-16 lg:grid-cols-[1fr_auto] lg:gap-6 xl:mb-[72px]">
+          <div className="w-full max-w-[720px] text-left">
+            <div className="mb-3 flex w-full items-center justify-start gap-2 sm:mb-4 sm:gap-3">
+              <span className="block h-px w-5 shrink-0 bg-gray-400/60 sm:w-7 md:w-9" />
+              <span className="whitespace-nowrap text-[9px] font-bold uppercase tracking-[0.15em] text-[#03C35E] sm:text-[10px] md:text-[11px]">
+                {eyebrow}
+              </span>
+              <span className="block h-px w-5 shrink-0 bg-gray-400/60 sm:w-7 md:w-9" />
             </div>
 
-            <h2 className="text-3xl font-extrabold tracking-tight text-[#142236] sm:text-4xl lg:text-5xl">
-              {title}
-              <span className="block text-[#03C35E]">{titleHighlight}</span>
+            <h2 className="text-[21px] font-extrabold leading-[1] tracking-[-0.04em] text-[#142236] sm:text-[27px] md:text-[29px]">
+              {title}{" "}
+              <span className="text-[#188A31]">
+                <br /> {titleHighlight}
+              </span>
             </h2>
 
-            <p className="mt-5 max-w-xl text-base leading-7 text-gray-600 md:text-lg">
+            <p className="mt-4 max-w-[620px] text-[10px] leading-[1.7] text-[#303944] min-[375px]:text-[10.5px] min-[430px]:text-[11px] sm:mt-5 sm:text-[11px] md:text-xs lg:text-sm">
               {description}
             </p>
           </div>
 
           {/* REVIEW SUMMARY */}
-          <div className="flex items-center gap-5 rounded-2xl border border-gray-100 bg-white p-5 shadow-sm sm:min-w-[270px]">
-            <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-[#03C35E]/10">
-              <FaStar className="text-3xl text-[#03C35E]" />
+          <div className="flex w-fit items-center gap-4 rounded-[18px] border border-[#e7e7e7] bg-white p-4 shadow-[0_8px_30px_rgba(0,0,0,0.08)] sm:gap-5 sm:p-5 lg:min-w-[270px]">
+            <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#E8F3DF] sm:h-14 sm:w-14">
+              <FaStar className="text-2xl text-[#087F35]" />
             </div>
             <div>
-              <div className="text-3xl font-extrabold text-[#142236]">
+              <div className="text-2xl font-extrabold text-[#142236] sm:text-3xl">
                 {ratingValue.toFixed(1)}
                 <span className="text-lg text-gray-400">/5</span>
               </div>
-              <p className="mt-1 text-sm font-medium text-gray-500">
+              <p className="mt-1 text-[10px] font-medium text-gray-500 sm:text-xs">
                 {ratingLabel}
               </p>
             </div>
@@ -135,7 +144,7 @@ export default function TestimonialsSection({
         />
 
         {/* CARDS GRID */}
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-x-6 gap-y-16 pt-10 md:grid-cols-2 lg:grid-cols-3">
           {currentTestimonials.map((item) => (
             <TestimonialCard key={item.id} item={item} />
           ))}

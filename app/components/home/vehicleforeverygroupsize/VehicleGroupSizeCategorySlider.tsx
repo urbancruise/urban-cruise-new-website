@@ -103,7 +103,7 @@ export default function VehicleGroupSizeCategorySlider({
 
       <div
         ref={sliderRef}
-        className="flex snap-x snap-mandatory gap-5 overflow-x-auto pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:gap-6 xl:gap-9"
+        className="flex snap-x snap-mandatory gap-5 overflow-x-auto overflow-y-hidden pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:gap-6 xl:gap-9"
       >
         {children}
       </div>

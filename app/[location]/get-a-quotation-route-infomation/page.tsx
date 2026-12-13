@@ -521,7 +521,7 @@ export default function GetAQuotePage({
               title="Your Contact Details"
               description="We'll use this information to get in touch with you and confirm your booking."
             />
-            <div className="grid gap-x-4 gap-y-3 sm:grid-cols-2 sm:gap-y-4">
+            <div className="grid grid-cols-1 gap-x-4 gap-y-3 sm:grid-cols-2 sm:gap-y-4">
               <QuoteField
                 label="Full Name"
                 name="name"
@@ -630,7 +630,7 @@ export default function GetAQuotePage({
               title="Trip Details"
               description="Tell us where you're going and when. We'll handle the rest."
             />
-            <div className="grid gap-x-4 gap-y-3 sm:grid-cols-2 sm:gap-y-4">
+            <div className="grid grid-cols-1 gap-x-4 gap-y-3 sm:grid-cols-2 sm:gap-y-4">
               <QuoteField
                 label="Pickup Address"
                 name="pickup"

@@ -570,7 +570,7 @@ function VehicleCard({
       }}
       className="group relative flex h-full w-full flex-col overflow-hidden rounded-[22px] p-1.5 border border-[#E8E8E8] bg-white shadow-[0_8px_35px_rgba(0,0,0,0.08)] transition-shadow duration-300 hover:shadow-[0_20px_60px_rgba(0,0,0,0.15)]"
     >
-      <div className="relative w-full aspect-[16/10] overflow-hidden rounded-t-3xl bg-white sm:aspect-[16/8] xl:aspect-[16/10]">
+      <div className="relative w-full aspect-[16/10] overflow-hidden rounded-t-3xl bg-white">
         <motion.div
           className="relative h-full w-full"
           whileHover={{ scale: 1.05 }}
@@ -616,9 +616,9 @@ function VehicleCard({
         </div>
       )}
 
-      <div className="grid grid-cols-1 gap-2 px-2.5 pt-4 sm:grid-cols-[1fr_auto] sm:items-center sm:px-2.5 sm:pt-3 md:px-2.5 md:pt-3 lg:-mt-6 xl:px-2.5 xl:pt-4 2xl:px-2.5 2xl:pt-4">
+      <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-2 px-2.5 pt-4 sm:px-2.5 sm:pt-3 md:px-2.5 md:pt-3 lg:-mt-6 xl:px-2.5 xl:pt-4 2xl:px-2.5 2xl:pt-4">
         <div className="min-w-0">
-          <h3 className="truncate text-[20px] font-extrabold leading-tight tracking-[-0.04em] text-[#142236] min-[375px]:text-[21px] sm:text-[22px] md:text-[24px]">
+          <h3 className="line-clamp-2 text-[20px] font-extrabold leading-tight tracking-[-0.04em] text-[#142236] min-[375px]:text-[21px] sm:text-[18px] lg:text-[22px]">
             {vehicle.name}
           </h3>
           <div className="mt-2.5 flex items-center gap-2">
@@ -630,12 +630,12 @@ function VehicleCard({
           </div>
         </div>
 
-        <div className="text-left sm:text-right">
+        <div className="shrink-0 text-right">
           <div className="text-[10px] font-medium text-[#1D2939] sm:text-[11px] md:text-xs">
             Starting from
           </div>
-          <div className="mt-2.5 flex items-baseline gap-1 sm:justify-end">
-            <span className="text-[24px] font-black leading-none text-[#078B5A] sm:text-[28px] md:text-[32px]">
+          <div className="mt-2.5 flex items-baseline justify-end gap-1">
+            <span className="text-[24px] font-black leading-none text-[#078B5A] sm:text-[24px] lg:text-[28px] xl:text-[32px]">
               ₹{vehicle.price}
             </span>
             <span className="text-[10px] font-bold text-[#1D2939] sm:text-xs">
@@ -812,7 +812,13 @@ export default function GurugramVehicleForEveryGroupSize({
               {category.vehicles.map((vehicle, index) => (
                 <div
                   key={`${vehicle.name}-${index}`}
-                  className="flex w-[85%] shrink-0 snap-start self-stretch bg-white sm:w-[calc(45%_-_0.75rem)] xl:w-[calc(33.333%_-_1.5rem)]"
+                  className={`flex shrink-0 snap-start self-stretch bg-white ${
+                    category.vehicles.length === 2
+                      ? "w-full sm:w-[calc(50%_-_0.75rem)] xl:w-[calc(50%_-_1.125rem)]"
+                      : category.vehicles.length > 2
+                        ? "w-full sm:w-[calc(50%_-_0.75rem)] xl:w-[calc(33.333%_-_1.5rem)]"
+                        : "w-full"
+                  }`}
                 >
                   <div className="flex min-h-full w-full bg-white">
                     <VehicleCard vehicle={vehicle} index={index} />
