@@ -19,6 +19,8 @@ import {
 import { getMappedVehiclePath } from "@/app/lib/urlMappings";
 import { getPartnerSlug, isPartnerPath } from "@/app/lib/partnerUrlMappings";
 import { getVehicleSlug } from "@/app/lib/vehicleUrlMappings";
+import { getServiceSlug, serviceUrlMappings } from "@/app/lib/serviceUrlMappings";
+import { vehicleUrlMappings } from "@/app/lib/vehicleUrlMappings";
 
 interface LocationContextType {
   location: string;
@@ -32,6 +34,12 @@ interface LocationContextType {
 const LocationContext = createContext<LocationContextType | undefined>(
   undefined
 );
+
+function isLocationSlug(slug: string, availableLocations: string[]): boolean {
+  return (
+    availableLocations.includes(slug) || FALLBACK_LOCATIONS.includes(slug)
+  );
+}
 
 export function LocationProvider({ children }: { children: React.ReactNode }) {
   const [location, setLocationState] = useState<string>("delhi");
@@ -92,7 +100,7 @@ export function LocationProvider({ children }: { children: React.ReactNode }) {
         if (first === GLOBAL_LOCATION.slug) {
           setLocationState("global");
           setSelectedLocation(null);
-        } else if (availableLocations.includes(first)) {
+        } else if (isLocationSlug(first, availableLocations)) {
           setLocationState(first);
           setSelectedLocation(first);
         } else {
@@ -110,7 +118,10 @@ export function LocationProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     if (isSwitchingRef.current && pathname) {
       const segments = pathname.split("/").filter(Boolean);
-      if (segments.length > 0 && availableLocations.includes(segments[0])) {
+      if (
+        segments.length > 0 &&
+        isLocationSlug(segments[0], availableLocations)
+      ) {
         isSwitchingRef.current = false;
       }
     }
@@ -122,7 +133,7 @@ export function LocationProvider({ children }: { children: React.ReactNode }) {
 
     if (path === "/book") {
       const routeLocation = currentPathSegments[0];
-      if (routeLocation && availableLocations.includes(routeLocation)) {
+      if (routeLocation && isLocationSlug(routeLocation, availableLocations)) {
         return `/${routeLocation}/get-a-quotation-route-infomation`;
       }
       return "/get-a-quotation-trip-information";
@@ -130,7 +141,7 @@ export function LocationProvider({ children }: { children: React.ReactNode }) {
 
     if (path === "/faqs") {
       const routeLocation = currentPathSegments[0];
-      if (routeLocation && availableLocations.includes(routeLocation)) {
+      if (routeLocation && isLocationSlug(routeLocation, availableLocations)) {
         return `/${routeLocation}/faqs`;
       }
       if (
@@ -259,7 +270,7 @@ export function LocationProvider({ children }: { children: React.ReactNode }) {
       return `/${selectedLocation}${mappedPath}`;
     }
 
-    if (availableLocations.includes(cleanPath.split("/")[0])) {
+    if (isLocationSlug(cleanPath.split("/")[0], availableLocations)) {
       return "/" + cleanPath;
     }
 
@@ -288,11 +299,18 @@ export function LocationProvider({ children }: { children: React.ReactNode }) {
 
     if (
       pathSegments.length > 0 &&
-      availableLocations.includes(pathSegments[0])
+      isLocationSlug(pathSegments[0], availableLocations)
     ) {
       remainingPath = pathSegments.slice(1).join("/");
     } else {
       remainingPath = pathSegments.join("/");
+    }
+
+    if (
+      remainingPath &&
+      isLocationSlug(remainingPath.split("/")[0], availableLocations)
+    ) {
+      remainingPath = "";
     }
 
     const isPartnerPage = isPartnerPath(pathname || "");
@@ -302,8 +320,28 @@ export function LocationProvider({ children }: { children: React.ReactNode }) {
       const partnerSlug = getPartnerSlug(newLocation);
       newPath = `/${newLocation}/${partnerSlug}`;
     } else {
+      const [routeSlug, ...nestedSegments] = remainingPath.split("/");
+      const vehicleType = Object.values(vehicleUrlMappings)
+        .flatMap((mappings) => Object.entries(mappings))
+        .find(([type, slug]) => type === routeSlug || slug === routeSlug)?.[0];
+      const serviceType = Object.entries(serviceUrlMappings)
+        .filter(([city]) => city !== "global")
+        .flatMap(([, mappings]) => Object.entries(mappings))
+        .find(([type, slug]) => type === routeSlug || slug === routeSlug)?.[0];
+      const destinationSlug = vehicleType
+        ? getVehicleSlug(newLocation, vehicleType)
+        : serviceType
+          ? getServiceSlug(newLocation, serviceType)
+          : routeSlug;
+      const destinationPath = [
+        destinationSlug,
+        ...nestedSegments,
+      ]
+        .filter(Boolean)
+        .join("/");
+
       newPath = `/${newLocation}${
-        remainingPath ? `/${remainingPath}` : ""
+        destinationPath ? `/${destinationPath}` : ""
       }`;
     }
 
