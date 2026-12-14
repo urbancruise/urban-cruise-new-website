@@ -59,6 +59,14 @@ Static export cannot run Next.js request middleware. Configure any required
 legacy redirects, server-side location redirects, and response security headers
 in CloudPanel/Nginx.
 
+## Search engine indexing
+
+Set `SITE_INDEXING_ENABLED=true` in the environment used to build the production
+site. Leave it unset or set it to `false` for sandbox builds. Sandbox builds
+include `noindex,nofollow`, block crawlers in `robots.txt`, and produce an empty
+sitemap; production builds allow indexing and include the sitemap. Because the
+site is statically exported, rebuild and redeploy after changing this setting.
+
 ## Chatbot real-time connection
 
 The site-wide chat launcher offers both 24×7 chat and live video chat, using the chatbot API

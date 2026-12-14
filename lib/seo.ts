@@ -4,6 +4,8 @@ import { getServiceSeoContent } from "@/lib/service-seo";
 import { getVehicleSeoContent } from "@/lib/vehicle-seo";
 
 export const SITE_URL = "https://urbancruise.in";
+export const SITE_INDEXING_ENABLED =
+  process.env.SITE_INDEXING_ENABLED === "true";
 
 export const SITE_NAME = "Urban Cruise";
 export const SOCIAL_IMAGE = absoluteUrl("/images/hero/vehicleImage.webp");
@@ -113,7 +115,7 @@ export function createSeoMetadata({
       description,
       images: [SOCIAL_IMAGE],
     },
-    robots: noindex
+    robots: noindex || !SITE_INDEXING_ENABLED
       ? { index: false, follow: false }
       : { index: true, follow: true },
   };

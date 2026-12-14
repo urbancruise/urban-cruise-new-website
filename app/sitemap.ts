@@ -1,10 +1,12 @@
 import type { MetadataRoute } from "next";
 import { getSitemap } from "@/lib/cms";
-import { absoluteUrl } from "@/lib/seo";
+import { absoluteUrl, SITE_INDEXING_ENABLED } from "@/lib/seo";
 
 export const dynamic = "force-static";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  if (!SITE_INDEXING_ENABLED) return [];
+
   const data = await getSitemap();
 
   if (!data?.pages) {

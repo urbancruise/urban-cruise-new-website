@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { getSeoByPath } from "@/lib/cms";
+import { SITE_INDEXING_ENABLED } from "@/lib/seo";
 
 const OPEN_GRAPH_TYPES = [
   "article",
@@ -87,7 +88,12 @@ export async function getCmsSeoMetadata(
     // =========================
     // ROBOTS
     // =========================
-    robots: !seo.is_indexable
+    robots: !SITE_INDEXING_ENABLED
+      ? {
+          index: false,
+          follow: false,
+        }
+      : !seo.is_indexable
       ? {
           index: false,
           follow: false,
