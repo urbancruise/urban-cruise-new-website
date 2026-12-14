@@ -17,7 +17,7 @@ export default function Navbar() {
       <div className="absolute inset-0 rounded-[inherit] pointer-events-none bg-gradient-to-b from-white/55 via-white/15 to-transparent" />
       <div className={`relative z-20 flex items-center justify-between transition-all duration-500 ease-out ${navHeight}`}>
         <Link href={getLocationUrl("/")} className="flex items-center px-5 gap-2 shrink-0">
-          <Image src="/images/logo.webp" alt="Urban Cruise" width={380} height={75} priority className={`w-auto object-contain transition-all duration-500 ${logoHeight}`} style={{ transform: `scale(${logoScale})` }} />
+          <Image src="/images/logo.webp" alt="Urban Cruise" width={380} height={75} loading="eager" className={`w-auto object-contain transition-all duration-500 ${logoHeight}`} style={{ width: "auto", transform: `scale(${logoScale})` }} />
         </Link>
         <DesktopNavigation state={state} />
         <NavbarActions state={state} />

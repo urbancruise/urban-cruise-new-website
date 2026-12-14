@@ -582,7 +582,7 @@ export default function ChatWidgetEmbed() {
               className="fixed inset-0 z-[1000] cursor-default bg-black/10"
             />
           )}
-          <div className="fixed bottom-5 right-4 z-[1001] flex flex-col items-end gap-3 sm:right-6">
+          <div className="fixed bottom-20 right-4 z-[1001] flex flex-col items-end gap-3 sm:right-6 lg:bottom-5">
             {showLauncherMenu && (
               <div className="flex w-[290px] flex-col gap-3">
                 <button
