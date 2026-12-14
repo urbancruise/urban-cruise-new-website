@@ -112,7 +112,7 @@ export default function NotFound() {
       {/* Right side background image (bus + city + road) */}
       <div className="absolute inset-y-0 right-0 -z-10 w-full lg:w-[65%]">
         <Image
-          src="/images/404-bus.webp"
+          src="/images/not-found.webp"
           alt=""
           fill
           priority
@@ -160,7 +160,7 @@ export default function NotFound() {
               <span aria-hidden="true">←</span> Go Back Home
             </Link>
             <Link
-              href="/services"
+              href="/bus-and-car-rental-for-local-travel"
               className="inline-flex items-center gap-3 rounded-xl border bg-white px-8 py-3.5 text-sm font-semibold uppercase text-[#262b33] transition hover:bg-gray-50"
               style={{ borderColor: GREEN }}
             >
@@ -189,11 +189,11 @@ export default function NotFound() {
             </Icon>
             <span>Need Help? Contact us anytime.</span>
             <a
-              href="tel:+919876543210"
+              href="tel:+918369681231"
               className="font-bold"
               style={{ color: GREEN }}
             >
-              +91 98765 43210
+              +91 83696 81231
             </a>
           </div>
         </div>

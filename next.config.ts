@@ -5,6 +5,9 @@ export default function createNextConfig(
   phase: string
 ): NextConfig {
   const nextConfig: NextConfig = {
+    experimental: {
+      globalNotFound: true,
+    },
     output: phase === PHASE_DEVELOPMENT_SERVER ? undefined : "export",
     trailingSlash: true,
     images: {

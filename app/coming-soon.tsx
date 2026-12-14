@@ -59,7 +59,7 @@ export default function ComingSoon() {
       {/* Right side background image */}
       <div className="absolute inset-y-0 right-0 -z-10 w-full lg:w-[65%]">
         <Image
-          src="/images/404-bus.webp"
+          src="/images/not-found.webp"
           alt=""
           fill
           priority
@@ -391,7 +391,7 @@ export default function ComingSoon() {
 //             />
 //             <div className="relative aspect-[3/4] w-[260px] overflow-hidden rounded-t-[999px] rounded-b-3xl border border-white/10 sm:w-[300px] lg:w-[340px]">
 //               <Image
-//                 src="/images/404-bus.webp"
+//                 src="/images/not-found.webp"
 //                 alt="Urban Cruise bus on the road"
 //                 fill
 //                 priority
@@ -578,7 +578,7 @@ export default function ComingSoon() {
 //       {/* Cinematic full-bleed image with vignette */}
 //       <div className="absolute inset-0 -z-10">
 //         <Image
-//           src="/images/404-bus.webp"
+//           src="/images/not-found.webp"
 //           alt=""
 //           fill
 //           priority
