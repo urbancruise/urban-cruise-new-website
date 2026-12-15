@@ -647,7 +647,7 @@ function VehicleCard({
               ₹{vehicle.price}
             </span>
             <span className="text-[10px] font-bold text-[#1D2939] sm:text-xs">
-              /day
+              /km
             </span>
           </div>
         </div>
