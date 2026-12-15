@@ -4,12 +4,6 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { IoIosArrowBack, IoIosArrowForward } from "react-icons/io";
 import type { VehicleGroupSizeItem } from "@/app/components/VehicleForEveryGroupSizeSelector";
 
-export const CARS_AND_SUVS = "Cars & SUVs";
-export const LUXURY_CARS_AND_VANS = "Luxury Cars & Vans";
-export const TEMPO_TRAVELLER_AND_URBANIA = "Tempo Traveller & Urbania";
-export const MINI_BUS_AND_LUXURY_BUS = "Mini Bus & Luxury Bus";
-export const SLEEPER_BUS_AND_WASHROOM = "Sleeper Bus & Bus with Washroom";
-
 export interface VehicleGroupSizeCategory {
   label: string;
   vehicles: VehicleGroupSizeItem[];
@@ -22,166 +16,31 @@ function normalizeCategoryValue(value?: string): string {
     .trim();
 }
 
-function getCategoryLabel(type?: string, name?: string): string {
-  const normalizedType = normalizeCategoryValue(type);
-  const normalizedName = normalizeCategoryValue(name);
-
-  const customType = type?.trim();
-  if (customType) {
-    if (
-      normalizedType === "cars suvs" ||
-      normalizedType === "car suv" ||
-      normalizedType === "car suvs" ||
-      normalizedType === "car" ||
-      normalizedType === "cars" ||
-      normalizedType === "suv" ||
-      normalizedType === "suvs" ||
-      normalizedType.includes("sedan") ||
-      normalizedType.includes("hatchback")
-    ) {
-      return CARS_AND_SUVS;
-    }
-
-    if (
-      normalizedType === "tempo traveller urbania" ||
-      normalizedType === "tempo traveller and urbania" ||
-      normalizedType.includes("tempo traveller") ||
-      normalizedType.includes("urbania")
-    ) {
-      return TEMPO_TRAVELLER_AND_URBANIA;
-    }
-
-    if (
-      normalizedType === "mini bus luxury bus" ||
-      normalizedType === "mini bus and luxury bus" ||
-      normalizedType.includes("mini bus") ||
-      normalizedType.includes("luxury bus") ||
-      normalizedType.includes("volvo") ||
-      normalizedType.includes("bharat benz")
-    ) {
-      return MINI_BUS_AND_LUXURY_BUS;
-    }
-
-    if (
-      normalizedType === "sleeper bus bus with washroom" ||
-      normalizedType === "sleeper bus and bus with washroom" ||
-      normalizedType.includes("sleeper") ||
-      normalizedType.includes("washroom")
-    ) {
-      return SLEEPER_BUS_AND_WASHROOM;
-    }
-
-    if (
-      normalizedType === "luxury cars vans" ||
-      normalizedType === "luxury cars suvs vans" ||
-      normalizedType === "luxury cars suvs" ||
-      normalizedType === "luxury vans" ||
-      normalizedType === "luxury car" ||
-      normalizedType.includes("luxury cars vans") ||
-      normalizedType.includes("luxury cars suvs") ||
-      normalizedType.includes("luxury van") ||
-      normalizedType.includes("mercedes") ||
-      normalizedType.includes("sprinter")
-    ) {
-      return LUXURY_CARS_AND_VANS;
-    }
-
-    return customType;
-  }
-
-  if (
-    normalizedType.includes("sleeper") ||
-    normalizedType.includes("washroom") ||
-    normalizedName.includes("sleeper") ||
-    normalizedName.includes("washroom")
-  ) {
-    return SLEEPER_BUS_AND_WASHROOM;
-  }
-
-  if (
-    normalizedType.includes("tempo") ||
-    normalizedType.includes("urbania") ||
-    normalizedName.includes("tempo") ||
-    normalizedName.includes("urbania")
-  ) {
-    return TEMPO_TRAVELLER_AND_URBANIA;
-  }
-
-  if (
-    normalizedType.includes("mini bus") ||
-    normalizedType.includes("luxury bus") ||
-    normalizedType.includes("volvo") ||
-    normalizedType.includes("bharat benz") ||
-    normalizedName.includes("mini bus") ||
-    normalizedName.includes("luxury bus") ||
-    normalizedName.includes("volvo") ||
-    normalizedName.includes("bharat benz")
-  ) {
-    return MINI_BUS_AND_LUXURY_BUS;
-  }
-
-  if (
-    normalizedType.includes("luxury") ||
-    normalizedType.includes("mercedes") ||
-    normalizedType.includes("sprinter") ||
-    normalizedType.includes("van") ||
-    normalizedName.includes("luxury") ||
-    normalizedName.includes("mercedes") ||
-    normalizedName.includes("sprinter") ||
-    normalizedName.includes("van")
-  ) {
-    return LUXURY_CARS_AND_VANS;
-  }
-
-  if (
-    normalizedType === "cars suvs" ||
-    normalizedType === "car suvs" ||
-    normalizedType === "cars" ||
-    normalizedType === "car" ||
-    normalizedType === "suv" ||
-    normalizedType === "suvs" ||
-    normalizedType.includes("sedan") ||
-    normalizedType.includes("hatchback")
-  ) {
-    return CARS_AND_SUVS;
-  }
-
-  if (
-    normalizedName.includes("sedan") ||
-    normalizedName.includes("hatchback") ||
-    normalizedName.includes("suv") ||
-    normalizedName.includes("innova") ||
-    normalizedName.includes("ertiga") ||
-    normalizedName.includes("dzire")
-  ) {
-    return CARS_AND_SUVS;
-  }
-
-  return LUXURY_CARS_AND_VANS;
-}
-
 export function groupVehiclesByCategory(
   vehicles: VehicleGroupSizeItem[]
 ): VehicleGroupSizeCategory[] {
-  const categories = new Map<string, VehicleGroupSizeItem[]>([
-    [CARS_AND_SUVS, []],
-    [LUXURY_CARS_AND_VANS, []],
-    [TEMPO_TRAVELLER_AND_URBANIA, []],
-    [MINI_BUS_AND_LUXURY_BUS, []],
-    [SLEEPER_BUS_AND_WASHROOM, []],
-  ]);
+  const categories = new Map<
+    string,
+    { label: string; vehicles: VehicleGroupSizeItem[] }
+  >();
 
   vehicles.forEach((vehicle) => {
-    const label = getCategoryLabel(vehicle.type, vehicle.name);
-    if (!categories.has(label)) {
-      categories.set(label, []);
+    const label = vehicle.type?.trim() || "Other Vehicles";
+
+    const key = normalizeCategoryValue(label);
+    if (!key) return;
+
+    const category = categories.get(key);
+    if (category) {
+      category.vehicles.push(vehicle);
+    } else {
+      categories.set(key, { label, vehicles: [vehicle] });
     }
-    categories.get(label)?.push(vehicle);
   });
 
   return [...categories.entries()]
-    .filter(([, items]) => items.length > 0)
-    .map(([label, items]) => ({ label, vehicles: items }));
+    .map(([, category]) => category)
+    .filter((category) => category.vehicles.length > 0);
 }
 
 export default function VehicleGroupSizeCategorySlider({
