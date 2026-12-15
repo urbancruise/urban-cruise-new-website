@@ -812,13 +812,7 @@ export default function GurugramVehicleForEveryGroupSize({
               {category.vehicles.map((vehicle, index) => (
                 <div
                   key={`${vehicle.name}-${index}`}
-                  className={`flex shrink-0 snap-start self-stretch bg-white ${
-                    category.vehicles.length === 2
-                      ? "w-full sm:w-[calc(50%_-_0.75rem)] xl:w-[calc(50%_-_1.125rem)]"
-                      : category.vehicles.length > 2
-                        ? "w-full sm:w-[calc(50%_-_0.75rem)] xl:w-[calc(33.333%_-_1.5rem)]"
-                        : "w-full"
-                  }`}
+                  className="flex w-full shrink-0 snap-start self-stretch bg-white sm:w-[calc(50%_-_0.75rem)] xl:w-[calc(50%_-_1.125rem)]"
                 >
                   <div className="flex min-h-full w-full bg-white">
                     <VehicleCard vehicle={vehicle} index={index} />
