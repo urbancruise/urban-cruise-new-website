@@ -11,16 +11,20 @@ import { getServiceUrl } from "@/app/lib/serviceUrlMappings";
 import {
   isRecord,
   readRecords,
-  readStringArray,
   readText,
 } from "./cms-content";
+
+interface CardImage {
+  url: string;
+  alt: string;
+}
 
 export interface CardContent {
   id: number | string;
   name: string;
   place: string;
   description: { title?: string; detail: string }[];
-  images: string[];
+  images: (string | CardImage)[];
 }
 
 export const doDhamYatraPackages: CardContent[] = [
@@ -661,12 +665,27 @@ function normalizeCardList(value: unknown, fallback: CardContent[]) {
         name: card.name,
         place: readText(card.place),
         description,
-        images: readStringArray(card.images),
+        images: normalizeCardImages(card.images),
       },
     ];
   });
 
   return cards.length ? cards : fallback;
+}
+
+function normalizeCardImages(value: unknown): (string | CardImage)[] {
+  if (!Array.isArray(value)) return [];
+  return value.flatMap((image): (string | CardImage)[] => {
+    if (typeof image === "string" && image.trim()) return [image.trim()];
+    if (
+      isRecord(image) &&
+      typeof image.url === "string" &&
+      image.url.trim()
+    ) {
+      return [{ url: image.url.trim(), alt: readText(image.alt) }];
+    }
+    return [];
+  });
 }
 
 export function TourPackageCardSection({
@@ -768,17 +787,21 @@ export default function Card({
           className="flex h-full w-full transition-transform duration-500 ease-out"
           style={{ transform: `translateX(-${activeImage * 100}%)` }}
         >
-          {resort.images.map((image, index) => (
-            <Image
-              key={`${resort.id}-${index}`}
-              src={image}
-              alt={`${resort.name} - image ${index + 1}`}
-              width={800}
-              height={600}
-              unoptimized
-              className="h-full w-full shrink-0 object-cover"
-            />
-          ))}
+          {resort.images.map((image, index) => {
+            const src = typeof image === "string" ? image : image.url;
+            const alt = typeof image === "string" ? "" : image.alt;
+            return (
+              <Image
+                key={`${resort.id}-${index}`}
+                src={src}
+                alt={alt || `${resort.name} - image ${index + 1}`}
+                width={800}
+                height={600}
+                unoptimized
+                className="h-full w-full shrink-0 object-cover"
+              />
+            );
+          })}
         </div>
 
         <span className="absolute right-4 top-4 z-10 rounded-xl bg-[#F7941E] px-3 py-1.5 font-bold text-white shadow-[0_6px_18px_rgba(247,148,30,0.22)]">

@@ -2,7 +2,6 @@
 
 import { getCmsImageAlt } from "@/app/lib/cms-image-alt";
 
-import { useState } from "react";
 import { motion } from "framer-motion";
 import Image from "next/image";
 import { ServicesInVariousCitiesPlacement } from "@/app/components/vehicles/ServicesInVariousCities";
@@ -20,8 +19,6 @@ const FALLBACK_VEHICLES = [
   { name: "Luxury Car/Suv", size: "07 Seater", image: "/images/vehiclerentalserviceinindia/Pune.webp" },
 ];
 
-const VEHICLES_PER_PAGE = 8;
-
 interface Props {
   content?: any;
 }
@@ -34,7 +31,6 @@ export default function LookingForOtherVehicle({ content }: Props) {
     content?.subtitle || "Widest & Finest Range of Vehicles";
   const description =
     content?.description || "in Delhi, Noida, Gurugram & Ghaziabad!";
-  const loadMoreLabel = content?.loadMoreLabel || "Load More Vehicles";
 
   const vehicle =
     Array.isArray(content?.vehicles) && content.vehicles.length > 0
@@ -47,17 +43,6 @@ export default function LookingForOtherVehicle({ content }: Props) {
             "/images/vehiclerentalserviceinindia/Pune.webp",
         }))
       : FALLBACK_VEHICLES;
-
-  const [visibleCount, setVisibleCount] = useState(VEHICLES_PER_PAGE);
-  const hasMore = visibleCount < vehicle.length;
-
-  const loadMore = () => {
-    setVisibleCount((prev) =>
-      Math.min(prev + VEHICLES_PER_PAGE, vehicle.length)
-    );
-  };
-
-  const visibleVehicles = vehicle.slice(0, visibleCount);
 
   return (
     <section className="relative w-full overflow-hidden bg-white py-10 sm:py-12 md:py-14 lg:py-16 xl:py-20">
@@ -99,9 +84,9 @@ export default function LookingForOtherVehicle({ content }: Props) {
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7 }}
           viewport={{ once: true }}
-          className="grid w-full grid-cols-1 gap-x-5 gap-y-9 sm:grid-cols-2 sm:gap-x-6 sm:gap-y-10 md:grid-cols-3 md:gap-x-6 md:gap-y-10 lg:grid-cols-4 lg:gap-x-7 lg:gap-y-10 xl:gap-x-9 xl:gap-y-12 2xl:gap-x-10 2xl:gap-y-14"
+          className="grid w-full grid-cols-1 gap-x-5 gap-y-9 sm:grid-cols-2 sm:gap-x-6 sm:gap-y-10 md:grid-cols-3 md:gap-x-6 md:gap-y-10 lg:grid-cols-4 lg:gap-x-7 lg:gap-y-10 xl:grid-cols-5 xl:gap-x-9 xl:gap-y-12 2xl:gap-x-10 2xl:gap-y-14"
         >
-          {visibleVehicles.map((vehicleItem: any, index: number) => (
+          {vehicle.map((vehicleItem: any, index: number) => (
             <motion.div
               key={vehicleItem.name || index}
               initial={{ opacity: 0, scale: 0.94 }}
@@ -118,7 +103,7 @@ export default function LookingForOtherVehicle({ content }: Props) {
               </div>
 
               <div className="absolute left-6 top-12 right-0 bottom-0 overflow-hidden rounded-2xl shadow-md transition-shadow duration-300 group-hover:shadow-xl min-[375px]:left-7 min-[375px]:top-13 min-[425px]:left-8 min-[425px]:top-14 sm:left-6 sm:top-12 md:left-5 md:top-11 lg:left-7 lg:top-13 xl:left-13 xl:top-14">
-                <div className="relative h-full w-full overflow-hidden rounded-2xl">
+                <div className="relative h-full w-full overflow-hidden rounded-2xl bg-white">
                   <Image
                     src={vehicleItem.image}
                     alt={getCmsImageAlt(vehicleItem, `${vehicleItem.name}, ${vehicleItem.size}`)}
@@ -127,77 +112,12 @@ export default function LookingForOtherVehicle({ content }: Props) {
                     className="object-cover transition-transform duration-500 group-hover:scale-105"
                     priority={index < 2}
                   />
-                  <div className="absolute inset-0 bg-black/15 transition-all duration-300 group-hover:bg-black/20" />
                 </div>
               </div>
             </motion.div>
           ))}
         </motion.div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.3 }}
-          viewport={{ once: true }}
-          className="mt-10 flex justify-center min-[375px]:mt-11 min-[425px]:mt-12 sm:mt-13 md:mt-14 lg:mt-16 xl:mt-18 2xl:mt-20"
-        >
-          {hasMore ? (
-            <motion.button
-              onClick={loadMore}
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              className="flex items-center justify-center gap-1.5 rounded-full border border-[#03C35E]/20 bg-white px-4 py-2 text-[10px] font-semibold text-[#142236] transition-all duration-300 hover:border-[#03C35E] hover:bg-[#03C35E]/5 hover:shadow-lg min-[375px]:gap-2 min-[375px]:px-5 min-[375px]:py-2 min-[425px]:px-6 min-[425px]:py-2.5 min-[425px]:text-xs sm:px-6 sm:py-2.5 sm:text-sm md:px-8 md:py-3"
-            >
-              <span>{loadMoreLabel}</span>
-              <svg
-                className="h-3 w-3 shrink-0 text-[#03C35E] min-[375px]:h-3.5 min-[375px]:w-3.5 sm:h-4 sm:w-4"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M19 13l-7 7-7-7m14-4l-7 7-7-7"
-                />
-              </svg>
-            </motion.button>
-          ) : (
-            <motion.button
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              className="flex items-center justify-center gap-1.5 rounded-full border border-[#03C35E]/20 bg-white px-4 py-2 text-[10px] font-semibold text-[#142236] transition-all duration-300 hover:border-[#03C35E] hover:bg-[#03C35E]/5 hover:shadow-lg min-[375px]:gap-2 min-[375px]:px-5 min-[375px]:py-2 min-[425px]:px-6 min-[425px]:py-2.5 min-[425px]:text-xs sm:px-6 sm:py-2.5 sm:text-sm md:px-8 md:py-3"
-            >
-              <span>View All Locations</span>
-              <svg
-                className="h-3 w-3 shrink-0 text-[#03C35E] min-[375px]:h-3.5 min-[375px]:w-3.5 sm:h-4 sm:w-4"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M17 8l4 4m0 0l-4 4m4-4H3"
-                />
-              </svg>
-            </motion.button>
-          )}
-        </motion.div>
-
-        {vehicle.length > VEHICLES_PER_PAGE && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            transition={{ duration: 0.4, delay: 0.2 }}
-            viewport={{ once: true }}
-            className="mt-6 text-center text-xs text-gray-400"
-          >
-            Showing {Math.min(visibleCount, vehicle.length)} of {vehicle.length} vehicles
-          </motion.div>
-        )}
       </div>
       <ServicesInVariousCitiesPlacement />
     </section>

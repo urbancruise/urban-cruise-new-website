@@ -18,6 +18,7 @@ interface AboutServiceContent {
   tagline?: string;
   image?: string;
   imageUrl?: string;
+  imageAlt?: string;
   paragraphs?: string[];
 }
 
@@ -36,6 +37,7 @@ export default function AboutService({ content }: { content?: unknown }) {
         title: readText(content.title, "URBAN CRUISE"),
         tagline: readText(content.tagline, "Your Journey, Our Passion"),
         imageUrl: readText(content.imageUrl, readText(content.image, "")),
+        imageAlt: readText(content.imageAlt, "Urban Cruise - Bus Rental Services"),
         paragraphs: Array.isArray(content.paragraphs)
           ? content.paragraphs.filter(
               (paragraph): paragraph is string =>
@@ -63,7 +65,7 @@ export default function AboutService({ content }: { content?: unknown }) {
             <div className="relative z-0 ml-auto aspect-[1.65/1] w-full overflow-hidden rounded-[20px] shadow-[0_18px_50px_rgba(0,0,0,0.12)] sm:rounded-[24px] md:rounded-[26px] lg:w-[96%] xl:w-full">
               <Image
                 src={imageUrl}
-                alt="Urban Cruise - Bus Rental Services"
+                alt={section.imageAlt ?? "Urban Cruise - Bus Rental Services"}
                 fill
                 sizes="(max-width: 1024px) 100vw, 55vw"
                 className="object-cover"

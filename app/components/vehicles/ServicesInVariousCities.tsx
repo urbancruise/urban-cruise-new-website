@@ -12,6 +12,7 @@ interface City {
   name: string;
   slug?: string;
   state?: string;
+  description?: string;
   image?: string;
   imageAlt?: string;
 }
@@ -101,6 +102,7 @@ function normalizeContent(content: unknown): SectionContent {
             name,
             slug: readText(value.slug),
             state: readText(value.state),
+            description: readText(value.description),
             image: readText(value.image),
             imageAlt: readText(value.imageAlt),
           },
@@ -175,6 +177,7 @@ export default function ServicesInVariousCities({
               fallbackCity?.image ??
               "/images/vehiclerentalserviceinindia/IndiaGate.webp";
             const cityLabel = `${vehicleName} in ${city.name}`;
+            const cityDescription = city.description?.trim();
 
             return (
               <motion.div
@@ -191,13 +194,28 @@ export default function ServicesInVariousCities({
                   aria-label={`${cityLabel}${city.state ? `, ${city.state}` : ""}`}
                   className="absolute inset-0"
                 >
-                  <div className="absolute left-0 top-10 right-12 bottom-0 flex items-end rounded-2xl bg-white px-4 py-3 shadow-sm">
-                    <p className="min-w-0 truncate text-left text-[10px] font-bold text-[#142236] sm:text-xs">
+                  <div
+                    className={`absolute left-0 ${
+                      cityDescription ? "top-0" : "top-10"
+                    } right-12 bottom-0 flex ${
+                      cityDescription ? "flex-col items-start" : "items-end"
+                    } rounded-2xl bg-white px-4 py-3 shadow-sm`}
+                  >
+                    <p className="min-w-0 w-full truncate text-left text-[10px] font-bold text-[#142236] sm:text-xs">
                       {cityLabel}
                       {city.state ? `, ${city.state}` : ""}
                     </p>
+                    {cityDescription && (
+                      <p className="mt-1 line-clamp-2 w-full text-left text-[9px] leading-tight text-[#465261] sm:text-[10px]">
+                        {cityDescription}
+                      </p>
+                    )}
                   </div>
-                  <div className="absolute left-6 top-0 right-0 bottom-10 overflow-hidden rounded-2xl shadow-md transition-shadow duration-300 group-hover:shadow-xl">
+                  <div
+                    className={`absolute left-6 ${
+                      cityDescription ? "top-14 bottom-0" : "top-0 bottom-10"
+                    } right-0 overflow-hidden rounded-2xl shadow-md transition-shadow duration-300 group-hover:shadow-xl`}
+                  >
                     <div className="relative h-full w-full overflow-hidden rounded-2xl">
                       <Image
                         src={image}

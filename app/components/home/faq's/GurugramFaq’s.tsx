@@ -386,8 +386,8 @@ export default function GurugramFaqs({ content }: FaqsProps) {
                   className="absolute bottom-[18px] left-1/2 z-10 w-[62%] -translate-x-1/2 sm:w-[60%] md:w-[58%] lg:bottom-[65px] lg:w-[63%] xl:w-[65%]"
                 >
                   <Image
-                    src="/images/faq/bus1.webp"
-                    alt="Urban Cruise car rental"
+                    src={cms.image?.trim() || "/images/faq/bus1.webp"}
+                    alt={cms.imageAlt?.trim() || "Urban Cruise car rental"}
                     width={700}
                     height={400}
                     priority

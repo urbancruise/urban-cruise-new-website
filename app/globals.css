@@ -68,6 +68,26 @@ body {
   border-radius: 0.5rem;
 }
 
+.blog-rich-content table {
+  width: 100%;
+  margin: 0.75rem 0;
+  border-collapse: collapse;
+}
+
+.blog-rich-content th,
+.blog-rich-content td {
+  border: 1px solid #d1d5db;
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+.blog-rich-content th {
+  background-color: #f3f4f6;
+  font-weight: 600;
+}
+
 .blog-rich-content mark {
   background-color: #fef08a;
 }

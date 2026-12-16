@@ -12,6 +12,7 @@ export interface ServiceCityItem {
   state: string;
   image: string;
   imageAlt?: string;
+  description?: string;
 }
 
 export interface VehicleRentalServiceContent {

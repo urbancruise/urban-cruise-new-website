@@ -77,10 +77,15 @@ interface ResortContent {
   name: string;
   type: string;
   distance: string;
-  images: string[];
+  images: ResortImageContent[];
   tags: string[];
   price: string;
   category: string;
+}
+
+interface ResortImageContent {
+  url: string;
+  alt: string;
 }
 
 interface ResortStatsContent {
@@ -120,15 +125,27 @@ function normalizeFilters(value: unknown): string[] {
 }
 
 function normalizeResorts(value: unknown): ResortContent[] {
-  if (!Array.isArray(value)) return resorts;
+  if (!Array.isArray(value)) return getFallbackResorts();
   const result = value.flatMap((item, index): ResortContent[] => {
     if (!isRecord(item) || typeof item.name !== "string") return [];
     const fallback = resorts[index % resorts.length];
     const images = Array.isArray(item.images)
-      ? item.images.filter(
-          (image): image is string =>
-            typeof image === "string" && image.trim().length > 0,
-        )
+      ? item.images.flatMap((image): ResortImageContent[] => {
+          if (typeof image === "string" && image.trim()) {
+            return [{ url: image.trim(), alt: "" }];
+          }
+          if (
+            isRecord(image) &&
+            typeof image.url === "string" &&
+            image.url.trim()
+          ) {
+            return [{
+              url: image.url.trim(),
+              alt: readText(image.alt, ""),
+            }];
+          }
+          return [];
+        })
       : [];
     const tags = Array.isArray(item.tags)
       ? item.tags.filter(
@@ -143,13 +160,22 @@ function normalizeResorts(value: unknown): ResortContent[] {
       name: item.name,
       type: readText(item.type, fallback.type),
       distance: readText(item.distance, fallback.distance),
-      images: images.length ? images : fallback.images,
+      images: images.length
+        ? images
+        : fallback.images.map((url) => ({ url, alt: "" })),
       tags,
       price: readText(item.price, fallback.price),
       category: readText(item.category, fallback.category),
     }];
   });
-  return result.length ? result : resorts;
+  return result.length ? result : getFallbackResorts();
+}
+
+function getFallbackResorts(): ResortContent[] {
+  return resorts.map((resort) => ({
+    ...resort,
+    images: resort.images.map((url) => ({ url, alt: "" })),
+  }));
 }
 
 export default function ModernResortGuide({
@@ -406,11 +432,11 @@ function ResortCard({ resort }: { resort: ResortContent }) {
             transform: `translateX(-${currentIndex * 100}%)`,
           }}
         >
-          {resort.images.map((img, idx) => (
+          {resort.images.map((image, idx) => (
             <Image
               key={idx}
-              src={img}
-              alt={`${resort.name} - image ${idx + 1}`}
+              src={image.url}
+              alt={image.alt || `${resort.name} - image ${idx + 1}`}
               width={600}
               height={336}
               unoptimized

@@ -146,37 +146,52 @@ export default function DelhiServiceCard({ content }: Props) {
                 aria-live="polite"
                 aria-label={`Slide ${currentSlide + 1} of ${totalSlides}`}
               >
-                {visibleCities.map((city, index) => (
-                  <motion.div
-                    key={`${city.name}-${city.state}`}
-                    initial={{ opacity: 0, scale: 0.94 }}
-                    whileInView={{ opacity: 1, scale: 1 }}
-                    transition={{ duration: 0.4, delay: index * 0.06 }}
-                    viewport={{ once: true }}
-                    whileHover={{ y: -4, transition: { duration: 0.2 } }}
-                    className="group relative mx-auto aspect-[4/3] w-full max-w-[330px] min-[375px]:max-w-[345px] min-[425px]:max-w-[360px] sm:max-w-[340px] md:max-w-[370px] lg:max-w-[390px] xl:max-w-[420px] 2xl:max-w-[440px]"
-                  >
-                    <div className="absolute left-0 top-0 right-4 bottom-4 flex items-start rounded-2xl bg-white px-3 py-3 shadow-sm min-[375px]:right-5 min-[375px]:bottom-5 min-[375px]:px-4 min-[375px]:py-3.5 min-[425px]:right-5 min-[425px]:bottom-5 min-[425px]:px-4 sm:right-5 sm:bottom-5 sm:px-4 sm:py-3 md:right-6 md:bottom-6 md:px-4 lg:right-6 lg:bottom-6 xl:right-7 xl:bottom-7 xl:px-5 xl:py-4">
-                      <p className="min-w-0 truncate text-left text-[9px] font-bold text-[#142236] min-[375px]:text-[9.5px] min-[425px]:text-[10px] sm:text-[10.5px] md:text-[11px] lg:text-[11px] xl:text-xs 2xl:text-sm">
-                        {city.name}, {city.state}
-                      </p>
-                    </div>
+                {visibleCities.map((city, index) => {
+                  const cityDescription = city.description?.trim();
 
-                    <div className="absolute left-6 top-7 right-0 bottom-0 overflow-hidden rounded-2xl shadow-md transition-shadow duration-300 group-hover:shadow-xl min-[375px]:left-7 min-[375px]:top-8 min-[425px]:left-8 min-[425px]:top-9 sm:left-6 sm:top-7 md:left-7 md:top-8 lg:left-7 lg:top-8 xl:left-8 xl:top-9">
-                      <div className="relative h-full w-full overflow-hidden rounded-2xl">
-                        <Image
-                          src={city.image}
-                          alt={city.imageAlt || `${city.name}, ${city.state}`}
-                          fill
-                          sizes="(max-width: 374px) 88vw, (max-width: 424px) 86vw, (max-width: 767px) 42vw, (max-width: 1023px) 42vw, (max-width: 1279px) 38vw, (max-width: 1535px) 35vw, 30vw"
-                          className="object-cover transition-transform duration-500 group-hover:scale-105"
-                          priority={currentSlide === 0 && index < 2}
-                        />
-                        <div className="absolute inset-0 bg-black/15 transition-all duration-300 group-hover:bg-black/20" />
+                  return (
+                    <motion.div
+                      key={`${city.name}-${city.state}`}
+                      initial={{ opacity: 0, scale: 0.94 }}
+                      whileInView={{ opacity: 1, scale: 1 }}
+                      transition={{ duration: 0.4, delay: index * 0.06 }}
+                      viewport={{ once: true }}
+                      whileHover={{ y: -4, transition: { duration: 0.2 } }}
+                      className="group relative mx-auto aspect-[4/3] w-full max-w-[330px] min-[375px]:max-w-[345px] min-[425px]:max-w-[360px] sm:max-w-[340px] md:max-w-[370px] lg:max-w-[390px] xl:max-w-[420px] 2xl:max-w-[440px]"
+                    >
+                      <div className="absolute left-0 top-0 right-4 bottom-4 flex flex-col items-start rounded-2xl bg-white px-3 py-3 shadow-sm min-[375px]:right-5 min-[375px]:bottom-5 min-[375px]:px-4 min-[375px]:py-3.5 min-[425px]:right-5 min-[425px]:bottom-5 min-[425px]:px-4 sm:right-5 sm:bottom-5 sm:px-4 sm:py-3 md:right-6 md:bottom-6 md:px-4 lg:right-6 lg:bottom-6 xl:right-7 xl:bottom-7 xl:px-5 xl:py-4">
+                        <p className="min-w-0 truncate text-left text-[9px] font-bold text-[#142236] min-[375px]:text-[9.5px] min-[425px]:text-[10px] sm:text-[10.5px] md:text-[11px] lg:text-[11px] xl:text-xs 2xl:text-sm">
+                          {city.name}, {city.state}
+                        </p>
+                        {cityDescription && (
+                          <p className="mt-1 line-clamp-2 w-full text-left text-[9px] leading-tight text-[#465261] sm:text-[10px]">
+                            {cityDescription}
+                          </p>
+                        )}
                       </div>
-                    </div>
-                  </motion.div>
-                ))}
+
+                      <div
+                        className={`absolute left-6 ${
+                          cityDescription
+                            ? "top-16 min-[375px]:top-16 min-[425px]:top-16 sm:top-16 md:top-16 lg:top-16 xl:top-[4.5rem]"
+                            : "top-7 min-[375px]:top-8 min-[425px]:top-9 sm:top-7 md:top-8 lg:top-8 xl:top-9"
+                        } right-0 bottom-0 overflow-hidden rounded-2xl shadow-md transition-shadow duration-300 group-hover:shadow-xl min-[375px]:left-7 min-[425px]:left-8 sm:left-6 md:left-7 lg:left-7 xl:left-8`}
+                      >
+                        <div className="relative h-full w-full overflow-hidden rounded-2xl">
+                          <Image
+                            src={city.image}
+                            alt={city.imageAlt || `${city.name}, ${city.state}`}
+                            fill
+                            sizes="(max-width: 374px) 88vw, (max-width: 424px) 86vw, (max-width: 767px) 42vw, (max-width: 1023px) 42vw, (max-width: 1279px) 38vw, (max-width: 1535px) 35vw, 30vw"
+                            className="object-cover transition-transform duration-500 group-hover:scale-105"
+                            priority={currentSlide === 0 && index < 2}
+                          />
+                          <div className="absolute inset-0 bg-black/15 transition-all duration-300 group-hover:bg-black/20" />
+                        </div>
+                      </div>
+                    </motion.div>
+                  );
+                })}
               </motion.div>
             </AnimatePresence>
 

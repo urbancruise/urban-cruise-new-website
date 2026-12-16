@@ -46,6 +46,9 @@ export interface FaqsContent {
   titleAccent?: string;
   description?: string;
   items?: FaqItem[];
+  image?: string;
+  imagePublicId?: string;
+  imageAlt?: string;
   supportTitle?: string;
   supportSubtitle?: string;
   supportButtonLabel?: string;
