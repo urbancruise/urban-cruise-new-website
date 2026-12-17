@@ -1,11 +1,13 @@
 // app/components/vehicles/PuneSleeperBusPage.tsx
 "use client";
 
-import SleeperSemiSleeperBus from "./luxury-buses/pune/SleeperSemiSleeperBus";
+
+
+import type { VehiclePageMeta } from "@/app/components/vehicles/types";import SleeperSemiSleeperBus from "./luxury-buses/pune/SleeperSemiSleeperBus";
 
 interface Props {
-  cmsMeta?: Record<string, any> | null;
-  cmsSections?: Record<string, any> | null;
+  cmsMeta?: VehiclePageMeta | null;
+  cmsSections?: Record<string, object> | null;
 }
 
 export default function PuneSleeperBusPage({ cmsMeta, cmsSections }: Props) {

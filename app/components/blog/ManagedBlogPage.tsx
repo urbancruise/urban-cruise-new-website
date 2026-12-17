@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { FaArrowRight, FaCalendar } from "react-icons/fa";
+import ComingSoon from "@/app/coming-soon";
 import HeroSelector from "@/app/components/HeroSelector";
 import { getBlogSlug } from "@/app/lib/blogSlug";
 import OurTrustedPartner from "@/app/components/ourtrustedpartner/OurTrustedPartner";
@@ -24,6 +25,8 @@ export default function ManagedBlogPage({
   const data = initialData;
   const [currentPage, setCurrentPage] = useState(1);
 
+  if (data.blogs.length === 0) return <ComingSoon />;
+
   const recentPosts = data.blogs.slice(0, 5);
   const pageCount = Math.ceil(data.blogs.length / POSTS_PER_PAGE);
   const pagePosts = data.blogs.slice(
@@ -37,7 +40,7 @@ export default function ManagedBlogPage({
   const heroContent = data.hero ?? {
     eyebrow: `Urban Cruise Blog${location ? ` · ${location}` : ""}`,
     title: "Stories, tips &",
-    titleHighlight: "vehicle guides",
+    titleHighlight: "",
     description: "Explore travel ideas and practical guides from Urban Cruise.",
   };
 

@@ -1,17 +1,8 @@
 import Link from "next/link";
-import { AVAILABLE_LOCATIONS, formatLocationName } from "@/app/lib/location";
+import { getAvailableLocations } from "@/app/lib/location";
 import PageJsonLd from "@/app/components/seo/PageJsonLd";
 import { getCmsSeoMetadata } from "@/lib/cms-seo-metadata";
-
-const vehicleCategories = [
-  ["Cars & SUVs", "car-suvs"],
-  ["Luxury Cars & SUVs", "luxury-cars-suvs"],
-  ["Tempo Travellers", "tempo-traveller"],
-  ["Luxury Vans", "luxury-vans"],
-  ["Mini Buses", "mini-bus"],
-  ["Luxury Buses", "luxury-bus"],
-  ["Volvo Buses", "volvo-bus"],
-];
+import { getVehicles } from "@/lib/cms";
 
 export async function generateMetadata() {
   return (
@@ -23,7 +14,16 @@ export async function generateMetadata() {
   );
 }
 
-export default function OurVehiclesPage() {
+export default async function OurVehiclesPage() {
+  const [availableLocations, vehicleData] = await Promise.all([
+    getAvailableLocations(),
+    getVehicles("global"),
+  ]);
+  const locations = availableLocations.filter(
+    (location) => !location.isGlobal
+  );
+  const vehicles = vehicleData?.vehicles ?? [];
+
   return (
     <main className="min-h-screen bg-[#F5F2E9] px-6 py-20">
       <PageJsonLd
@@ -43,28 +43,38 @@ export default function OurVehiclesPage() {
           a global catalogue for journeys across India.
         </p>
         <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {vehicleCategories.map(([label, slug]) => (
-            <div key={slug} className="rounded-2xl bg-white p-6 shadow-sm">
-              <h2 className="text-xl font-bold text-[#142236]">{label}</h2>
+          {vehicles.map((vehicle) => {
+            const title =
+              (typeof vehicle.title === "string" && vehicle.title.trim()) ||
+              (typeof vehicle.name === "string" && vehicle.name.trim()) ||
+              vehicle.slug
+                .split("-")
+                .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+                .join(" ");
+
+            return (
+            <div key={vehicle.slug} className="rounded-2xl bg-white p-6 shadow-sm">
+              <h2 className="text-xl font-bold text-[#142236]">{title}</h2>
               <div className="mt-4 flex flex-wrap gap-2">
                 <Link
-                  href={`/${slug}`}
+                  href={`/${vehicle.slug}`}
                   className="rounded-full border border-[#03C35E]/30 px-3 py-1.5 text-sm text-[#087F35] hover:bg-[#03C35E] hover:text-white"
                 >
                   View vehicle
                 </Link>
-                {AVAILABLE_LOCATIONS.map((location) => (
+                {locations.map((location) => (
                   <Link
-                    key={location}
-                    href={`/${location}/${slug}`}
+                    key={location.slug}
+                    href={`/${location.slug}/${vehicle.slug}`}
                     className="rounded-full border border-[#03C35E]/30 px-3 py-1.5 text-sm text-[#087F35] hover:bg-[#03C35E] hover:text-white"
                   >
-                    {formatLocationName(location)}
+                    {location.name}
                   </Link>
                 ))}
               </div>
             </div>
-          ))}
+            );
+          })}
         </div>
       </div>
     </main>

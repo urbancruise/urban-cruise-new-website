@@ -13,7 +13,7 @@ const MumbaiHero = dynamic(() => import("./home/hero/MumbaiHero"), { loading: Se
 const PuneHero = dynamic(() => import("./home/hero/PuneHero"), { loading: SectionSkeleton });
 const DefaultHero = dynamic(() => import("./home/hero/DefaultHero"), { loading: SectionSkeleton });
 
-interface HeroSelectorProps {
+export interface HeroSelectorProps {
   content?: {
     eyebrow?: string;
     title?: string;
@@ -33,7 +33,7 @@ export default function HeroSelector({ content }: HeroSelectorProps) {
   const pathSegments = pathname?.split("/").filter(Boolean) ?? [];
   const isGlobalRoute = pathSegments.length === 0;
 
-  const heroMap: Record<string, React.ComponentType<any>> = {
+  const heroMap: Record<string, React.ComponentType<HeroSelectorProps>> = {
     delhi: DelhiHero,
     gurugram: GurugramHero,
     mumbai: MumbaiHero,

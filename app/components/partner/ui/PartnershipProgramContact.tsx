@@ -47,7 +47,7 @@ export default function PartnershipProgramContact({
 }: PartnershipProgramContactProps) {
   const eyebrow = content?.eyebrow || "Partnership Program";
   const title = content?.title || "Steps to become";
-  const titleHighlight = content?.titleHighlight || "our partner";
+  const titleHighlight = content?.titleHighlight || "";
   const description =
     content?.description ||
     "From 1 city to 7 cities now, we are growing rapidly and need partners passionate about travelling, with an innate desire to change the bus rental landscape in India. Join us and maximize earnings from your vehicles.";

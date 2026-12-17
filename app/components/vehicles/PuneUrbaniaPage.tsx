@@ -1,11 +1,13 @@
 // app/components/vehicles/PuneUrbaniaPage.tsx
 "use client";
 
-import Urbania from "./urbania/pune/Urbania";
+
+
+import type { VehiclePageMeta } from "@/app/components/vehicles/types";import Urbania from "./urbania/pune/Urbania";
 
 interface Props {
-  cmsMeta?: Record<string, any> | null;
-  cmsSections?: Record<string, any> | null;
+  cmsMeta?: VehiclePageMeta | null;
+  cmsSections?: Record<string, object> | null;
 }
 
 export default function PuneUrbaniaPage({ cmsMeta, cmsSections }: Props) {

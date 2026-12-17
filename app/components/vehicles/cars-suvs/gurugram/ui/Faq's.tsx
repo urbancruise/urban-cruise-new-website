@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+
+import type { VehicleSectionContent } from "@/app/components/vehicles/types";import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import {
@@ -66,7 +67,7 @@ const FALLBACK_FAQ_DATA = [
 ];
 
 interface Props {
-  content?: any;
+  content?: VehicleSectionContent;
 }
 
 function FloatingIcon({
@@ -227,7 +228,7 @@ function SupportCard({
 export default function Faqs({ content }: Props) {
   const eyebrow = content?.eyebrow || "Help & Support";
   const title = content?.title || "FAQs";
-  const titleHighlight = content?.titleHighlight || "Frequently Asked";
+  const titleHighlight = content?.titleHighlight || "";
   const titleAccent = content?.titleAccent || "Question";
   const description =
     content?.description ||
@@ -239,7 +240,7 @@ export default function Faqs({ content }: Props) {
 
   const faqData: Array<{ id: number; question: string; answer: string }> =
     Array.isArray(content?.items) && content.items.length > 0
-      ? content.items.map((item: any, i: number) => ({
+      ? content.items.map((item, i: number) => ({
           id: i + 1,
           question: item.question || "",
           answer:
@@ -376,7 +377,7 @@ export default function Faqs({ content }: Props) {
                 onMouseLeave={() => setIsFaqHovered(false)}
                 className="flex flex-col gap-2.5 sm:gap-3 md:gap-3.5 lg:max-h-[405px] lg:gap-2.5 lg:overflow-y-auto lg:pr-0 xl:max-h-[425px] xl:gap-3 2xl:max-h-[440px] [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
               >
-                {faqData.map((item: any, index: number) => (
+                {faqData.map((item, index: number) => (
                   <FAQItem
                     key={item.id}
                     item={item}

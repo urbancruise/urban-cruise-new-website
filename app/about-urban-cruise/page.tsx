@@ -1,3 +1,4 @@
+import ComingSoon from "@/app/coming-soon";
 import GlobalAboutPage from "@/app/components/about-us/GlobalAboutPage";
 import PageJsonLd from "@/app/components/seo/PageJsonLd";
 import { getCmsSeoMetadata } from "@/lib/cms-seo-metadata";
@@ -15,6 +16,7 @@ export async function generateMetadata() {
 
 export default async function AboutUrbanCruisePage() {
   const about = await getAboutContent("global");
+  if (!about?.content) return <ComingSoon />;
 
   return (
     <>

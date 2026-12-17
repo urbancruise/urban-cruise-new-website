@@ -17,7 +17,7 @@ import SafariZones from "./ui/SafariZones";
 export default function MumbaiVacationsPage({
   cmsSections,
 }: {
-  cmsSections?: Record<string, unknown> | null;
+  cmsSections?: Record<string, object> | null;
 }) {
 
   return (
@@ -27,7 +27,7 @@ export default function MumbaiVacationsPage({
         content={{
           eyebrow: "Mumbai Vacations Vehicle Rental",
           title: "Vacation",
-          titleHighlight: "Vehicle Rental",
+          titleHighlight: "",
           description:
             "Plan your perfect vacation from Mumbai with comfortable cars, tempo travellers, and buses driven by professionals.",
           backgroundImageAlt: "Vacation travel service from Mumbai",

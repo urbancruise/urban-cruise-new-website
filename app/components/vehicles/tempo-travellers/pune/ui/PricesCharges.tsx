@@ -1,6 +1,7 @@
 // app/components/vehicles/luxury-buses/delhi/ui/PricesCharges.tsx
 "use client";
-import { getCmsImageAlt } from "@/app/lib/cms-image-alt";
+
+import type { VehicleSectionContent } from "@/app/components/vehicles/types";import { getCmsImageAlt } from "@/app/lib/cms-image-alt";
 
 import React from "react";
 import Image from "next/image";
@@ -32,7 +33,7 @@ interface PriceRow {
 }
 
 interface PricesChargesProps {
-  content?: any;
+  content?: VehicleSectionContent;
 }
 
 /* =========================================================
@@ -331,7 +332,7 @@ export default function PriceBookingCharges({ content }: PricesChargesProps) {
   ---------------------------------------------------------- */
   const eyebrow = content?.eyebrow || "PRICES & CHARGES";
   const title = content?.title || "Prices &";
-  const titleHighlight = content?.titleHighlight || "Charges";
+  const titleHighlight = content?.titleHighlight || "";
   const subtitle =
     content?.subtitle || "Tempo Traveller Price Details!";
   const description =
@@ -347,7 +348,7 @@ export default function PriceBookingCharges({ content }: PricesChargesProps) {
 
   const vehicles: PriceRow[] =
     Array.isArray(content?.rows) && content.rows.length > 0
-      ? content.rows.map((r: any, i: number) => ({
+      ? content.rows.map((r, i: number) => ({
           id: i + 1,
           seater: r.seats || r.seater || "",
           model: r.subLabel || "Tempo Traveller",

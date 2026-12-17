@@ -22,7 +22,7 @@ import TouristAttractions from "./ui/TouristAttractions";
 export default function DelhiJimCorbettPage({
   cmsSections,
 }: {
-  cmsSections?: Record<string, unknown> | null;
+  cmsSections?: Record<string, object> | null;
 }) {
   return (
     <div className="min-h-screen bg-white">
@@ -32,7 +32,7 @@ export default function DelhiJimCorbettPage({
         content={{
           eyebrow: "Jim Corbett Vehicle Rental",
           title: "Delhi to Jim Corbett",
-          titleHighlight: "Vehicle Rental",
+          titleHighlight: "",
           description:
             "Travel from Delhi to Jim Corbett National Park in a comfortable car, tempo traveller, or bus with a professional driver.",
           backgroundImageAlt: "Jim Corbett travel service from Delhi",

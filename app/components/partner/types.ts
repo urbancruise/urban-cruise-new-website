@@ -41,22 +41,3 @@ export interface PartnerPageContent {
 export interface PartnerPageProps {
   content?: PartnerPageContent;
 }
-
-export function mergePartnerSection<T extends object>(
-  fallback: T,
-  content?: Partial<T>
-): T {
-  const merged = { ...fallback, ...content };
-
-  for (const key of Object.keys(fallback) as Array<keyof T>) {
-    const value = content?.[key];
-    if (
-      (typeof value === "string" && value.trim() === "") ||
-      (Array.isArray(value) && value.length === 0)
-    ) {
-      Object.assign(merged, { [key]: fallback[key] });
-    }
-  }
-
-  return merged;
-}

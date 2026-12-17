@@ -1,21 +1,12 @@
 // app/[location]/faqs/page.tsx
 import { notFound, redirect } from "next/navigation";
-import type { ComponentType } from "react";
+import ComingSoon from "@/app/coming-soon";
 import { isValidLocationAsync } from "@/app/lib/location";
-import DelhiFaqsPage from "@/app/components/faqs/DelhiFaqsPage";
-import GurugramFaqsPage from "@/app/components/faqs/GurugramFaqsPage";
-import MumbaiFaqsPage from "@/app/components/faqs/MumbaiFaqsPage";
-import PuneFaqsPage from "@/app/components/faqs/PuneFaqsPage";
+import FaqsPageLayout from "@/app/components/faqs/ui/FaqsPageLayout";
+import { getFaqsPageContent } from "@/app/components/faqs/ui/getFaqsPageContent";
 import { createLocationMetadata } from "@/lib/seo";
 import { getCmsSeoMetadata } from "@/lib/cms-seo-metadata";
 import PageJsonLd from "@/app/components/seo/PageJsonLd";
-
-const FAQ_PAGES: Record<string, ComponentType> = {
-  delhi: DelhiFaqsPage,
-  gurugram: GurugramFaqsPage,
-  mumbai: MumbaiFaqsPage,
-  pune: PuneFaqsPage,
-};
 
 interface FaqsPageProps {
   params: Promise<{ location: string }>;
@@ -38,17 +29,17 @@ export default async function FaqsPage({ params }: FaqsPageProps) {
   const valid = await isValidLocationAsync(location);
   if (!valid) notFound();
 
-  const CityFaqsPage = FAQ_PAGES[location];
-  if (!CityFaqsPage) notFound();
+  const content = await getFaqsPageContent(location);
+  if (!content) return <ComingSoon />;
 
   return (
     <>
       <PageJsonLd
         name={`Vehicle Rental FAQs in ${location}`}
-        description={`Answers about vehicle rentals, bookings and travel services in ${location}.`}
+        description={content.description}
         path={`/${location}/faqs`}
       />
-      <CityFaqsPage />
+      <FaqsPageLayout {...content} />
     </>
   );
 }

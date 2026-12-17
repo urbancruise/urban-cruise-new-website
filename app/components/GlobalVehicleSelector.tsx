@@ -38,7 +38,7 @@ export default function GlobalVehicleSelector({
 }: {
   vehicle: GlobalVehicleSlug;
   cmsMeta?: Record<string, unknown> | null;
-  cmsSections?: Record<string, unknown> | null;
+  cmsSections?: Record<string, object> | null;
 }) {
   const VehiclePage = vehiclePages[vehicle];
   return (

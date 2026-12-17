@@ -22,7 +22,7 @@ import TouristAttractions from "./ui/TouristAttractions";
 export default function GurugramJimCorbettPage({
   cmsSections,
 }: {
-  cmsSections?: Record<string, unknown> | null;
+  cmsSections?: Record<string, object> | null;
 }) {
   return (
     <div className="min-h-screen bg-white">
@@ -32,7 +32,7 @@ export default function GurugramJimCorbettPage({
         content={{
           eyebrow: "Jim Corbett Vehicle Rental",
           title: "Gurugram to Jim Corbett",
-          titleHighlight: "Vehicle Rental",
+          titleHighlight: "",
           description:
             "Travel from Gurugram to Jim Corbett National Park in a comfortable car, tempo traveller, or bus with a professional driver.",
           backgroundImageAlt: "Jim Corbett travel service from Gurugram",

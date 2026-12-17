@@ -1,5 +1,6 @@
 // app/[location]/partner/page.tsx
 import { notFound, permanentRedirect } from "next/navigation";
+import ComingSoon from "@/app/coming-soon";
 import { isValidLocationAsync } from "@/app/lib/location";
 import PartnerSelector from "@/app/components/PartnerSelector";
 import { createLocationMetadata } from "@/lib/seo";
@@ -32,6 +33,7 @@ export default async function PartnerPage({ params }: PartnerPageProps) {
   }
 
   const partner = await getPartnerContent(location);
+  if (!partner?.content) return <ComingSoon />;
 
   return (
     <>

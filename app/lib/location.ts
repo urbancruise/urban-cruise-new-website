@@ -1,18 +1,10 @@
 // app/lib/location.ts
-import { cmsApiUrl } from "@/lib/api-urls";
-
-// Fallback if CMS is unreachable
-export const FALLBACK_LOCATIONS = ["delhi", "gurugram", "mumbai", "pune"];
-
 // The virtual "Global" entry — no city, base URL `/`
 export const GLOBAL_LOCATION = {
   slug: "global",
   name: "Global",
   path: "/",
 } as const;
-
-// @deprecated — kept for legacy imports; prefer getAvailableLocations()
-export const AVAILABLE_LOCATIONS = FALLBACK_LOCATIONS;
 
 export interface LocationOption {
   slug: string;
@@ -31,25 +23,18 @@ export function formatLocationName(loc: string): string {
 }
 
 export function isValidLocation(location: string): boolean {
-  if (location === "global") return true;
-  return FALLBACK_LOCATIONS.includes(location);
+  return location === GLOBAL_LOCATION.slug;
 }
 
 export function getLocationFromPath(path: string): string | null {
   const segments = path.split("/").filter(Boolean);
-  if (segments.length > 0) {
-    if (segments[0] === "global") return "global";
-    if (FALLBACK_LOCATIONS.includes(segments[0])) return segments[0];
-  }
-  return null;
+  return segments[0] === GLOBAL_LOCATION.slug ? GLOBAL_LOCATION.slug : null;
 }
 
 export function getPathWithoutLocation(path: string): string {
   const segments = path.split("/").filter(Boolean);
-  if (segments.length > 0) {
-    if (segments[0] === "global" || FALLBACK_LOCATIONS.includes(segments[0])) {
-      return "/" + segments.slice(1).join("/");
-    }
+  if (segments[0] === GLOBAL_LOCATION.slug) {
+    return "/" + segments.slice(1).join("/");
   }
   return path;
 }
@@ -69,23 +54,6 @@ function filterOutGlobal<
   );
 }
 
-function getFallbackLocationOptions(): LocationOption[] {
-  return [
-    {
-      slug: GLOBAL_LOCATION.slug,
-      name: GLOBAL_LOCATION.name,
-      isGlobal: true,
-      imageUrl: null,
-    },
-    ...FALLBACK_LOCATIONS.map((slug) => ({
-      slug,
-      name: formatLocationName(slug),
-      isGlobal: false,
-      imageUrl: null,
-    })),
-  ];
-}
-
 // ────────────────────────────────────────────────────────────
 // Server-side fetch
 // ────────────────────────────────────────────────────────────
@@ -93,18 +61,11 @@ export async function getAvailableLocations(): Promise<LocationOption[]> {
   const { getCities } = await import("@/lib/cms");
   const cms = await getCities();
 
-  const raw =
-    cms?.cities && cms.cities.length > 0
-      ? cms.cities.map((c) => ({
-          slug: c.slug || slugify(c.name),
-          name: c.name,
-          imageUrl: c.image_url || null,
-        }))
-      : FALLBACK_LOCATIONS.map((slug) => ({
-          slug,
-          name: formatLocationName(slug),
-          imageUrl: null,
-        }));
+  const raw = (cms?.cities ?? []).map((city) => ({
+    slug: city.slug || slugify(city.name),
+    name: city.name,
+    imageUrl: city.image_url || null,
+  }));
 
   const filtered = filterOutGlobal(raw);
 
@@ -132,56 +93,4 @@ export async function isValidLocationAsync(
   if (location === "global") return true;
   const list = await getAvailableLocations();
   return list.some((l) => l.slug === location && !l.isGlobal);
-}
-
-// ────────────────────────────────────────────────────────────
-// Client-side fetch
-// ────────────────────────────────────────────────────────────
-export async function fetchAvailableLocationsClient(): Promise<
-  LocationOption[]
-> {
-  try {
-    const res = await fetch(cmsApiUrl("/api/public/cities"), {
-      cache: "no-store",
-    });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const data = (await res.json()) as {
-      cities: Array<{
-        name: string;
-        slug: string;
-        image_url?: string | null;
-      }>;
-    };
-
-    const filtered = filterOutGlobal(
-      (data.cities || []).map((c) => ({
-        slug: c.slug || slugify(c.name),
-        name: c.name,
-        imageUrl: c.image_url || null,
-      }))
-    );
-
-    const list: LocationOption[] = filtered.map((c) => ({
-      slug: c.slug,
-      name: c.name,
-      isGlobal: false,
-      imageUrl: c.imageUrl,
-    }));
-
-    if (list.length === 0) {
-      return getFallbackLocationOptions();
-    }
-
-    return [
-      {
-        slug: GLOBAL_LOCATION.slug,
-        name: GLOBAL_LOCATION.name,
-        isGlobal: true,
-        imageUrl: null,
-      },
-      ...list,
-    ];
-  } catch {
-    return getFallbackLocationOptions();
-  }
 }

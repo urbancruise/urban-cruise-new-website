@@ -15,33 +15,6 @@ interface WhyJoinProps {
   content?: CareerWhyJoinContent;
 }
 
-const DEFAULT_PERKS: Array<Perk & { iconKey: CareerWhyJoinIcon }> = [
-  {
-    icon: FaChartLine,
-    iconKey: "growth",
-    title: "Fast Growth",
-    text: "Work with a rapidly growing travel and transportation company.",
-  },
-  {
-    icon: FaLightbulb,
-    iconKey: "ideas",
-    title: "Your Ideas Matter",
-    text: "Bring your ideas to the table and help improve how India travels.",
-  },
-  {
-    icon: FaRocket,
-    iconKey: "career",
-    title: "Grow With Us",
-    text: "Take ownership of your work and build skills that move your career forward.",
-  },
-  {
-    icon: FaUsers,
-    iconKey: "team",
-    title: "Great Team",
-    text: "Collaborate with passionate people across technology, sales and operations.",
-  },
-];
-
 const PERK_ICONS: Record<CareerWhyJoinIcon, IconType> = {
   growth: FaChartLine,
   ideas: FaLightbulb,
@@ -77,26 +50,25 @@ function PerkItem({ perk, side }: { perk: Perk; side: "left" | "right" }) {
 }
 
 export default function WhyJoin({ content }: WhyJoinProps) {
-  const eyebrow = content?.eyebrow || "Careers at Urban Cruise";
-  const title = content?.title || "Why work";
-  const titleHighlight = content?.titleHighlight || "with us";
-  const description =
-    content?.description ||
-    "Urban Cruise started with a simple idea: travel should be safe, clean and on time. Our drivers, coordinators and support staff make that happen every day, and we treat them like the backbone of the company.";
+  if (!content) return null;
+
+  const eyebrow = content.eyebrow || "";
+  const title = content.title || "";
+  const titleHighlight = content.titleHighlight || "";
+  const description = content.description || "";
   const image = content?.image?.trim();
-  const imageAlt =
-    content?.imageAlt?.trim() || "Urban Cruise team standing beside a bus";
-  const perks =
-    content?.items?.length
-      ? content.items.map((item, index) => {
-          const fallback = DEFAULT_PERKS[index % DEFAULT_PERKS.length];
-          return {
-            icon: item.icon ? PERK_ICONS[item.icon] : fallback.icon,
-            title: item.title?.trim() || fallback.title,
-            text: item.text?.trim() || fallback.text,
-          };
-        })
-      : DEFAULT_PERKS;
+  const imageAlt = content.imageAlt?.trim() || "";
+  const perks: Perk[] = (content.items ?? []).flatMap((item) => {
+    const title = item.title?.trim();
+    const text = item.text?.trim();
+    if (!title || !text) return [];
+
+    return [{
+      icon: item.icon ? PERK_ICONS[item.icon] : FaRocket,
+      title,
+      text,
+    }];
+  });
   const splitIndex = Math.ceil(perks.length / 2);
 
   return (

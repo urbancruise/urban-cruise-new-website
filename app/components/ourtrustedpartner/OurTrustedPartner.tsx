@@ -181,7 +181,7 @@ export default function OurTrustedPartner({ content }: OurTrustedPartnerProps) {
 
   const eyebrow = cms.eyebrow || "Our Trusted Partners";
   const title = cms.title || "Trusted by";
-  const titleHighlight = cms.titleHighlight || " ";
+  const titleHighlight = cms.titleHighlight || "";
   const subtitle = cms.subtitle || "India's most trusted travel partner";
   const description =
     cms.description ||

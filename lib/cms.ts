@@ -38,7 +38,7 @@ function warnCmsUnavailable(error: unknown) {
   cmsUnavailableWarningShown = true;
   const detail = error instanceof Error ? error.message : "Unknown fetch error";
   console.warn(
-    `[cms] ${CMS_URL} unavailable; using fallback content (${detail})`
+    `[cms] ${CMS_URL} unavailable; CMS content cannot be loaded (${detail})`
   );
 }
 
@@ -102,7 +102,7 @@ async function cmsFetch<T>(
   path: string
 ): Promise<T | null> {
   if (!CMS_API_KEY) {
-    console.warn("[cms] CMS_API_KEY not set; using fallback content where available");
+    console.warn("[cms] CMS_API_KEY not set; CMS content cannot be loaded");
     return null;
   }
 
@@ -221,7 +221,7 @@ export async function getWebsiteBlogs(
   citySlug?: string
 ): Promise<WebsiteBlogsResponse> {
   if (!CMS_API_KEY) {
-    console.warn("[cms] CMS_API_KEY not set; using empty blog fallback");
+    console.warn("[cms] CMS_API_KEY not set; CMS blog content cannot be loaded");
     return EMPTY_WEBSITE_BLOGS;
   }
 
@@ -418,7 +418,7 @@ export interface VehicleDetailResponse {
   vehicle: {
     slug: string;
     meta: { title?: string; [key: string]: unknown };
-    sections: Record<string, unknown>;
+    sections: Record<string, object>;
   };
   updatedAt: string;
 }

@@ -5,7 +5,7 @@ import { TourPackageCardSection } from "./Card";
 export default function WeddingServicePageSections({
   cmsSections,
 }: {
-  cmsSections?: Record<string, unknown> | null;
+  cmsSections?: Record<string, object> | null;
 }) {
   return (
     <TourPackageCardSection

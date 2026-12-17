@@ -1,7 +1,9 @@
 // app/components/vehicles/luxury-buses/pune/VolvoBus.tsx
 "use client";
 
-import Hero from "./ui/Hero";
+
+
+import type { VehiclePageMeta } from "@/app/components/vehicles/types";import Hero from "./ui/Hero";
 import About from "./ui/About";
 import HowItWorks from "./ui/HowItWorks";
 import VehicleForEveryBudget from "./ui/VehicleForEveryBudget";
@@ -17,8 +19,8 @@ import CompressionWithVehicle from "./ui/CompressionWithVehicle";
 import PricesCharges from "./ui/PricesCharges";
 
 interface Props {
-  cmsMeta?: Record<string, any> | null;
-  cmsSections?: Record<string, any> | null;
+  cmsMeta?: VehiclePageMeta | null;
+  cmsSections?: Record<string, object> | null;
 }
 
 export default function VolvoBus({ cmsMeta, cmsSections }: Props) {

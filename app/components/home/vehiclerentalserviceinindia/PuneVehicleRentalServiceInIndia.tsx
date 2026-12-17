@@ -17,7 +17,7 @@ export default function PuneVehicleRentalServiceInIndia({
   const cms = content || {};
   const eyebrow = cms.eyebrow || "Our Network";
   const title = cms.title || "INDIA";
-  const titleHighlight = cms.titleHighlight || " ";
+  const titleHighlight = cms.titleHighlight || "";
   const subtitle = cms.subtitle || "Explore our presence across India";
   const description =
     cms.description ||

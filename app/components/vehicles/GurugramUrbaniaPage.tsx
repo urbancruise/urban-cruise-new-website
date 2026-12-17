@@ -1,11 +1,13 @@
 // app/components/vehicles/GurugramUrbaniaPage.tsx
 "use client";
 
-import Urbania from "./urbania/gurugram/Urbania";
+
+
+import type { VehiclePageMeta } from "@/app/components/vehicles/types";import Urbania from "./urbania/gurugram/Urbania";
 
 interface Props {
-  cmsMeta?: Record<string, any> | null;
-  cmsSections?: Record<string, any> | null;
+  cmsMeta?: VehiclePageMeta | null;
+  cmsSections?: Record<string, object> | null;
 }
 
 export default function GurugramUrbaniaPage({ cmsMeta, cmsSections }: Props) {

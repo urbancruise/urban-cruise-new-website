@@ -16,7 +16,7 @@ import OurTrustedPartner from "./ui/OurTrustedPartner";
 export default function GlobalPilgrimagePage({
   cmsSections,
 }: {
-  cmsSections?: Record<string, unknown> | null;
+  cmsSections?: Record<string, object> | null;
 }) {
   return (
     <div className="min-h-screen bg-white">
@@ -25,7 +25,7 @@ export default function GlobalPilgrimagePage({
         content={{
           eyebrow: "Pilgrimage Vehicle Rental",
           title: "Explore Pilgrimage",
-          titleHighlight: "Vehicle Rental",
+          titleHighlight: "",
           description:
             "Travel to sacred destinations across India in a comfortable car, tempo traveller, or bus with a professional driver.",
           backgroundImageAlt: "Pilgrimage vehicle rental",

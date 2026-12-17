@@ -20,7 +20,7 @@ export default function TestimonialsSection({
   const [currentPage, setCurrentPage] = useState(1);
   const eyebrow = content?.eyebrow || "Customer Testimonials";
   const title = content?.title || "Experiences That";
-  const titleHighlight = content?.titleHighlight || "Speak For Us.";
+  const titleHighlight = content?.titleHighlight || "";
   const description =
     content?.description ||
     "Every journey has a story. Read what our customers have to say about their experience with Urban Cruise.";

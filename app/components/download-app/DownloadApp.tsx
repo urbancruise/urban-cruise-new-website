@@ -433,7 +433,7 @@ export default function DownloadApp({ content }: DownloadAppProps) {
 
   const eyebrow = cms.eyebrow || "Download Our App";
   const title = cms.title || "Your Journey,";
-  const titleHighlight = cms.titleHighlight || "Simplified.";
+  const titleHighlight = cms.titleHighlight || "";
   const accent = cms.accent || "In Your Pocket.";
   const description =
     cms.description ||

@@ -2,6 +2,7 @@
 
 import QuickCallForm from "../../shared/QuickCallForm";
 import Image from "next/image";
+import type { VehicleQuickCallContent } from "@/app/components/vehicles/types";
 
 interface HeroContent {
   eyebrow?: string;
@@ -14,13 +15,13 @@ interface HeroContent {
   vehiclesImage?: string;
   vehiclesImageAlt?: string;
   vehiclesImagePublicId?: string;
-  quickcall?: any;
+  quickcall?: VehicleQuickCallContent;
 }
 
 export default function DefaultHero({ content }: { content?: HeroContent }) {
   const eyebrow = content?.eyebrow || "Urban Cruise bus & car rental";
   const title = content?.title || "No. 1 Vehicle Rental service";
-  const titleHighlight = content?.titleHighlight || "Provider company in india";
+  const titleHighlight = content?.titleHighlight || "";
   const description =
     content?.description ||
     "Urban Cruise offers reliable car, luxury, tempo traveller, and bus rentals with professional drivers, transparent pricing, and 24/7 support across India.";
@@ -85,7 +86,7 @@ export default function DefaultHero({ content }: { content?: HeroContent }) {
 
       <div className="relative z-30 -mt-5 sm:-mt-6 md:-mt-10 lg:-mt-24 xl:-mt-18">
         <div className="w-full max-w-[700px] mx-auto px-3 sm:px-5 md:px-6">
-          <QuickCallForm content={(content as any)?.quickcall} />
+          <QuickCallForm content={content?.quickcall} />
         </div>
       </div>
 

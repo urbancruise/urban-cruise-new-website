@@ -10,10 +10,7 @@ import React, {
 } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import {
-  FALLBACK_LOCATIONS,
   GLOBAL_LOCATION,
-  fetchAvailableLocationsClient,
-  formatLocationName,
   type LocationOption,
 } from "@/app/lib/location";
 import { getMappedVehiclePath } from "@/app/lib/urlMappings";
@@ -36,60 +33,26 @@ const LocationContext = createContext<LocationContextType | undefined>(
 );
 
 function isLocationSlug(slug: string, availableLocations: string[]): boolean {
-  return (
-    availableLocations.includes(slug) || FALLBACK_LOCATIONS.includes(slug)
-  );
+  return availableLocations.includes(slug);
 }
 
-export function LocationProvider({ children }: { children: React.ReactNode }) {
-  const [location, setLocationState] = useState<string>("delhi");
+export function LocationProvider({
+  children,
+  initialLocations,
+}: {
+  children: React.ReactNode;
+  initialLocations: LocationOption[];
+}) {
+  const [location, setLocationState] = useState<string>(GLOBAL_LOCATION.slug);
   const [selectedLocation, setSelectedLocation] = useState<string | null>(null);
-  const [locationOptions, setLocationOptions] = useState<LocationOption[]>([
-    { slug: GLOBAL_LOCATION.slug, name: GLOBAL_LOCATION.name, isGlobal: true },
-    ...FALLBACK_LOCATIONS.map((s) => ({
-      slug: s,
-      name: formatLocationName(s),
-      isGlobal: false,
-    })),
-  ]);
-  const [availableLocations, setAvailableLocations] = useState<string[]>([
-    ...FALLBACK_LOCATIONS,
-  ]);
+  const locationOptions = initialLocations;
+  const availableLocations = locationOptions
+    .filter((option) => !option.isGlobal)
+    .map((option) => option.slug);
 
   const router = useRouter();
   const pathname = usePathname();
   const isSwitchingRef = useRef(false);
-
-  // ── Fetch active cities from CMS on mount ──
-  useEffect(() => {
-    let cancelled = false;
-
-    const refreshLocations = async () => {
-      const options = await fetchAvailableLocationsClient();
-      if (cancelled) return;
-      setLocationOptions(options);
-      setAvailableLocations(
-        options.filter((o) => !o.isGlobal).map((o) => o.slug)
-      );
-    };
-
-    const handleFocus = () => {
-      void refreshLocations();
-    };
-    const handleVisibilityChange = () => {
-      if (!document.hidden) void refreshLocations();
-    };
-
-    void refreshLocations();
-    window.addEventListener("focus", handleFocus);
-    document.addEventListener("visibilitychange", handleVisibilityChange);
-
-    return () => {
-      cancelled = true;
-      window.removeEventListener("focus", handleFocus);
-      document.removeEventListener("visibilitychange", handleVisibilityChange);
-    };
-  }, []);
 
   // ── Sync location from URL ──
   useEffect(() => {
@@ -154,6 +117,17 @@ export function LocationProvider({ children }: { children: React.ReactNode }) {
         return `/${selectedLocation}/faqs`;
       }
       return "/faqs";
+    }
+
+    if (path === "/privacy" || path === "/terms-conditions") {
+      const routeLocation = currentPathSegments[0];
+      const activeLocation =
+        routeLocation && isLocationSlug(routeLocation, availableLocations)
+          ? routeLocation
+          : selectedLocation && isLocationSlug(selectedLocation, availableLocations)
+            ? selectedLocation
+            : null;
+      return activeLocation ? `/${activeLocation}${path}` : path;
     }
 
     // Global OR no location selected → return path as-is

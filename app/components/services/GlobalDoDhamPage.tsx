@@ -16,7 +16,7 @@ import OurTrustedPartner from "./ui/OurTrustedPartner";
 export default function GlobalDoDhamPage({
   cmsSections,
 }: {
-  cmsSections?: Record<string, unknown> | null;
+  cmsSections?: Record<string, object> | null;
 }) {
   return (
     <div className="min-h-screen bg-white">
@@ -25,7 +25,7 @@ export default function GlobalDoDhamPage({
         content={{
           eyebrow: "Do Dham Yatra",
           title: "Explore Do Dham",
-          titleHighlight: "Yatra Package",
+          titleHighlight: "",
           description:
             "Travel to Yamunotri and Gangotri on a comfortable, well-planned Do Dham Yatra.",
           backgroundImageAlt: "Do Dham Yatra",

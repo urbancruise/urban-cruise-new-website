@@ -1,11 +1,13 @@
 // app/components/vehicles/MumbaiBharatBenzBusPage.tsx
 "use client";
 
-import BharatBenzBus from "./luxury-buses/mumbai/BharatBenzBus";
+
+
+import type { VehiclePageMeta } from "@/app/components/vehicles/types";import BharatBenzBus from "./luxury-buses/mumbai/BharatBenzBus";
 
 interface Props {
-  cmsMeta?: Record<string, any> | null;
-  cmsSections?: Record<string, any> | null;
+  cmsMeta?: VehiclePageMeta | null;
+  cmsSections?: Record<string, object> | null;
 }
 
 export default function MumbaiBharatBenzBusPage({ cmsMeta, cmsSections }: Props) {

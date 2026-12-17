@@ -1,11 +1,10 @@
 "use client";
 
+import type { ComponentProps } from "react";
 import DelhiVehicleForEveryOccasion from "./DelhiVehicleForEveryOccasion";
 
 export default function DefaultVehicleForEveryOccasion({
   content,
-}: {
-  content?: any;
-}) {
+}: ComponentProps<typeof DelhiVehicleForEveryOccasion>) {
   return <DelhiVehicleForEveryOccasion content={content} />;
 }

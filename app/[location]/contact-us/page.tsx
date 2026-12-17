@@ -1,5 +1,6 @@
 // app/[location]/contact-us/page.tsx
 import { notFound } from "next/navigation";
+import ComingSoon from "@/app/coming-soon";
 import { isValidLocationAsync } from "@/app/lib/location";
 import ContactSelector from "@/app/components/ContactSelector";
 import { createLocationMetadata } from "@/lib/seo";
@@ -27,6 +28,7 @@ export default async function ContactPage({ params }: ContactPageProps) {
   if (!valid) notFound();
 
   const contact = await getContactContent(location);
+  if (!contact?.content) return <ComingSoon />;
 
   return (
     <>

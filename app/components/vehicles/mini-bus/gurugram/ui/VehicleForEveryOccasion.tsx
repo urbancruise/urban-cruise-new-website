@@ -481,7 +481,7 @@ function FeaturedOccasionCard({ card, direction }: { card: VehicleForEveryOccasi
 export default function VehicleForEveryOccasion({ content }: Props) {
   const eyebrow = content?.eyebrow || "Tempo Traveller For Every Occasion";
   const title = content?.title || "FOR EVERY";
-  const titleHighlight = content?.titleHighlight || "OCCASION";
+  const titleHighlight = content?.titleHighlight || "";
   const subtitle =
     content?.subtitle || "The Right Tempo Traveller For Every Occasion";
   const description =

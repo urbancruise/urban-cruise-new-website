@@ -1,11 +1,13 @@
 // app/components/vehicles/DelhiMercedesSprinterPage.tsx
 "use client";
 
-import MercedesSprinter from "./luxury-cars-suvs-vans/delhi/MercedesSprinter";
+
+
+import type { VehiclePageMeta } from "@/app/components/vehicles/types";import MercedesSprinter from "./luxury-cars-suvs-vans/delhi/MercedesSprinter";
 
 interface Props {
-  cmsMeta?: Record<string, any> | null;
-  cmsSections?: Record<string, any> | null;
+  cmsMeta?: VehiclePageMeta | null;
+  cmsSections?: Record<string, object> | null;
 }
 
 export default function DelhiMercedesSprinterPage({ cmsMeta, cmsSections }: Props) {

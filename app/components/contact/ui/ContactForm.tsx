@@ -73,45 +73,10 @@ const field =
   "placeholder:text-gray-400 transition focus:border-[#03C35E] focus:outline-none " +
   "focus:ring-4 focus:ring-[#03C35E]/15";
 
-const DEFAULT_CONTENT: Required<
-  Pick<ContactFormContent, "eyebrow" | "title" | "titleHighlight">
-> = {
-  eyebrow: "Contact Form",
-  title: "Reach out to",
-  titleHighlight: "Urban Cruise",
-};
-
-const DEFAULT_CONTACT_DETAILS: ContactDetails = {
-  officeHeading: "Offices in Delhi / NCR",
-  phones: [
-    { value: "(+91) 93240 48224" },
-    { value: "(+91) 89289 46056" },
-  ],
-  emails: [
-    { label: "Booking", value: "delhi@urbancruise.in" },
-    { label: "Attachment", value: "partner@urbancruise.in" },
-  ],
-  offices: [
-    {
-      address:
-        "B-14, Gali no. 10, Shashi Garden, Mayur Vihar Phase 1, Delhi-110091",
-    },
-    {
-      address: "834, Gali Beri Wali, Bazar Sita Ram, Old Delhi, Delhi, 110006",
-    },
-    {
-      address:
-        "C/o 4c plus, 3rd Floor Mahalaxmi Plaza, Vaishali, Ghaziabad, UP-201010",
-    },
-  ],
-};
-
 export default function ContactForm({
   content,
-  contactDetails,
 }: {
   content?: ContactFormContent;
-  contactDetails?: ContactDetails;
 }) {
   const [status, setStatus] = useState<Status>("idle");
   const [submitError, setSubmitError] = useState("");
@@ -130,27 +95,14 @@ export default function ContactForm({
     locationSelection?.routeSlug === routeLocation
       ? locationSelection.name
       : routeOption?.name || "";
-  const eyebrow = content?.eyebrow?.trim() || DEFAULT_CONTENT.eyebrow;
-  const title = content?.title?.trim() || DEFAULT_CONTENT.title;
-  const titleHighlight =
-    content?.titleHighlight?.trim() || DEFAULT_CONTENT.titleHighlight;
+  const eyebrow = content?.eyebrow?.trim() || "";
+  const title = content?.title?.trim() || "";
+  const titleHighlight = content?.titleHighlight?.trim() || "";
   const resolvedContactDetails: ContactDetails = {
-    officeHeading:
-      content?.officeHeading?.trim() ||
-      contactDetails?.officeHeading ||
-      DEFAULT_CONTACT_DETAILS.officeHeading,
-    phones:
-      content?.phones?.length
-        ? content.phones
-        : contactDetails?.phones ?? DEFAULT_CONTACT_DETAILS.phones,
-    emails:
-      content?.emails?.length
-        ? content.emails
-        : contactDetails?.emails ?? DEFAULT_CONTACT_DETAILS.emails,
-    offices:
-      content?.offices?.length
-        ? content.offices
-        : contactDetails?.offices ?? DEFAULT_CONTACT_DETAILS.offices,
+    officeHeading: content?.officeHeading?.trim() || "",
+    phones: content?.phones ?? [],
+    emails: content?.emails ?? [],
+    offices: content?.offices ?? [],
   };
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {

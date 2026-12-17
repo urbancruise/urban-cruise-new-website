@@ -1,5 +1,6 @@
 // app/[location]/about-us/page.tsx
 import { notFound } from "next/navigation";
+import ComingSoon from "@/app/coming-soon";
 import { isValidLocationAsync } from "@/app/lib/location";
 import AboutUsSelector from "@/app/components/AboutUsSelector";
 import { createLocationMetadata } from "@/lib/seo";
@@ -26,6 +27,7 @@ export default async function AboutPage({ params }: AboutPageProps) {
   const valid = await isValidLocationAsync(location);
   if (!valid) notFound();
   const about = await getAboutContent(location);
+  if (!about?.content) return <ComingSoon />;
 
   return (
     <>

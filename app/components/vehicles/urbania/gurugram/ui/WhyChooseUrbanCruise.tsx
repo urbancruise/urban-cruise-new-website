@@ -247,7 +247,7 @@ function BenefitCard({ benefit, index }: { benefit: Benefit; index: number }) {
 export default function WhyChooseUrbanCruise({ content }: Props) {
   const eyebrow = content?.eyebrow || "Why Choose Urban Cruise";
   const title = content?.title || "WHY CHOOSE";
-  const titleHighlight = content?.titleHighlight || "URBAN CRUISE";
+  const titleHighlight = content?.titleHighlight || "";
   const subtitle =
     content?.subtitle || "Reliable, Comfortable & Hassle-Free Travel";
   const description =

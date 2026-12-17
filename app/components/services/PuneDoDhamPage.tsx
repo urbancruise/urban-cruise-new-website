@@ -17,7 +17,7 @@ import OurTrustedPartner from "./ui/OurTrustedPartner";
 export default function PuneDoDhamPage({
   cmsSections,
 }: {
-  cmsSections?: Record<string, unknown> | null;
+  cmsSections?: Record<string, object> | null;
 }) {
   return (
     <div className="min-h-screen bg-white">
@@ -26,7 +26,7 @@ export default function PuneDoDhamPage({
         content={{
           eyebrow: "Do Dham Yatra from Pune",
           title: "Pune to Do Dham",
-          titleHighlight: "Yatra Package",
+          titleHighlight: "",
           description:
             "Travel from Pune to Yamunotri and Gangotri on a comfortable, well-planned Do Dham Yatra.",
           backgroundImageAlt: "Do Dham Yatra from Pune",

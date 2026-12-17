@@ -1,11 +1,13 @@
 // app/components/vehicles/PuneHycrossPage.tsx
 "use client";
 
-import Hycross from "./cars-suvs/pune/Hycross";
+
+
+import type { VehiclePageMeta } from "@/app/components/vehicles/types";import Hycross from "./cars-suvs/pune/Hycross";
 
 interface Props {
-  cmsMeta?: Record<string, any> | null;
-  cmsSections?: Record<string, any> | null;
+  cmsMeta?: VehiclePageMeta | null;
+  cmsSections?: Record<string, object> | null;
 }
 
 export default function PuneHycrossPage({ cmsMeta, cmsSections }: Props) {

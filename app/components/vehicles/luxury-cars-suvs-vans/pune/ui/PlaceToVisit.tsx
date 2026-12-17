@@ -363,7 +363,7 @@ function CardContent({ destination }: { destination: Destination }) {
 function TopHeader({ content }: { content?: PlaceToVisitContent }) {
   const eyebrow = content?.eyebrow || "Discover Your Next Adventure";
   const title = content?.title || "EXPLORE.";
-  const titleHighlight = content?.titleHighlight || "DREAM. DISCOVER.";
+  const titleHighlight = content?.titleHighlight || "";
   const subtitle = content?.subtitle || "Unforgettable journeys await you";
   const description =
     content?.description ||

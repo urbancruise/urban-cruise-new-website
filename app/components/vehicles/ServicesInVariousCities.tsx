@@ -149,7 +149,7 @@ export default function ServicesInVariousCities({
           <h2 className="text-[21px] xs:text-[23px] sm:text-[27px] md:text-[29px] font-extrabold leading-[1] tracking-[-0.04em] text-[#142236]">
             {section.title ?? "OUR SERVICES IN"}{" "}
             <span className="text-[#188A31]">
-              {section.titleHighlight ?? "VARIOUS CITIES"}
+              {section.titleHighlight ?? ""}
             </span>
           </h2>
           <p className="mt-3 font-serif text-[21px] italic leading-tight text-[#03C35E] xs:text-[23px] sm:text-[27px] md:text-[29px]">

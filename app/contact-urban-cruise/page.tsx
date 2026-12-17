@@ -1,3 +1,4 @@
+import ComingSoon from "@/app/coming-soon";
 import GlobalContactContent from "@/app/components/contact/GlobalContactPage";
 import PageJsonLd from "@/app/components/seo/PageJsonLd";
 import { getCmsSeoMetadata } from "@/lib/cms-seo-metadata";
@@ -15,6 +16,7 @@ export async function generateMetadata() {
 
 export default async function GlobalContactPage() {
   const contact = await getContactContent("global");
+  if (!contact?.content) return <ComingSoon />;
 
   return (
     <>

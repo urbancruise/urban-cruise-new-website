@@ -2,7 +2,8 @@
 "use client";
 
 import DelhiFaqs from "./DelhiFaq’s";
+import type { FaqsContent } from "@/app/components/GlobalFaqsSelector";
 
-export default function DefaultFaqs({ content }: { content?: any }) {
+export default function DefaultFaqs({ content }: { content?: FaqsContent }) {
   return <DelhiFaqs content={content} />;
 }

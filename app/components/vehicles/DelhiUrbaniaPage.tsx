@@ -1,11 +1,13 @@
 // app/components/vehicles/DelhiUrbaniaPage.tsx
 "use client";
 
-import Urbania from "./urbania/delhi/Urbania";
+
+
+import type { VehiclePageMeta } from "@/app/components/vehicles/types";import Urbania from "./urbania/delhi/Urbania";
 
 interface Props {
-  cmsMeta?: Record<string, any> | null;
-  cmsSections?: Record<string, any> | null;
+  cmsMeta?: VehiclePageMeta | null;
+  cmsSections?: Record<string, object> | null;
 }
 
 export default function DelhiUrbaniaPage({ cmsMeta, cmsSections }: Props) {

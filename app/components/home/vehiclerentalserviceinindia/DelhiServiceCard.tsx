@@ -45,7 +45,7 @@ export default function DelhiServiceCard({ content }: Props) {
   const cms = content || {};
   const eyebrow = cms.eyebrow || "Service Area";
   const title = cms.title || "TOP PLACES";
-  const titleHighlight = cms.titleHighlight || " ";
+  const titleHighlight = cms.titleHighlight || "";
   const subtitle = cms.subtitle || "Explore our top service locations";
   const description =
     cms.description ||

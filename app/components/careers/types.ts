@@ -198,19 +198,3 @@ export interface CareersPageContent {
   partners?: TrustedPartnerContent;
   network?: VehicleRentalServiceContent;
 }
-
-export function withCareerDefaults<T extends object>(
-  defaults: T,
-  overrides?: Partial<T> | null
-): T {
-  const merged = { ...defaults, ...overrides };
-
-  for (const key of Object.keys(defaults) as Array<keyof T>) {
-    const override = overrides?.[key];
-    if (typeof override === "string" && override.trim() === "") {
-      Object.assign(merged, { [key]: defaults[key] });
-    }
-  }
-
-  return merged;
-}

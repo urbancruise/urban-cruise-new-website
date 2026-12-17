@@ -1,11 +1,13 @@
 // app/components/vehicles/PuneErtigaPage.tsx
 "use client";
 
-import Ertiga from "./cars-suvs/pune/Ertiga";
+
+
+import type { VehiclePageMeta } from "@/app/components/vehicles/types";import Ertiga from "./cars-suvs/pune/Ertiga";
 
 interface Props {
-  cmsMeta?: Record<string, any> | null;
-  cmsSections?: Record<string, any> | null;
+  cmsMeta?: VehiclePageMeta | null;
+  cmsSections?: Record<string, object> | null;
 }
 
 export default function PuneErtigaPage({ cmsMeta, cmsSections }: Props) {

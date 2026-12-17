@@ -13,7 +13,7 @@ import { CAREER_DEPARTMENTS } from "./careerRoles";
 import type { CareerDepartmentId, CareerPerksContent } from "../types";
 
 interface PerksProps {
-  location?: string;
+  location: string;
   content?: CareerPerksContent;
 }
 
@@ -26,17 +26,31 @@ const departmentIcons: Record<CareerDepartmentId, IconType> = {
   "accounts-finance": FaCalculator,
 };
 
-export default function Perks({ content, location = "delhi" }: PerksProps) {
-  const eyebrow = content?.eyebrow || "Our Departments";
-  const title = content?.title || "Find your";
-  const titleHighlight = content?.titleHighlight || "team";
-  const description =
-    content?.description ||
-    "Whether you love driving, selling, planning or building technology, there is a team at Urban Cruise where your skills can take us, and your career, further.";
-  const hoverHint = content?.hoverHint?.trim() || "Hover to explore";
-  const cardEyebrow = content?.cardEyebrow?.trim() || "Department";
-  const cardLinkLabel =
-    content?.cardLinkLabel?.trim() || "Explore Department";
+export default function Perks({ content, location }: PerksProps) {
+  if (!content) return null;
+
+  const eyebrow = content.eyebrow || "";
+  const title = content.title || "";
+  const titleHighlight = content.titleHighlight || "";
+  const description = content.description || "";
+  const hoverHint = content.hoverHint?.trim() || "";
+  const cardEyebrow = content.cardEyebrow?.trim() || "";
+  const cardLinkLabel = content.cardLinkLabel?.trim() || "";
+  const departments = (content.departments ?? []).flatMap((card) => {
+    const role = CAREER_DEPARTMENTS.find(
+      (department) => department.id === card.id
+    );
+    const departmentTitle = card.title?.trim();
+    const departmentDescription = card.description?.trim();
+    if (!role || !departmentTitle || !departmentDescription) return [];
+
+    return [{
+      ...card,
+      role,
+      departmentTitle,
+      departmentDescription,
+    }];
+  });
 
   return (
     <section id="departments" className="bg-white py-16 md:py-24">
@@ -57,22 +71,15 @@ export default function Perks({ content, location = "delhi" }: PerksProps) {
 
         {/* Flip cards */}
         <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {CAREER_DEPARTMENTS.map((department, i) => {
-            const cardContent = content?.departments?.find(
-              (card) => card.id === department.id
-            );
+          {departments.map((department, i) => {
             const Icon =
-              departmentIcons[cardContent?.icon ?? department.id] ??
+              departmentIcons[department.icon ?? department.id] ??
               departmentIcons[department.id];
-            const departmentTitle =
-              cardContent?.title?.trim() || department.title;
-            const departmentDescription =
-              cardContent?.description?.trim() || department.description;
 
             return (
               <Link
                 key={department.id}
-                href={`/${location}/${department.slug}`}
+                href={`/${location}/${department.role.slug}`}
                 className="group block outline-none md:h-[290px] md:[perspective:1200px]"
               >
                 <div className="relative h-full transition-transform duration-700 ease-out md:[transform-style:preserve-3d] md:group-hover:[transform:rotateY(180deg)] md:group-focus-visible:[transform:rotateY(180deg)]">
@@ -90,12 +97,12 @@ export default function Perks({ content, location = "delhi" }: PerksProps) {
                     </span>
 
                     <h3 className="relative mt-auto text-2xl font-bold text-[#142236]">
-                      {departmentTitle}
+                      {department.departmentTitle}
                     </h3>
 
                     {/* mobile: no flip, so show description + CTA here */}
                     <p className="relative mt-2 text-sm leading-relaxed text-gray-600 md:hidden">
-                      {departmentDescription}
+                      {department.departmentDescription}
                     </p>
                     <span className="relative mt-4 inline-flex items-center gap-2 text-sm font-semibold text-[#03C35E] md:hidden">
                       {cardLinkLabel} <span aria-hidden>→</span>
@@ -119,10 +126,10 @@ export default function Perks({ content, location = "delhi" }: PerksProps) {
                         {cardEyebrow}
                       </p>
                       <h3 className="mt-1 text-2xl font-bold">
-                        {departmentTitle}
+                        {department.departmentTitle}
                       </h3>
                       <p className="mt-3 text-sm leading-relaxed text-white/90">
-                        {departmentDescription}
+                        {department.departmentDescription}
                       </p>
                     </div>
 

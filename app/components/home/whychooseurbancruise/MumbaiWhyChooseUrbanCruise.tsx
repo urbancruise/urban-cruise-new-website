@@ -132,7 +132,10 @@ function pickIcon(title: string, theme: "green" | "orange"): React.ReactNode {
   return theme === "green" ? <FaCar /> : <FaUserTie />;
 }
 
-function normalizeBenefit(raw: any, index: number): Benefit {
+function normalizeBenefit(
+  raw: NonNullable<NonNullable<WhyChooseProps["content"]>["benefits"]>[number],
+  index: number
+): Benefit {
   const fallback = FALLBACK_BENEFITS[index % FALLBACK_BENEFITS.length];
   const theme: "green" | "orange" =
     raw?.color === "orange" || fallback.theme === "orange" ? "orange" : "green";
@@ -150,7 +153,7 @@ function normalizeBenefit(raw: any, index: number): Benefit {
     theme,
     image: raw?.image || fallback.image,
     imageAlt: raw?.imageAlt?.trim() || fallback.imageAlt || fallback.title,
-    description: description.filter((d: any) => typeof d === "string" && d.trim()),
+    description: description.filter((d) => typeof d === "string" && d.trim()),
   };
 }
 
@@ -254,7 +257,7 @@ export default function MumbaiWhyChooseUrbanCruise({ content }: WhyChooseProps) 
 
   const eyebrow = cms.eyebrow?.trim() || "Why Choose Urban Cruise";
   const title = cms.title?.trim() || "WHY CHOOSE";
-  const titleHighlight = " ";
+  const titleHighlight = "";
   const subtitle =
     cms.subtitle?.trim() || "Reliable, Comfortable & Hassle-Free Travel";
   const description =

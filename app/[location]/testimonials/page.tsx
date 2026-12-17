@@ -1,7 +1,8 @@
 // app/[location]/testimonials/page.tsx
 import { notFound } from "next/navigation";
+import ComingSoon from "@/app/coming-soon";
 import { isValidLocationAsync } from "@/app/lib/location";
-import TestimonialsSelector from "@/app/components/TestimonialsSelector";
+import GlobalTestimonialsContent from "@/app/components/testimonials/GlobalTestimonialsPage";
 import { createLocationMetadata } from "@/lib/seo";
 import { getCmsSeoMetadata } from "@/lib/cms-seo-metadata";
 import PageJsonLd from "@/app/components/seo/PageJsonLd";
@@ -28,6 +29,7 @@ export default async function TestimonialsPage({
   const valid = await isValidLocationAsync(location);
   if (!valid) notFound();
   const testimonials = await getTestimonialsContent(location);
+  if (!testimonials?.content) return <ComingSoon />;
 
   return (
     <>
@@ -36,7 +38,7 @@ export default async function TestimonialsPage({
         description={`Read Urban Cruise customer reviews from ${location}.`}
         path={`/${location}/testimonials`}
       />
-      <TestimonialsSelector content={testimonials?.content} />
+      <GlobalTestimonialsContent content={testimonials.content} />
     </>
   );
 }

@@ -1,11 +1,13 @@
 // app/components/vehicles/GurugramSleeperBusPage.tsx
 "use client";
 
-import SleeperSemiSleeperBus from "./luxury-buses/gurugram/SleeperSemiSleeperBus";
+
+
+import type { VehiclePageMeta } from "@/app/components/vehicles/types";import SleeperSemiSleeperBus from "./luxury-buses/gurugram/SleeperSemiSleeperBus";
 
 interface Props {
-  cmsMeta?: Record<string, any> | null;
-  cmsSections?: Record<string, any> | null;
+  cmsMeta?: VehiclePageMeta | null;
+  cmsSections?: Record<string, object> | null;
 }
 
 export default function GurugramSleeperBusPage({ cmsMeta, cmsSections }: Props) {

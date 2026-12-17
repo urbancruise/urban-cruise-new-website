@@ -17,7 +17,7 @@ import SafariZones from "./ui/SafariZones";
 export default function DelhiVacationsPage({
   cmsSections,
 }: {
-  cmsSections?: Record<string, unknown> | null;
+  cmsSections?: Record<string, object> | null;
 }) {
 
   return (
@@ -28,7 +28,7 @@ export default function DelhiVacationsPage({
         content={{
           eyebrow: "Delhi Vacations Vehicle Rental",
           title: "Vacation",
-          titleHighlight: "Vehicle Rental",
+          titleHighlight: "",
           description:
             "Plan your perfect vacation from Delhi with comfortable cars, tempo travellers, and buses driven by professionals.",
           backgroundImageAlt: "Vacation travel service from Delhi",

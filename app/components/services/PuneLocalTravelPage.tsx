@@ -17,7 +17,7 @@ import AboutService from "./ui/AboutService";
 export default function PuneLocalTravelPage({
   cmsSections,
 }: {
-  cmsSections?: Record<string, unknown> | null;
+  cmsSections?: Record<string, object> | null;
 }) {
   return (
     <div className="min-h-screen bg-white">
@@ -27,7 +27,7 @@ export default function PuneLocalTravelPage({
         content={{
           eyebrow: "Pune Local Travel Vehicle Rental",
           title: "Local Travel",
-          titleHighlight: "Vehicle Rental",
+          titleHighlight: "",
           description:
             "Convenient and reliable local travel solutions in Pune — airport transfers, city tours, and daily commuting services.",
           backgroundImageAlt: "Local travel service in Pune",

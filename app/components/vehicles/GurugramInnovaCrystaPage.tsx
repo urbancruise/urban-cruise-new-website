@@ -1,11 +1,13 @@
 // app/components/vehicles/GurugramInnovaCrystaPage.tsx
 "use client";
 
-import InnovnaCrysta from "./cars-suvs/gurugram/InnovaCrysta";
+
+
+import type { VehiclePageMeta } from "@/app/components/vehicles/types";import InnovnaCrysta from "./cars-suvs/gurugram/InnovaCrysta";
 
 interface Props {
-  cmsMeta?: Record<string, any> | null;
-  cmsSections?: Record<string, any> | null;
+  cmsMeta?: VehiclePageMeta | null;
+  cmsSections?: Record<string, object> | null;
 }
 
 export default function GurugramInnovaCrystaPage({ cmsMeta, cmsSections }: Props) {

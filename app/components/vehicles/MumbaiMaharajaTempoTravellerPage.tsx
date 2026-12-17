@@ -1,11 +1,13 @@
 // app/components/vehicles/MumbaiMaharajaTempoTravellerPage.tsx
 "use client";
 
-import MaharajaTempoTraveller from "./tempo-travellers/mumbai/MaharajaTempoTraveller";
+
+
+import type { VehiclePageMeta } from "@/app/components/vehicles/types";import MaharajaTempoTraveller from "./tempo-travellers/mumbai/MaharajaTempoTraveller";
 
 interface Props {
-  cmsMeta?: Record<string, any> | null;
-  cmsSections?: Record<string, any> | null;
+  cmsMeta?: VehiclePageMeta | null;
+  cmsSections?: Record<string, object> | null;
 }
 
 export default function MumbaiMaharajaTempoTravellerPage({ cmsMeta, cmsSections }: Props) {

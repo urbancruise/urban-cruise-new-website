@@ -6,7 +6,7 @@ import { DoDhamCardSection } from "./Card";
 export default function DoDhamPageSections({
   cmsSections,
 }: {
-  cmsSections?: Record<string, unknown> | null;
+  cmsSections?: Record<string, object> | null;
 }) {
   return (
     <>
