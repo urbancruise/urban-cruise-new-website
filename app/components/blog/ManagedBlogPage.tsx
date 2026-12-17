@@ -132,8 +132,14 @@ export default function ManagedBlogPage({
                         </nav>
                       )}
                     </div>
-                    <h2 className="mb-2 text-base font-bold leading-tight text-[#188A31] transition-colors sm:text-lg md:text-xl">
-                      {post.title}
+                    <h2 className="mb-2 text-base font-bold leading-tight sm:text-lg md:text-xl">
+                      <Link
+                        href={blogDetailHref(post)}
+                        aria-label={`Read ${post.title}`}
+                        className="text-[#188A31] transition-colors hover:text-[#03C35E]"
+                      >
+                        {post.title}
+                      </Link>
                     </h2>
                     <div
                       className="blog-rich-content mb-3 line-clamp-2 text-sm leading-5 text-gray-600 sm:mb-4 sm:line-clamp-3 sm:leading-6"
