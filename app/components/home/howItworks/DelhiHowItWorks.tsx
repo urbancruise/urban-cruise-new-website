@@ -12,7 +12,7 @@ const ORANGE = "#F7941E";
 const FALLBACK = {
   eyebrow: "How It Works",
   title: "HOW IT",
-  titleHighlight: "WORKS",
+  titleHighlight: "",
   subtitle: "Simple Steps, Smooth Journey",
   description:
     "Booking your perfect ride with Urban Cruise is simple and hassle-free. Just follow three easy steps to get started.",

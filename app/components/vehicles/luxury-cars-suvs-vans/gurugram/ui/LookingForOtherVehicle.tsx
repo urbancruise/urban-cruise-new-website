@@ -26,7 +26,7 @@ interface Props {
 export default function LookingForOtherVehicle({ content }: Props) {
   const eyebrow = content?.eyebrow || "Looking for other Vehicle?";
   const title = content?.title || "MEET OUR";
-  const titleHighlight = content?.titleHighlight || "AWESOME FLEET";
+  const titleHighlight = content?.titleHighlight || "A";
   const subtitle =
     content?.subtitle || "Widest & Finest Range of Vehicles";
   const description =
