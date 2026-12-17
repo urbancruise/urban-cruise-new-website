@@ -1,11 +1,10 @@
 "use client";
 
+import type { ComponentProps } from "react";
 import DelhiVehicleRentalServiceInIndia from "./DelhiVehicleRentalServiceInIndia";
 
 export default function DefaultVehicleRentalServiceInIndia({
   content,
-}: {
-  content?: any;
-}) {
+}: ComponentProps<typeof DelhiVehicleRentalServiceInIndia>) {
   return <DelhiVehicleRentalServiceInIndia content={content} />;
 }

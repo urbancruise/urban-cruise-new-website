@@ -42,18 +42,19 @@ export default function GlobalFaqsSelector({ content }: Props) {
   const pathSegments = pathname?.split("/").filter(Boolean) ?? [];
   const isGlobalRoute = pathSegments.length === 0;
 
-  const map: Record<string, React.ComponentType<{ content?: FaqsContent }>> = {
-    delhi: DelhiFaqs as any,
-    gurugram: GurugramFaqs as any,
-    mumbai: MumbaiFaqs as any,
-    pune: PuneFaqs as any,
+  const map = {
+    delhi: DelhiFaqs,
+    gurugram: GurugramFaqs,
+    mumbai: MumbaiFaqs,
+    pune: PuneFaqs,
   };
+  const selectedFaqs = Object.entries(map).find(
+    ([location]) => location === selectedLocation
+  )?.[1];
 
   const Component = isGlobalRoute
-    ? (DefaultFaqs as any)
-    : map[selectedLocation || ""] || (DefaultFaqs as any);
-
-  if (!Component) return null;
+    ? DefaultFaqs
+    : selectedFaqs || DefaultFaqs;
 
   return <Component content={content} />;
 }

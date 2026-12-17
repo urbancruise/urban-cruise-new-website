@@ -1,11 +1,13 @@
 // app/components/vehicles/GurugramCarSuvsPage.tsx
 "use client";
 
-import CarSuvs from "./cars-suvs/gurugram/CarSuvs";
+
+
+import type { VehiclePageMeta } from "@/app/components/vehicles/types";import CarSuvs from "./cars-suvs/gurugram/CarSuvs";
 
 interface Props {
-  cmsMeta?: Record<string, any> | null;
-  cmsSections?: Record<string, any> | null;
+  cmsMeta?: VehiclePageMeta | null;
+  cmsSections?: Record<string, object> | null;
 }
 
 export default function GurugramCarSuvsPage({ cmsMeta, cmsSections }: Props) {

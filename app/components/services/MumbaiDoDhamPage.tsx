@@ -17,7 +17,7 @@ import OurTrustedPartner from "./ui/OurTrustedPartner";
 export default function MumbaiDoDhamPage({
   cmsSections,
 }: {
-  cmsSections?: Record<string, unknown> | null;
+  cmsSections?: Record<string, object> | null;
 }) {
   return (
     <div className="min-h-screen bg-white">
@@ -26,7 +26,7 @@ export default function MumbaiDoDhamPage({
         content={{
           eyebrow: "Do Dham Yatra from Mumbai",
           title: "Mumbai to Do Dham",
-          titleHighlight: "Yatra Package",
+          titleHighlight: "",
           description:
             "Travel from Mumbai to Yamunotri and Gangotri on a comfortable, well-planned Do Dham Yatra.",
           backgroundImageAlt: "Do Dham Yatra from Mumbai",

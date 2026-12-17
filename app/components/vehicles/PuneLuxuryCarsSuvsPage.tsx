@@ -1,11 +1,13 @@
 // app/components/vehicles/PuneLuxuryCarsSuvsPage.tsx
 "use client";
 
-import LuxuryCarsSuvs from "./luxury-cars-suvs-vans/pune/LuxuryCarsSuvs";
+
+
+import type { VehiclePageMeta } from "@/app/components/vehicles/types";import LuxuryCarsSuvs from "./luxury-cars-suvs-vans/pune/LuxuryCarsSuvs";
 
 interface Props {
-  cmsMeta?: Record<string, any> | null;
-  cmsSections?: Record<string, any> | null;
+  cmsMeta?: VehiclePageMeta | null;
+  cmsSections?: Record<string, object> | null;
 }
 
 export default function PuneLuxuryCarsSuvsPage({ cmsMeta, cmsSections }: Props) {

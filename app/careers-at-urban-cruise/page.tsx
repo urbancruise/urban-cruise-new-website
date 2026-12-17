@@ -1,3 +1,4 @@
+import ComingSoon from "@/app/coming-soon";
 import GlobalCareersContent from "@/app/components/careers/GlobalCareersPage";
 import PageJsonLd from "@/app/components/seo/PageJsonLd";
 import { getCmsSeoMetadata } from "@/lib/cms-seo-metadata";
@@ -14,6 +15,7 @@ export async function generateMetadata() {
 
 export default async function GlobalCareersPage() {
   const careers = await getCareersContent("global");
+  if (!careers?.content) return <ComingSoon />;
 
   return (
     <>
@@ -22,7 +24,7 @@ export default async function GlobalCareersPage() {
         description="Explore careers and join the Urban Cruise travel team."
         path="/careers-at-urban-cruise"
       />
-      <GlobalCareersContent content={careers?.content} />
+      <GlobalCareersContent content={careers.content} location="global" />
     </>
   );
 }

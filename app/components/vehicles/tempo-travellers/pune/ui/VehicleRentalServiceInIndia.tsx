@@ -1,19 +1,20 @@
 // // components/vehicles/cars-suvs/delhi/ui/VehicleRentalServiceInIndia.tsx
 "use client";
 
-import React from "react";
+
+import type { VehicleSectionContent } from "@/app/components/vehicles/types";import React from "react";
 import { motion } from "framer-motion";
 import IndiaMap from "./Map";
 import ServiceCard from "./ServiceCard";
 
 interface Props {
-  content?: any;
+  content?: VehicleSectionContent;
 }
 
 export default function VehicleRentalServiceInIndia({ content }: Props) {
   const eyebrow = content?.eyebrow || "Our Network";
   const title = content?.title || "INDIA";
-  const titleHighlight = content?.titleHighlight || "COVERAGE MAP.";
+  const titleHighlight = content?.titleHighlight || "";
   const subtitle =
     content?.subtitle || "Explore our presence across India";
   const description =

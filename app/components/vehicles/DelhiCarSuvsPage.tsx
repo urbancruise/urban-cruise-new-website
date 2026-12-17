@@ -1,11 +1,13 @@
 // app/components/vehicles/DelhiCarSuvsPage.tsx
 "use client";
 
-import CarSuvs from "./cars-suvs/delhi/CarSuvs";
+
+
+import type { VehiclePageMeta } from "@/app/components/vehicles/types";import CarSuvs from "./cars-suvs/delhi/CarSuvs";
 
 interface Props {
-  cmsMeta?: Record<string, any> | null;
-  cmsSections?: Record<string, any> | null;
+  cmsMeta?: VehiclePageMeta | null;
+  cmsSections?: Record<string, object> | null;
 }
 
 export default function DelhiCarSuvsPage({ cmsMeta, cmsSections }: Props) {

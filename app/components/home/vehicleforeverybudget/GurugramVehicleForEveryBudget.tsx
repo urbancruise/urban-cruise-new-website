@@ -137,7 +137,7 @@ export default function GurugramVehicleForEveryBudget({
 }) {
   const eyebrow = content?.eyebrow ?? "We Offer Best Services";
   const title = content?.title ?? "A VEHICLE FOR EVERY BUDGET";
-  const titleHighlight = content?.titleHighlight ?? " ";
+  const titleHighlight = content?.titleHighlight ?? "";
   const subtitle = content?.subtitle ?? "Vehicles For Every Journey, Every Budget";
   const description =
     content?.description ??

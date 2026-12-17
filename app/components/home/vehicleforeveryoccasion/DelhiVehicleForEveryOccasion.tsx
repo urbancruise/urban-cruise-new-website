@@ -654,7 +654,7 @@ export default function DelhiVehicleForEveryOccasion({
 
   const eyebrow = cms.eyebrow || "Tempo Traveller For Every Occasion";
   const title = cms.title || "FOR EVERY";
-  const titleHighlight = cms.titleHighlight || " ";
+  const titleHighlight = cms.titleHighlight || "";
   const subtitle = cms.subtitle || "The Right Tempo Traveller For Every Occasion";
   const description =
     cms.description ||

@@ -25,8 +25,19 @@ const DEFAULT_TRUST_BADGES = [
   { label: "Trusted &", label2: "Reliable", position: "right" as const, icon: <VscWorkspaceTrusted className="text-black text-xl" /> },
 ];
 
-function normalizeCategories(content: any) {
-  const rawList = Array.isArray(content?.categories)
+type BudgetCategoryContent = NonNullable<BudgetContent["categories"]>[number];
+type NormalizedBudgetCategory = {
+  title: string;
+  description: string;
+  icon: string;
+  iconAlt?: string;
+  color: string;
+};
+
+function normalizeCategories(
+  content: (BudgetContent & { items?: BudgetCategoryContent[] }) | null | undefined
+): NormalizedBudgetCategory[] {
+  const rawList: BudgetCategoryContent[] = Array.isArray(content?.categories)
     ? content.categories
     : Array.isArray(content?.items)
       ? content.items
@@ -35,7 +46,7 @@ function normalizeCategories(content: any) {
   if (rawList.length === 0) return DEFAULT_CATEGORIES;
 
   const normalized = rawList
-    .map((c: any, i: number) => {
+    .map((c, i): NormalizedBudgetCategory | null => {
       const fallback = DEFAULT_CATEGORIES[i % DEFAULT_CATEGORIES.length];
       const title = c?.title?.trim() || "";
       const description = c?.description?.trim() || "";
@@ -54,7 +65,10 @@ function normalizeCategories(content: any) {
 
       const color =
         (typeof colorRaw === "string" && colorMap[colorRaw.toLowerCase()]) ||
-        ([GREEN, YELLOW, PINK, LIGHTPINK].includes(colorRaw) ? colorRaw : null) ||
+        (typeof colorRaw === "string" &&
+        [GREEN, YELLOW, PINK, LIGHTPINK].includes(colorRaw)
+          ? colorRaw
+          : null) ||
         fallback.color;
 
       if (!title && !description && !icon) return null;
@@ -67,7 +81,9 @@ function normalizeCategories(content: any) {
         color,
       };
     })
-    .filter(Boolean) as typeof DEFAULT_CATEGORIES;
+    .filter(
+      (category): category is NormalizedBudgetCategory => category !== null
+    );
 
   return normalized.length > 0 ? normalized : DEFAULT_CATEGORIES;
 }
@@ -128,7 +144,7 @@ export default function DelhiVehicleForEveryBudget({
 }) {
   const eyebrow = content?.eyebrow ?? "We Offer Best Services";
   const title = content?.title ?? "A VEHICLE FOR EVERY BUDGET";
-  const titleHighlight = content?.titleHighlight ?? " ";
+  const titleHighlight = content?.titleHighlight ?? "";
   const subtitle = content?.subtitle ?? "Vehicles For Every Journey, Every Budget";
   const description =
     content?.description ??
@@ -260,7 +276,7 @@ export default function DelhiVehicleForEveryBudget({
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.5, duration: 0.6 }}
         >
-          {categories.map((category: any, index: number) => (
+          {categories.map((category, index) => (
             <motion.div
               key={`${category.title}-${index}`}
               className="group relative flex w-full flex-col items-center overflow-visible rounded-[1.5rem] bg-white px-4 pb-5 pt-14 text-center shadow-[0_8px_30px_rgba(0,0,0,0.06)] transition-all duration-300 ease-out hover:-translate-y-2 min-h-[180px] min-[430px]:min-h-[190px] min-[430px]:px-5 sm:min-h-[195px] sm:px-5 sm:pb-6 sm:pt-14 md:min-h-[205px] md:px-5 md:pb-6 md:pt-14 lg:min-h-[205px] lg:px-5 lg:pb-6 lg:pt-14 xl:min-h-[210px] xl:px-6 xl:pb-6 2xl:min-h-[220px] 2xl:px-7 2xl:pb-7"

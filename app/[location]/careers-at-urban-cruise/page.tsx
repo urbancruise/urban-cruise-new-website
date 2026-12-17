@@ -1,7 +1,8 @@
 // app/[location]/careers-at-urban-cruise/page.tsx
 import { notFound } from "next/navigation";
+import ComingSoon from "@/app/coming-soon";
 import { isValidLocationAsync } from "@/app/lib/location";
-import CareersSelector from "@/app/components/CareersSelector";
+import GlobalCareersPage from "@/app/components/careers/GlobalCareersPage";
 import { createLocationMetadata } from "@/lib/seo";
 import { getCmsSeoMetadata } from "@/lib/cms-seo-metadata";
 import PageJsonLd from "@/app/components/seo/PageJsonLd";
@@ -26,6 +27,7 @@ export default async function CareersPage({ params }: CareersPageProps) {
   const valid = await isValidLocationAsync(location);
   if (!valid) notFound();
   const careers = await getCareersContent(location);
+  if (!careers?.content) return <ComingSoon />;
 
   return (
     <>
@@ -34,7 +36,7 @@ export default async function CareersPage({ params }: CareersPageProps) {
         description={`Explore careers and join the Urban Cruise team in ${location}.`}
         path={`/${location}/careers-at-urban-cruise`}
       />
-      <CareersSelector content={careers?.content} />
+      <GlobalCareersPage content={careers.content} location={location} />
     </>
   );
 }

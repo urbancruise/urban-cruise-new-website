@@ -145,7 +145,7 @@ const PuneSleeperBusPage = dynamic(() => import("./vehicles/PuneSleeperBusPage")
 export interface VehicleSelectorProps {
   vehicleType: string;
   cmsMeta?: Record<string, unknown> | null;
-  cmsSections?: Record<string, unknown> | null;
+  cmsSections?: Record<string, object> | null;
 }
 
 // ======================================================
@@ -170,7 +170,7 @@ const vehicleMap: Record<
     string,
     React.ComponentType<{
       cmsMeta?: Record<string, unknown> | null;
-      cmsSections?: Record<string, unknown> | null;
+      cmsSections?: Record<string, object> | null;
     }>
   >
 > = {

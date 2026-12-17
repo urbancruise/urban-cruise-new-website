@@ -83,7 +83,11 @@ const PuneLocalTravelPage = dynamic(() => import("./services/PuneLocalTravelPage
 export interface ServiceSelectorProps {
   serviceType: string;
   /** Optional CMS overrides for content sections */
-  cmsSections?: Record<string, any> | null;
+  cmsSections?: Record<string, object> | null;
+}
+
+interface ServicePageProps {
+  cmsSections?: Record<string, object> | null;
 }
 
 // ======================================================
@@ -104,7 +108,7 @@ function ServiceComingSoon() {
 // ======================================================
 const serviceMap: Record<
   string,
-  Record<string, React.ComponentType<any>>
+  Record<string, React.ComponentType<ServicePageProps>>
 > = {
   global: {
     wedding: GlobalWeddingPage,

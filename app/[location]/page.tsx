@@ -1,5 +1,6 @@
 // app/[location]/page.tsx
 import { notFound } from "next/navigation";
+import ComingSoon from "@/app/coming-soon";
 import type { Metadata } from "next";
 
 import { isValidLocationAsync, formatLocationName } from "@/app/lib/location";
@@ -7,18 +8,7 @@ import { getHomeSections, getSeoByPath } from "@/lib/cms";
 import { getCmsSeoMetadata } from "@/lib/cms-seo-metadata";
 import { absoluteUrl } from "@/lib/seo";
 
-import HeroSelector from "@/app/components/HeroSelector";
-import AboutSelector from "@/app/components/AboutSelector";
-import HowItWorksSelector from "@/app/components/HowItWorksSelector";
-import VehicleForEveryBudgetSelector from "@/app/components/VehicleForEveryBudgetSelector";
-import VehicleForEveryGroupSizeSelector from "@/app/components/VehicleForEveryGroupSizeSelector";
-import VehicleForEveryOccasionSelector from "@/app/components/VehicleForEveryOccasionSelector";
-import WhyChooseUrbanCruiseSelector from "@/app/components/WhyChooseUrbanCruiseSelector";
-import TestimonialSelector from "@/app/components/TestimonialSelector";
-import FaqsSelector from "@/app/components/Faq'sSelector";
-import VehicleRentalServiceInIndiaSelector from "@/app/components/VehicleRentalServiceInIndiaSelector";
-import OurTrustedPartner from "@/app/components/ourtrustedpartner/OurTrustedPartner";
-import DownloadApp from "@/app/components/download-app/DownloadApp";
+import HomePageSections from "@/app/components/home/HomePageSections";
 import JsonLd from "@/app/components/seo/JsonLd";
 import Breadcrumb from "@/app/components/seo/Breadcrumb";
 
@@ -55,8 +45,11 @@ export default async function LocationHome({ params }: PageProps) {
     getHomeSections(location),
     getSeoByPath(`/${location}`),
   ]);
+  if (!homeData?.sections || Object.keys(homeData.sections).length === 0) {
+    return <ComingSoon />;
+  }
 
-  const sections = homeData?.sections ?? {};
+  const sections = homeData.sections;
   const city = formatLocationName(location);
 
   return (
@@ -85,20 +78,7 @@ export default async function LocationHome({ params }: PageProps) {
         </div>
       </div>
 
-      <HeroSelector content={sections.hero} />
-      <AboutSelector content={sections.about} />
-      <HowItWorksSelector content={sections.howitworks} />
-      <VehicleForEveryBudgetSelector content={sections.vehiclebudget} />
-      <VehicleForEveryGroupSizeSelector content={sections.groupsize} />
-      <VehicleForEveryOccasionSelector content={sections.occasion} />
-      <WhyChooseUrbanCruiseSelector content={sections.whychoose} />
-      <TestimonialSelector content={sections.testimonials} />
-      <FaqsSelector content={sections.faq} />
-      <VehicleRentalServiceInIndiaSelector
-        content={sections.servicelocations}
-      />
-      <OurTrustedPartner content={sections.partners} />
-      <DownloadApp content={sections.downloadapp} />
+      <HomePageSections sections={sections} />
     </div>
   );
 }

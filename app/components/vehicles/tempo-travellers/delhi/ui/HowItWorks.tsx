@@ -1,7 +1,8 @@
 // // app/components/vehicles/cars-suvs/delhi/ui/HowItWorks.tsx
 "use client";
 
-import HowItWorksWave from "@/app/components/home/howItworks/HowItWorksWave";
+
+import type { VehicleSectionContent } from "@/app/components/vehicles/types";import HowItWorksWave from "@/app/components/home/howItworks/HowItWorksWave";
 import { getCmsImageAlt } from "@/app/lib/cms-image-alt";
 
 import Image from "next/image";
@@ -37,13 +38,13 @@ const FALLBACK_STEPS = [
 ];
 
 interface HowItWorksProps {
-  content?: any;
+  content?: VehicleSectionContent;
 }
 
 export default function HowItWorks({ content }: HowItWorksProps) {
   const eyebrow = content?.eyebrow || "How It Works";
   const title = content?.title || "HOW IT";
-  const titleHighlight = content?.titleHighlight || "WORKS";
+  const titleHighlight = content?.titleHighlight || "";
   const subtitle = content?.subtitle || "Simple Steps, Smooth Journey";
   const description =
     content?.description ||
@@ -51,7 +52,7 @@ export default function HowItWorks({ content }: HowItWorksProps) {
 
   const steps =
     Array.isArray(content?.steps) && content.steps.length > 0
-      ? content.steps.map((s: any, i: number) => ({
+      ? content.steps.map((s, i: number) => ({
           number: s.number || String(i + 1).padStart(2, "0"),
           title: s.title || "",
           description: s.description || "",
@@ -94,7 +95,7 @@ export default function HowItWorks({ content }: HowItWorksProps) {
         <div className="relative pt-10 md:pt-12">
           <HowItWorksWave />
           <div className="relative z-0 bottom-18 grid grid-cols-1 gap-14 md:grid-cols-3 md:gap-8 lg:gap-9 xl:gap-10">
-            {steps.map((step: any) => (
+            {steps.map((step) => (
               <div key={step.number} className="group relative flex flex-col items-center">
                 <div
                   className="relative z-30 mb-[-28px] flex h-[60px] w-[60px] items-center justify-center rounded-full border-[5px] border-white text-[20px] font-black text-white shadow-md transition-transform duration-300 group-hover:scale-105 sm:h-[80px] sm:w-[80px] sm:text-[22px]"

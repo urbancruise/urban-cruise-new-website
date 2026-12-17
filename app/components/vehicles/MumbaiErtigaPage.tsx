@@ -1,11 +1,13 @@
 // app/components/vehicles/MumbaiErtigaPage.tsx
 "use client";
 
-import Ertiga from "./cars-suvs/mumbai/Ertiga";
+
+
+import type { VehiclePageMeta } from "@/app/components/vehicles/types";import Ertiga from "./cars-suvs/mumbai/Ertiga";
 
 interface Props {
-  cmsMeta?: Record<string, any> | null;
-  cmsSections?: Record<string, any> | null;
+  cmsMeta?: VehiclePageMeta | null;
+  cmsSections?: Record<string, object> | null;
 }
 
 export default function MumbaiErtigaPage({ cmsMeta, cmsSections }: Props) {

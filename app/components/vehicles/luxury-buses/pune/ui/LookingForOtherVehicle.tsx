@@ -1,6 +1,7 @@
 "use client";
 
-import { getCmsImageAlt } from "@/app/lib/cms-image-alt";
+
+import type { VehicleSectionContent } from "@/app/components/vehicles/types";import { getCmsImageAlt } from "@/app/lib/cms-image-alt";
 
 import { motion } from "framer-motion";
 import Image from "next/image";
@@ -20,13 +21,13 @@ const FALLBACK_VEHICLES = [
 ];
 
 interface Props {
-  content?: any;
+  content?: VehicleSectionContent;
 }
 
 export default function LookingForOtherVehicle({ content }: Props) {
   const eyebrow = content?.eyebrow || "Looking for other Vehicle?";
   const title = content?.title || "MEET OUR";
-  const titleHighlight = content?.titleHighlight || "AWESOME FLEET";
+  const titleHighlight = content?.titleHighlight || "";
   const subtitle =
     content?.subtitle || "Widest & Finest Range of Vehicles";
   const description =
@@ -34,7 +35,7 @@ export default function LookingForOtherVehicle({ content }: Props) {
 
   const vehicle =
     Array.isArray(content?.vehicles) && content.vehicles.length > 0
-      ? content.vehicles.map((v: any, i: number) => ({
+      ? content.vehicles.map((v, i: number) => ({
           name: v.title || v.name || "",
           size: v.seats || v.size || "",
           image:
@@ -86,7 +87,7 @@ export default function LookingForOtherVehicle({ content }: Props) {
           viewport={{ once: true }}
           className="grid w-full grid-cols-1 gap-x-5 gap-y-9 sm:grid-cols-2 sm:gap-x-6 sm:gap-y-10 md:grid-cols-3 md:gap-x-6 md:gap-y-10 lg:grid-cols-4 lg:gap-x-7 lg:gap-y-10 xl:grid-cols-5 xl:gap-x-9 xl:gap-y-12 2xl:gap-x-10 2xl:gap-y-14"
         >
-          {vehicle.map((vehicleItem: any, index: number) => (
+          {vehicle.map((vehicleItem, index: number) => (
             <motion.div
               key={vehicleItem.name || index}
               initial={{ opacity: 0, scale: 0.94 }}

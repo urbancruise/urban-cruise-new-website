@@ -1,11 +1,13 @@
 // app/components/vehicles/DelhiTempoTravellerPage.tsx
 "use client";
 
-import TempoTraveller from "./tempo-travellers/delhi/TempoTraveller";
+
+
+import type { VehiclePageMeta } from "@/app/components/vehicles/types";import TempoTraveller from "./tempo-travellers/delhi/TempoTraveller";
 
 interface Props {
-  cmsMeta?: Record<string, any> | null;
-  cmsSections?: Record<string, any> | null;
+  cmsMeta?: VehiclePageMeta | null;
+  cmsSections?: Record<string, object> | null;
 }
 
 export default function DelhiTempoTravellerPage({ cmsMeta, cmsSections }: Props) {

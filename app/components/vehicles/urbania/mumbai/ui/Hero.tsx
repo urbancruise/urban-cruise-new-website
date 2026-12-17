@@ -1,12 +1,13 @@
 // app/components/vehicles/cars-suvs/delhi/ui/Hero.tsx
 "use client";
-import Image from "next/image";
+
+import type { VehicleSectionContent, VehiclePageMeta } from "@/app/components/vehicles/types";import Image from "next/image";
 
 import QuickCallForm from "../../../../shared/QuickCallForm";
 
 interface HeroProps {
-  content?: any;
-  meta?: Record<string, any> | null;
+  content?: VehicleSectionContent;
+  meta?: VehiclePageMeta | null;
 }
 
 export default function Hero({ content, meta }: HeroProps) {
@@ -15,7 +16,7 @@ export default function Hero({ content, meta }: HeroProps) {
     content?.eyebrow || meta?.eyebrow || "Urban Cruise bus & car rental";
   const title = content?.title || meta?.title || "No. 1 Vehicle Rental service";
   const titleHighlight =
-    content?.titleHighlight || "Provider company in india";
+    content?.titleHighlight || "";
   const description =
     content?.description ||
     meta?.description ||

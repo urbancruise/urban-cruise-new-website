@@ -1,6 +1,8 @@
 // app/components/vehicles/tempo-travellers/delhi/ui/PriceBookingCharges.tsx
 "use client";
 
+
+import type { VehiclePriceRowContent } from "@/app/components/vehicles/types";
 import { getCmsImageAlt } from "@/app/lib/cms-image-alt";
 
 import React from "react";
@@ -21,7 +23,7 @@ import {
    TYPES
 ========================================================= */
 interface PriceRow {
-  id?: number;
+  id?: number | string;
   seater: string;
   model?: string;
   type?: string;
@@ -122,7 +124,7 @@ const FALLBACK_ROWS: PriceRow[] = [
 /* =========================================================
    HELPERS — normalize CMS rows into a predictable shape
 ========================================================= */
-function normalizeRow(cms: any, index: number): PriceRow {
+function normalizeRow(cms: VehiclePriceRowContent, index: number): PriceRow {
   const fallback = FALLBACK_ROWS[index] ?? FALLBACK_ROWS[0];
   return {
     id: cms?.id ?? index + 1,

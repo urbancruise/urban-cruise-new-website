@@ -1,11 +1,13 @@
 // app/components/vehicles/MumbaiBusWithWashroomPage.tsx
 "use client";
 
-import BusWithWashroom from "./luxury-buses/mumbai/BusWithWashroom";
+
+
+import type { VehiclePageMeta } from "@/app/components/vehicles/types";import BusWithWashroom from "./luxury-buses/mumbai/BusWithWashroom";
 
 interface Props {
-  cmsMeta?: Record<string, any> | null;
-  cmsSections?: Record<string, any> | null;
+  cmsMeta?: VehiclePageMeta | null;
+  cmsSections?: Record<string, object> | null;
 }
 
 export default function MumbaiBusWithWashroomPage({ cmsMeta, cmsSections }: Props) {

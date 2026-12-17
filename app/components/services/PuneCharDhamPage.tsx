@@ -18,7 +18,7 @@ import SafariZones from "./ui/SafariZones";
 export default function PuneCharDhamPage({
   cmsSections,
 }: {
-  cmsSections?: Record<string, unknown> | null;
+  cmsSections?: Record<string, object> | null;
 }) {
   return (
     <div className="min-h-screen bg-white">
@@ -27,7 +27,7 @@ export default function PuneCharDhamPage({
         content={{
           eyebrow: "Char Dham Yatra from Pune",
           title: "Pune to Char Dham",
-          titleHighlight: "Yatra Package",
+          titleHighlight: "",
           description:
             "Travel from Pune to Yamunotri, Gangotri, Kedarnath, and Badrinath in a comfortable vehicle with a professional driver.",
           backgroundImageAlt: "Char Dham Yatra from Pune",

@@ -1,11 +1,13 @@
 // app/components/vehicles/MumbaiHycrossPage.tsx
 "use client";
 
-import Hycross from "./cars-suvs/mumbai/Hycross";
+
+
+import type { VehiclePageMeta } from "@/app/components/vehicles/types";import Hycross from "./cars-suvs/mumbai/Hycross";
 
 interface Props {
-  cmsMeta?: Record<string, any> | null;
-  cmsSections?: Record<string, any> | null;
+  cmsMeta?: VehiclePageMeta | null;
+  cmsSections?: Record<string, object> | null;
 }
 
 export default function MumbaiHycrossPage({ cmsMeta, cmsSections }: Props) {

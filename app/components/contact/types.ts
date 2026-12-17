@@ -23,22 +23,3 @@ export interface ContactPageContent {
 export interface ContactPageProps {
   content?: ContactPageContent;
 }
-
-export function mergeContactFormSection<T extends object>(
-  fallback: T,
-  content?: Partial<T>
-): T {
-  const merged = { ...fallback, ...content };
-
-  for (const key of Object.keys(fallback) as Array<keyof T>) {
-    const value = content?.[key];
-    if (
-      (typeof value === "string" && value.trim() === "") ||
-      (Array.isArray(value) && value.length === 0)
-    ) {
-      Object.assign(merged, { [key]: fallback[key] });
-    }
-  }
-
-  return merged;
-}

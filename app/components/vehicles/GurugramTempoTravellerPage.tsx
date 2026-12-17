@@ -1,11 +1,13 @@
 // app/components/vehicles/GurugramTempoTravellerPage.tsx
 "use client";
 
-import TempoTraveller from "./tempo-travellers/gurugram/TempoTraveller";
+
+
+import type { VehiclePageMeta } from "@/app/components/vehicles/types";import TempoTraveller from "./tempo-travellers/gurugram/TempoTraveller";
 
 interface Props {
-  cmsMeta?: Record<string, any> | null;
-  cmsSections?: Record<string, any> | null;
+  cmsMeta?: VehiclePageMeta | null;
+  cmsSections?: Record<string, object> | null;
 }
 
 export default function GurugramTempoTravellerPage({ cmsMeta, cmsSections }: Props) {

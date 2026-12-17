@@ -1,11 +1,13 @@
 // app/components/vehicles/PuneMiniBusPage.tsx
 "use client";
 
-import MiniBus from "./mini-bus/pune/MiniBus";
+
+
+import type { VehiclePageMeta } from "@/app/components/vehicles/types";import MiniBus from "./mini-bus/pune/MiniBus";
 
 interface Props {
-  cmsMeta?: Record<string, any> | null;
-  cmsSections?: Record<string, any> | null;
+  cmsMeta?: VehiclePageMeta | null;
+  cmsSections?: Record<string, object> | null;
 }
 
 export default function PuneMiniBusPage({ cmsMeta, cmsSections }: Props) {

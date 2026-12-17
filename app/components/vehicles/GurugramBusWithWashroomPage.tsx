@@ -1,11 +1,13 @@
 // app/components/vehicles/GurugramBusWithWashroomPage.tsx
 "use client";
 
-import BusWithWashroom from "./luxury-buses/gurugram/BusWithWashroom";
+
+
+import type { VehiclePageMeta } from "@/app/components/vehicles/types";import BusWithWashroom from "./luxury-buses/gurugram/BusWithWashroom";
 
 interface Props {
-  cmsMeta?: Record<string, any> | null;
-  cmsSections?: Record<string, any> | null;
+  cmsMeta?: VehiclePageMeta | null;
+  cmsSections?: Record<string, object> | null;
 }
 
 export default function GurugramBusWithWashroomPage({ cmsMeta, cmsSections }: Props) {

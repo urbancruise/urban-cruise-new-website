@@ -1,3 +1,4 @@
+import ComingSoon from "@/app/coming-soon";
 import GlobalTestimonialsContent from "@/app/components/testimonials/GlobalTestimonialsPage";
 import PageJsonLd from "@/app/components/seo/PageJsonLd";
 import { getTestimonialsContent } from "@/lib/cms";
@@ -14,6 +15,7 @@ export async function generateMetadata() {
 
 export default async function GlobalTestimonialsPage() {
   const testimonials = await getTestimonialsContent("global");
+  if (!testimonials?.content) return <ComingSoon />;
 
   return (
     <>

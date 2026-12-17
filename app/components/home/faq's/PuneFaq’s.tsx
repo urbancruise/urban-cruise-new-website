@@ -241,7 +241,7 @@ export default function PuneFaqs({ content }: FaqsProps) {
 
   const eyebrow = cms.eyebrow || "Help & Support";
   const title = cms.title || "FAQs";
-  const titleHighlight = cms.titleHighlight || "Frequently Asked";
+  const titleHighlight = cms.titleHighlight || "";
   const titleAccent = cms.titleAccent || "Question";
   const description =
     cms.description || "Everything you need to know before you book your ride.";

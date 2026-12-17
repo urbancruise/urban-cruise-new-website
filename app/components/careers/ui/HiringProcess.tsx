@@ -19,44 +19,6 @@ interface HiringProcessProps {
   content?: HiringProcessContent;
 }
 
-const DEFAULT_STEPS: Array<{
-  icon: IconType;
-  iconKey: HiringProcessIcon;
-  title: string;
-  text: string;
-}> = [
-  {
-    icon: FaPaperPlane,
-    iconKey: "apply",
-    title: "Apply",
-    text: "Fill the form below or send your resume on WhatsApp.",
-  },
-  {
-    icon: FaPhoneAlt,
-    iconKey: "screening",
-    title: "Screening call",
-    text: "A 10-minute call to understand your experience and expectations.",
-  },
-  {
-    icon: FaUserTie,
-    iconKey: "interview",
-    title: "Interview",
-    text: "Meet the team. Drivers also do a short road test.",
-  },
-  {
-    icon: FaFileSignature,
-    iconKey: "offer",
-    title: "Offer",
-    text: "We share salary and joining details within 2 days.",
-  },
-  {
-    icon: FaRocket,
-    iconKey: "onboarding",
-    title: "Onboarding",
-    text: "Documents, uniform and training in your first week.",
-  },
-];
-
 const STEP_ICONS: Record<HiringProcessIcon, IconType> = {
   apply: FaPaperPlane,
   screening: FaPhoneAlt,
@@ -67,29 +29,28 @@ const STEP_ICONS: Record<HiringProcessIcon, IconType> = {
 
 export default function HiringProcess({ content }: HiringProcessProps) {
   const [active, setActive] = useState(0);
-  const steps =
-    content?.steps?.length
-      ? content.steps.map((step, index) => {
-          const fallback = DEFAULT_STEPS[index];
-          const iconKey =
-            step.icon && STEP_ICONS[step.icon] ? step.icon : fallback?.iconKey;
-          return {
-            icon: iconKey ? STEP_ICONS[iconKey] : FaRocket,
-            title: step.title?.trim() || fallback?.title || `Step ${index + 1}`,
-            text: step.text?.trim() || fallback?.text || "",
-          };
-        })
-      : DEFAULT_STEPS;
+  const steps = (content?.steps ?? []).flatMap((step) => {
+    const title = step.title?.trim();
+    const text = step.text?.trim();
+    if (!title || !text) return [];
+
+    return [{
+      icon: step.icon ? STEP_ICONS[step.icon] : FaRocket,
+      title,
+      text,
+    }];
+  });
+  if (steps.length === 0) return null;
+
   const current = steps[Math.min(active, steps.length - 1)];
   const CurrentIcon = current.icon;
   const isLast = active === steps.length - 1;
   const progress =
     steps.length < 2 ? 100 : (active / (steps.length - 1)) * 100;
-  const eyebrow = content?.eyebrow || "Hiring Process";
-  const title = content?.title || "How hiring";
-  const titleHighlight = content?.titleHighlight || "works";
-  const description =
-    content?.description || "Most people hear back within 3 working days.";
+  const eyebrow = content?.eyebrow || "";
+  const title = content?.title || "";
+  const titleHighlight = content?.titleHighlight || "";
+  const description = content?.description || "";
   const stepLabel = content?.stepLabel?.trim() || "Step";
   const stepOfLabel = content?.stepOfLabel?.trim() || "of";
   const previousLabel = content?.previousLabel?.trim() || "Previous";

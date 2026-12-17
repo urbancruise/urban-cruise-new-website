@@ -1,6 +1,7 @@
 "use client";
 
-import AboutParagraphs from "@/app/components/home/about/AboutParagraphs";
+
+import type { VehicleSectionContent } from "@/app/components/vehicles/types";import AboutParagraphs from "@/app/components/home/about/AboutParagraphs";
 
 import { BsFillBusFrontFill } from "react-icons/bs";
 import { FaBus, FaCar, FaBusAlt } from "react-icons/fa";
@@ -16,7 +17,7 @@ const fleet = [
 ];
 
 interface AboutProps {
-  content?: any;
+  content?: VehicleSectionContent;
 }
 
 export default function About({ content }: AboutProps) {

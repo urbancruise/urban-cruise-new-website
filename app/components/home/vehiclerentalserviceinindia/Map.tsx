@@ -7,9 +7,14 @@ import { useEffect, useRef } from "react";
 import * as d3 from "d3";
 import * as topojson from "topojson-client";
 import gsap from "gsap";
+import type * as GeoJSON from "geojson";
 import type { GeometryCollection, Topology } from "topojson-specification";
 
 type WorldTopology = Topology<{ countries: GeometryCollection }>;
+type CountryFeature = GeoJSON.Feature<
+  GeoJSON.GeometryObject,
+  GeoJSON.GeoJsonProperties
+>;
 
 const Map = () => {
   const svgRef = useRef<SVGSVGElement | null>(null);
@@ -37,15 +42,18 @@ const Map = () => {
 
     const initMap = async () => {
       try {
-        const topology = (await d3.json<WorldTopology>(
+        const topology = await d3.json<WorldTopology>(
           "https://cdn.jsdelivr.net/npm/world-atlas@2/countries-10m.json"
-        )) as any;
+        );
         if (!isMounted || !topology) return;
 
-        const countries = (topojson.feature(topology as any, (topology as any).objects.countries) as any).features;
+        const countries = topojson.feature(
+          topology,
+          topology.objects.countries
+        ).features;
 
-        const india = countries.find((d: any) => String(d.id) === "356");
-        if (!india) throw new Error("India not found");
+        const india = countries.find((country) => String(country.id) === "356");
+        if (!india?.geometry) throw new Error("India not found");
 
         const projection = d3.geoMercator();
 
@@ -71,15 +79,15 @@ const Map = () => {
         citiesLayer.selectAll("*").remove();
 
         worldLayer
-          .selectAll("path")
+          .selectAll<SVGPathElement, CountryFeature>("path")
           .data(countries)
           .join("path")
-          .attr("class", (d: any) =>
+          .attr("class", (d) =>
             String(d.id) === "356"
               ? "world-country india-outline"
               : "world-country dim"
           )
-          .attr("d", (d: any) => path(d as any))
+          .attr("d", (d) => path(d))
           .attr("pathLength", 1)
           .attr("stroke-dasharray", 1)
           .attr("stroke-dashoffset", 1)
@@ -118,7 +126,7 @@ const Map = () => {
         const indiaGeometry = india.geometry;
         if (indiaGeometry.type === "MultiPolygon") {
           const islandFeatures = indiaGeometry.coordinates
-            .filter((poly: any) => {
+            .filter((poly) => {
               const feature = {
                 type: "Feature" as const,
                 properties: {},
@@ -129,18 +137,18 @@ const Map = () => {
               const height = bounds[1][1] - bounds[0][1];
               return width < 55 && height < 90;
             })
-            .map((poly: any) => ({
+            .map((poly) => ({
               type: "Feature" as const,
               properties: {},
               geometry: { type: "Polygon" as const, coordinates: poly },
             }));
 
           indiaIslandLayer
-            .selectAll("path")
+            .selectAll<SVGPathElement, (typeof islandFeatures)[number]>("path")
             .data(islandFeatures)
             .join("path")
             .attr("class", "india-island-highlight")
-            .attr("d", (d: any) => path(d as any))
+            .attr("d", (d) => path(d))
             .attr("opacity", 0);
         }
 
@@ -216,12 +224,16 @@ const Map = () => {
             .attr("tabindex", 0)
             .attr("aria-label", `Go to ${city.name} page`)
             .on("click", () => {
-              window.location.assign(`/${city.slug}`);
+              window.location.assign(
+                new URL(`/${city.slug}`, window.location.origin).toString()
+              );
             })
             .on("keydown", (event: KeyboardEvent) => {
               if (event.key === "Enter" || event.key === " ") {
                 event.preventDefault();
-                window.location.assign(`/${city.slug}`);
+                window.location.assign(
+                  new URL(`/${city.slug}`, window.location.origin).toString()
+                );
               }
             });
 
@@ -425,10 +437,10 @@ const Map = () => {
 
           worldLayer
             .selectAll<SVGPathElement, d3.GeoPermissibleObjects>("path")
-            .attr("d", (d: any) => path(d as any));
+            .attr("d", (d) => path(d));
           indiaIslandLayer
             .selectAll<SVGPathElement, d3.GeoPermissibleObjects>("path")
-            .attr("d", (d: any) => path(d as any));
+            .attr("d", (d) => path(d));
 
           cityPts.forEach((city, index) => {
             const point = projection([city.lon, city.lat]);

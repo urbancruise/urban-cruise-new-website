@@ -1,5 +1,6 @@
 // app/[location]/[vehicle]/page.tsx
 import { notFound, permanentRedirect } from "next/navigation";
+import ComingSoon from "@/app/coming-soon";
 import type { Metadata } from "next";
 
 import {
@@ -299,6 +300,12 @@ export default async function DynamicPage({ params }: PageProps) {
     getVehicle(location, internalSlug),
     getSeoByPath(`/${location}/${vehicle}`),
   ]);
+  if (
+    !cmsData?.vehicle?.sections ||
+    Object.keys(cmsData.vehicle.sections).length === 0
+  ) {
+    return <ComingSoon />;
+  }
 
   const cityName = formatLocationName(location);
   const seoSchemas = cmsSeo?.seo.schemas ?? [];

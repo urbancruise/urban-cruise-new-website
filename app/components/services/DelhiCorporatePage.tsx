@@ -16,7 +16,7 @@ import OurTrustedPartner from "./ui/OurTrustedPartner";
 export default function DelhiCorporatePage({
   cmsSections,
 }: {
-  cmsSections?: Record<string, unknown> | null;
+  cmsSections?: Record<string, object> | null;
 }) {
   return (
     <div className="min-h-screen bg-white">
@@ -25,7 +25,7 @@ export default function DelhiCorporatePage({
         content={{
           eyebrow: "Corporate Travel Rental Service in Delhi",
           title: "Delhi Corporate",
-          titleHighlight: "Travel Service",
+          titleHighlight: "",
           description:
             "Arrange reliable corporate transportation in Delhi for employee commutes, executive travel, airport transfers, and business events.",
           backgroundImageAlt: "Corporate travel service in Delhi",

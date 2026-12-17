@@ -1,6 +1,7 @@
 // components/vehicles/cars-suvs/delhi/ui/CompressionWithVehicle.tsx
 "use client";
-import { getCmsImageAlt } from "@/app/lib/cms-image-alt";
+
+import type { VehicleSectionContent, VehicleComparisonContent, VehicleComparisonCardContent } from "@/app/components/vehicles/types";import { getCmsImageAlt } from "@/app/lib/cms-image-alt";
 
 import React, { useEffect, useState } from "react";
 import Image from "next/image";
@@ -55,7 +56,7 @@ type ComparisonCardProps = {
 };
 
 export interface CompressionWithVehicleProps {
-  content?: any;
+  content?: VehicleSectionContent;
 }
 
 // ============================================================
@@ -291,15 +292,15 @@ const FALLBACK_PAIRS: VehiclePair[] = [
 // ============================================================
 // NORMALIZE CMS → VehiclePair[]
 // ============================================================
-function normalizePairs(cmsPairs: any[] | undefined): VehiclePair[] {
+function normalizePairs(cmsPairs: VehicleComparisonContent[] | undefined): VehiclePair[] {
   if (!Array.isArray(cmsPairs) || cmsPairs.length === 0) {
     return FALLBACK_PAIRS;
   }
 
-  return cmsPairs.map((pair: any, idx: number) => {
+  return cmsPairs.map((pair, idx: number) => {
     const fallback = FALLBACK_PAIRS[idx % FALLBACK_PAIRS.length];
 
-    const buildSide = (side: any, fb: VehicleSide): VehicleSide => {
+    const buildSide = (side: VehicleComparisonCardContent | undefined, fb: VehicleSide): VehicleSide => {
       if (!side) return fb;
       return {
         title: side.name || fb.title,
@@ -314,14 +315,15 @@ function normalizePairs(cmsPairs: any[] | undefined): VehiclePair[] {
 
     const rows =
       Array.isArray(pair?.cardA?.features) && pair.cardA.features.length > 0
-        ? pair.cardA.features.map((feat: any, i: number) => ({
+        ? pair.cardA.features.map((feat, i: number) => ({
             label: feat.label || fallback.rows[i]?.label || "",
             icon: resolveIcon(feat.icon),
-            left: feat.value || "",
-            right:
+            left: String(feat.value || ""),
+            right: String(
               pair?.cardB?.features?.[i]?.value ||
-              fallback.rows[i]?.right ||
-              "",
+                fallback.rows[i]?.right ||
+                ""
+            ),
           }))
         : fallback.rows;
 
@@ -401,7 +403,7 @@ export default function CompressionWithVehicle({
 
   const eyebrow = content?.eyebrow || "Compare & Choose";
   const title = content?.title || "WHICH VEHICLE";
-  const titleHighlight = content?.titleHighlight || "SUITS YOU BEST?";
+  const titleHighlight = content?.titleHighlight || "";
   const subtitle =
     content?.subtitle || "Compare & Pick the Right One";
   const description =

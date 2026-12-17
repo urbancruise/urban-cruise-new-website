@@ -1,17 +1,27 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import dynamic from "next/dynamic";
 import {
   FaChevronLeft,
   FaChevronRight,
   FaSearch,
 } from "react-icons/fa";
+import DeferredSection from "@/app/components/shared/DeferredSection";
+import SectionSkeleton from "@/app/components/shared/SectionSkeleton";
 import type { VehicleRentalServiceContent } from "@/app/components/VehicleRentalServiceInIndiaSelector";
 import type { TrustedPartnerContent } from "../../ourtrustedpartner/OurTrustedPartner";
 import type { HeroProps } from "./Hero";
 import Hero from "./Hero";
-import DelhiVehicleRentalServiceInIndia from "../../home/vehiclerentalserviceinindia/DelhiVehicleRentalServiceInIndia";
-import OurTrustedPartner from "../../ourtrustedpartner/OurTrustedPartner";
+
+const DelhiVehicleRentalServiceInIndia = dynamic(
+  () => import("../../home/vehiclerentalserviceinindia/DelhiVehicleRentalServiceInIndia"),
+  { loading: SectionSkeleton }
+);
+const OurTrustedPartner = dynamic(
+  () => import("../../ourtrustedpartner/OurTrustedPartner"),
+  { loading: SectionSkeleton }
+);
 
 export interface FaqItem {
   id: string;
@@ -87,7 +97,7 @@ export default function FaqsPageLayout({
   const heroContent = {
     eyebrow: `FAQs - ${locationName}`,
     title: "Frequently Asked",
-    titleHighlight: "Questions",
+    titleHighlight: "",
     description,
     backgroundImageAlt: `Frequently asked questions about Urban Cruise in ${locationName}`,
     vehiclesImageAlt: `Urban Cruise vehicles available for rent in ${locationName}`,
@@ -258,25 +268,29 @@ export default function FaqsPageLayout({
         </div>
       </section>
 
-      <OurTrustedPartner
-        content={{
-          eyebrow: "Our trusted partner",
-          title: "Partnering with",
-          titleHighlight: "the best in the industry",
-          ...partners,
-        }}
-      />
-      <DelhiVehicleRentalServiceInIndia
-        content={{
-          eyebrow: "Our Network",
-          title: "INDIA",
-          titleHighlight: "",
-          subtitle: "",
-          description:
-            "We take pride in delivering comfortable rides, on-time service and memorable journeys for every customer.",
-          ...network,
-        }}
-      />
+      <DeferredSection>
+        <OurTrustedPartner
+          content={{
+            eyebrow: "Our trusted partner",
+            title: "Partnering with",
+            titleHighlight: "",
+            ...partners,
+          }}
+        />
+      </DeferredSection>
+      <DeferredSection>
+        <DelhiVehicleRentalServiceInIndia
+          content={{
+            eyebrow: "Our Network",
+            title: "INDIA",
+            titleHighlight: "",
+            subtitle: "",
+            description:
+              "We take pride in delivering comfortable rides, on-time service and memorable journeys for every customer.",
+            ...network,
+          }}
+        />
+      </DeferredSection>
 
       <style jsx global>{`
         .faq-question-list {

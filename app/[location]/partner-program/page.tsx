@@ -1,7 +1,8 @@
 // app/[location]/partner-program/page.tsx
 import { notFound, permanentRedirect } from "next/navigation";
+import ComingSoon from "@/app/coming-soon";
 import { isValidLocationAsync } from "@/app/lib/location";
-import MumbaiPartnerPage from "@/app/components/partner/MumbaiPartnerPage";
+import GlobalPartnerPage from "@/app/components/partner/GlobalPartnerPage";
 import { createLocationMetadata } from "@/lib/seo";
 import { getCmsSeoMetadata } from "@/lib/cms-seo-metadata";
 import { getPartnerContent } from "@/lib/cms";
@@ -36,6 +37,7 @@ export default async function PartnerProgramPage({
   }
 
   const partner = await getPartnerContent(location);
+  if (!partner?.content) return <ComingSoon />;
 
   return (
     <>
@@ -44,7 +46,7 @@ export default async function PartnerProgramPage({
         description="Partner with Urban Cruise to provide dependable transport solutions in Mumbai."
         path={`/${location}/partner-program`}
       />
-      <MumbaiPartnerPage content={partner?.content} />
+      <GlobalPartnerPage content={partner.content} />
     </>
   );
 }

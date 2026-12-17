@@ -1,3 +1,4 @@
+import ComingSoon from "@/app/coming-soon";
 import GlobalVehicleSelector, {
   type GlobalVehicleSlug,
 } from "@/app/components/GlobalVehicleSelector";
@@ -10,6 +11,12 @@ export function createGlobalVehiclePage(
 ) {
   return async function GlobalVehiclePage() {
     const cmsData = await getVehicle("global", vehicle);
+    if (
+      !cmsData?.vehicle?.sections ||
+      Object.keys(cmsData.vehicle.sections).length === 0
+    ) {
+      return <ComingSoon />;
+    }
 
     return (
       <>

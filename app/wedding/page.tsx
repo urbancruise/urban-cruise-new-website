@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import ComingSoon from "@/app/coming-soon";
 import GlobalWeddingPage from "@/app/components/services/GlobalWeddingPage";
 import { getVehicle } from "@/lib/cms";
 import { getCmsSeoMetadata } from "@/lib/cms-seo-metadata";
@@ -15,5 +16,11 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function Page() {
   const cmsData = await getVehicle("global", "wedding");
+  if (
+    !cmsData?.vehicle?.sections ||
+    Object.keys(cmsData.vehicle.sections).length === 0
+  ) {
+    return <ComingSoon />;
+  }
   return <GlobalWeddingPage cmsSections={cmsData?.vehicle?.sections ?? null} />;
 }

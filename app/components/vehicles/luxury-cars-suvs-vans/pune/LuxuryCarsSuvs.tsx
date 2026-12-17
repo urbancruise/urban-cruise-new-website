@@ -1,7 +1,9 @@
 // app/components/vehicles/luxury-cars-suvs-vans/pune/LuxuryCarsSuvs.tsx
 "use client";
 
-import Hero from "./ui/Hero";
+
+
+import type { VehiclePageMeta } from "@/app/components/vehicles/types";import Hero from "./ui/Hero";
 import About from "./ui/About";
 import HowItWorks from "./ui/HowItWorks";
 import VehicleForEveryBudget from "./ui/VehicleForEveryBudget";
@@ -17,8 +19,8 @@ import PlaceToVisit from "./ui/PlaceToVisit";
 import LookingForOtherVehicle from "./ui/LookingForOtherVehicle";
 
 interface Props {
-  cmsMeta?: Record<string, any> | null;
-  cmsSections?: Record<string, any> | null;
+  cmsMeta?: VehiclePageMeta | null;
+  cmsSections?: Record<string, object> | null;
 }
 
 export default function LuxuryCarsSuvs({ cmsMeta, cmsSections }: Props) {

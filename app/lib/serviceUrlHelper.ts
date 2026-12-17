@@ -1,6 +1,4 @@
 // app/lib/serviceUrlHelper.ts
-import { AVAILABLE_LOCATIONS } from './location';
-
 // List of service paths that should be prefixed with location
 const SERVICE_PATHS = [
   'delhi-to-jim-corbett-vehicle-rental',
@@ -159,7 +157,7 @@ export function getFullServiceUrl(location: string, path: string): string {
   if (locationUrl) return locationUrl;
   
   // If path already has location, return as is
-  if (AVAILABLE_LOCATIONS.includes(cleanPath.split('/')[0])) {
+  if (cleanPath.split('/')[0] === location) {
     return '/' + cleanPath;
   }
   

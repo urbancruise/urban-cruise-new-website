@@ -16,7 +16,7 @@ import WeddingServicePageSections from "./ui/WeddingServicePageSections";
 export default function MumbaiWeddingPage({
   cmsSections,
 }: {
-  cmsSections?: Record<string, unknown> | null;
+  cmsSections?: Record<string, object> | null;
 }) {
   return (
     <div className="min-h-screen bg-white">
@@ -25,7 +25,7 @@ export default function MumbaiWeddingPage({
         content={{
           eyebrow: "Wedding Vehicle Rental in Mumbai",
           title: "Mumbai Wedding",
-          titleHighlight: "Vehicle Rental",
+          titleHighlight: "",
           description:
             "Arrange comfortable wedding travel in Mumbai with premium cars, tempo travellers, and buses driven by professional chauffeurs.",
           backgroundImageAlt: "Wedding vehicle rental in Mumbai",

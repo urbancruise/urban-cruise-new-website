@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ComingSoon from "@/app/coming-soon";
 
 import { formatLocationName } from "@/app/lib/location";
 import PageJsonLd from "@/app/components/seo/PageJsonLd";
@@ -27,7 +28,6 @@ export default async function CareerRolePage({
 }: CareerRolePageProps) {
   const cityName = formatLocationName(location);
   const path = `/${location}/${department.slug}`;
-  const description = `${department.description} Explore ${department.pageTitle} career opportunities at Urban Cruise in ${cityName}.`;
   const careersResponse =
     department.id === "sales" ||
     department.id === "it" ||
@@ -52,48 +52,53 @@ export default async function CareerRolePage({
               : department.id === "accounts-finance"
                 ? careersContent?.accountsFinancePage
                 : undefined;
-  const departmentOpenings: readonly CareerOpening[] = department.openings;
-  const interpolateCity = (value: string | undefined, fallback: string) =>
-    (value?.trim() || fallback).replace(/\{city\}/g, cityName);
-  const roleOpenings =
-    rolePage?.openings?.length
-      ? rolePage.openings.map((opening, index) => {
-          const fallback =
-            departmentOpenings[index % departmentOpenings.length];
-          const rawSkills: unknown = opening.skills;
-          const skills = Array.isArray(rawSkills)
-            ? rawSkills.filter(
-                (skill): skill is string =>
-                  typeof skill === "string" && Boolean(skill.trim())
-              )
-            : typeof rawSkills === "string"
-              ? rawSkills.split(",").map((skill) => skill.trim()).filter(Boolean)
-              : [];
-          const positions = Number(opening.positions);
-          return {
-            ...fallback,
-            ...opening,
-            title: opening.title?.trim() || fallback.title,
-            positions: Number.isFinite(positions) && positions > 0
-              ? positions
-              : fallback.positions,
-            skills: skills.length ? skills : fallback.skills,
-            description: opening.description?.trim() || fallback.description,
-            applicationTitle:
-              opening.applicationTitle?.trim() || fallback.applicationTitle,
-            applicationDescription:
-              opening.applicationDescription?.trim() ||
-              fallback.applicationDescription,
-            applicationMessagePlaceholder:
-              opening.applicationMessagePlaceholder?.trim() ||
-              fallback.applicationMessagePlaceholder,
-            applicationIcon:
-              opening.applicationIcon || fallback.applicationIcon,
-          };
-        })
-      : departmentOpenings;
+  if (!careersContent || !rolePage) return <ComingSoon />;
+
+  const interpolateCity = (value: string | undefined) =>
+    (value?.trim() || "").replace(/\{city\}/g, cityName);
+  const roleOpenings: CareerOpening[] = (rolePage.openings ?? []).flatMap(
+    (opening) => {
+      const title = opening.title?.trim();
+      const description = opening.description?.trim();
+      const rawSkills: unknown = opening.skills;
+      const skills = Array.isArray(rawSkills)
+        ? rawSkills.filter(
+            (skill): skill is string =>
+              typeof skill === "string" && Boolean(skill.trim())
+          )
+        : typeof rawSkills === "string"
+          ? rawSkills.split(",").map((skill) => skill.trim()).filter(Boolean)
+          : [];
+      const positions = Number(opening.positions);
+      if (
+        !title ||
+        !description ||
+        !Number.isFinite(positions) ||
+        positions <= 0 ||
+        skills.length === 0
+      ) {
+        return [];
+      }
+
+      return [{
+        title,
+        description,
+        positions,
+        skills,
+        applicationTitle: opening.applicationTitle?.trim() || undefined,
+        applicationDescription:
+          opening.applicationDescription?.trim() || undefined,
+        applicationMessagePlaceholder:
+          opening.applicationMessagePlaceholder?.trim() || undefined,
+        applicationIcon: opening.applicationIcon,
+      }];
+    }
+  );
   const heroContent = rolePage?.hero;
   const opportunity = rolePage?.opportunity;
+  const description =
+    interpolateCity(rolePage.role?.description) ||
+    interpolateCity(heroContent?.description);
 
   return (
     <>
@@ -103,34 +108,24 @@ export default async function CareerRolePage({
         path={path}
       />
       <main className="min-h-screen bg-white">
-        <Hero
-          content={{
-            eyebrow: interpolateCity(
-              heroContent?.eyebrow,
-              `${department.pageTitle} Careers in ${cityName}`
-            ),
-            title: heroContent?.title?.trim() || "Build your career in",
-            titleHighlight:
-              heroContent?.titleHighlight?.trim() || department.pageTitle,
-            description: interpolateCity(
-              heroContent?.description,
-              description
-            ),
-            backgroundImage: heroContent?.backgroundImage,
-            backgroundImageAlt:
-              heroContent?.backgroundImageAlt?.trim() ||
-              `${department.pageTitle} careers at Urban Cruise in ${cityName}`,
-            vehiclesImage: heroContent?.vehiclesImage,
-            vehiclesImageAlt: heroContent?.vehiclesImageAlt,
-          }}
-        />
-        <CareerRoleBenefits
-          departmentId={department.id}
-          roleBenefits={rolePage?.benefits}
-        />
-        {"openings" in department && (
+        {heroContent && (
+          <Hero
+            content={{
+              ...heroContent,
+              eyebrow: interpolateCity(heroContent.eyebrow),
+              description: interpolateCity(heroContent.description),
+            }}
+          />
+        )}
+        {rolePage.benefits?.length ? (
+          <CareerRoleBenefits
+            departmentId={department.id}
+            roleBenefits={rolePage.benefits}
+          />
+        ) : null}
+        {"openings" in department && roleOpenings.length > 0 && (
           <CareerOpenings
-            openings={rolePage ? roleOpenings : departmentOpenings}
+            openings={roleOpenings}
             location={location}
             showLocation={
               department.id === "digital-marketing" ||
@@ -139,45 +134,63 @@ export default async function CareerRolePage({
             sectionContent={rolePage?.openingsSection}
           />
         )}
-        {department.id === "sales" && (
+        {department.id === "sales" &&
+          rolePage.role &&
+          rolePage.responsibilities &&
+          rolePage.qualities &&
+          rolePage.growth && (
           <SalesCareerSections content={rolePage} />
         )}
-        {department.id === "it" && <ItCareerSections content={rolePage} />}
-        {department.id === "human-resources" && (
+        {department.id === "it" &&
+          rolePage.role &&
+          rolePage.responsibilities &&
+          rolePage.qualities &&
+          rolePage.growth && <ItCareerSections content={rolePage} />}
+        {department.id === "human-resources" &&
+          rolePage.role &&
+          rolePage.responsibilities &&
+          rolePage.qualities &&
+          rolePage.growth && (
           <HrCareerSections content={rolePage} />
         )}
-        {department.id === "digital-marketing" && (
+        {department.id === "digital-marketing" &&
+          rolePage.role &&
+          rolePage.responsibilities &&
+          rolePage.qualities &&
+          rolePage.growth && (
           <DigitalMarketingCareerSections content={rolePage} />
         )}
-        {department.id === "operations" && (
+        {department.id === "operations" &&
+          rolePage.role &&
+          rolePage.responsibilities &&
+          rolePage.qualities &&
+          rolePage.growth && (
           <OperationsCareerSections content={rolePage} />
         )}
-        {department.id === "accounts-finance" && (
+        {department.id === "accounts-finance" &&
+          rolePage.role &&
+          rolePage.responsibilities &&
+          rolePage.qualities &&
+          rolePage.growth && (
           <FinanceCareerSections content={rolePage} />
         )}
-        <section className="bg-white px-4 py-14 sm:px-6 md:py-20">
+        {opportunity && <section className="bg-white px-4 py-14 sm:px-6 md:py-20">
           <div className="mx-auto max-w-4xl">
             <div className="rounded-3xl border border-gray-200 bg-white p-6 shadow-sm sm:p-10">
               <p className="text-sm font-semibold uppercase tracking-[0.2em] text-[#03C35E]">
-                {opportunity?.eyebrow?.trim() || "Career opportunities"}
+                {opportunity.eyebrow?.trim()}
               </p>
               <h2 className="mt-3 text-3xl font-bold text-[#142236] sm:text-4xl">
-                {interpolateCity(
-                  opportunity?.title,
-                  `${department.title} at Urban Cruise ${cityName}`
-                )}
+                {interpolateCity(opportunity.title)}
               </h2>
               <p className="mt-5 text-base leading-7 text-gray-600">
-                {interpolateCity(
-                  opportunity?.description,
-                  department.description
-                )}
+                {interpolateCity(opportunity.description)}
               </p>
 
               <div className="mt-8 grid gap-4 border-t border-gray-100 pt-6 sm:grid-cols-2">
                 <div>
                   <p className="text-sm text-gray-500">
-                    {opportunity?.departmentLabel?.trim() || "Department"}
+                    {opportunity.departmentLabel?.trim()}
                   </p>
                   <p className="mt-1 font-semibold text-[#142236]">
                     {department.title}
@@ -185,7 +198,7 @@ export default async function CareerRolePage({
                 </div>
                 <div>
                   <p className="text-sm text-gray-500">
-                    {opportunity?.locationLabel?.trim() || "Location"}
+                    {opportunity.locationLabel?.trim()}
                   </p>
                   <p className="mt-1 font-semibold text-[#142236]">
                     {cityName}
@@ -197,30 +210,18 @@ export default async function CareerRolePage({
                 href={`/${location}/careers-at-urban-cruise#departments`}
                 className="mt-8 inline-flex items-center gap-2 rounded-full bg-[#03C35E] px-6 py-3 font-semibold text-white transition-colors hover:bg-[#029a4a]"
               >
-                {opportunity?.buttonLabel?.trim() ||
-                  "Explore all departments"}{" "}
+                {opportunity.buttonLabel?.trim()}{" "}
                 <span aria-hidden>→</span>
               </Link>
             </div>
           </div>
-        </section>
-        <OurTrustedPartner
-          content={careersContent?.partners ?? {
-            eyebrow: "Our trusted partner",
-            title: "Partnering with",
-            titleHighlight: "the best in the industry",
-          }}
-        />
-        <DelhiVehicleRentalServiceInIndia
-          content={careersContent?.network ?? {
-            eyebrow: "Our Network",
-            title: "INDIA",
-            titleHighlight: "",
-            subtitle: "",
-            description:
-              "We take pride in delivering comfortable rides, on-time service and memorable journeys for every customer.",
-          }}
-        />
+        </section>}
+        {careersContent.partners && (
+          <OurTrustedPartner content={careersContent.partners} />
+        )}
+        {careersContent.network && (
+          <DelhiVehicleRentalServiceInIndia content={careersContent.network} />
+        )}
       </main>
     </>
   );

@@ -16,7 +16,7 @@ import OurTrustedPartner from "./ui/OurTrustedPartner";
 export default function PuneCorporatePage({
   cmsSections,
 }: {
-  cmsSections?: Record<string, unknown> | null;
+  cmsSections?: Record<string, object> | null;
 }) {
   return (
     <div className="min-h-screen bg-white">
@@ -25,7 +25,7 @@ export default function PuneCorporatePage({
         content={{
           eyebrow: "Corporate Travel Rental Service in Pune",
           title: "Pune Corporate",
-          titleHighlight: "Travel Service",
+          titleHighlight: "",
           description:
             "Arrange reliable corporate transportation in Pune for employee commutes, executive travel, airport transfers, and business events.",
           backgroundImageAlt: "Corporate travel service in Pune",

@@ -1,11 +1,10 @@
 "use client";
 
+import type { ComponentProps } from "react";
 import DelhiTestimonial from "./DelhiTestimonial";
 
 export default function DefaultTestimonial({
   content,
-}: {
-  content?: any;
-}) {
+}: ComponentProps<typeof DelhiTestimonial>) {
   return <DelhiTestimonial content={content} />;
 }

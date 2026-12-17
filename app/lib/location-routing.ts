@@ -1,8 +1,6 @@
 // ============================================================
 // Location routing helpers (server-safe, no window/geolocation)
 // ============================================================
-import { AVAILABLE_LOCATIONS } from "@/app/lib/location";
-
 const LOCATION_ALIASES: Record<string, string> = {
   delhi: "delhi",
   "new delhi": "delhi",
@@ -37,11 +35,7 @@ export function getLocationFromCity(
   } catch {
     return null;
   }
-  const location = LOCATION_ALIASES[normalizedCity];
-
-  return location && AVAILABLE_LOCATIONS.includes(location)
-    ? location
-    : null;
+  return LOCATION_ALIASES[normalizedCity] ?? null;
 }
 
 /**

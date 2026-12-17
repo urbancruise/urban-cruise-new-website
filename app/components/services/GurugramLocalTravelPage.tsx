@@ -17,7 +17,7 @@ import AboutService from "./ui/AboutService";
 export default function GurugramLocalTravelPage({
   cmsSections,
 }: {
-  cmsSections?: Record<string, unknown> | null;
+  cmsSections?: Record<string, object> | null;
 }) {
   return (
     <div className="min-h-screen bg-white">
@@ -27,7 +27,7 @@ export default function GurugramLocalTravelPage({
         content={{
           eyebrow: "Gurugram Local Travel Vehicle Rental",
           title: "Local Travel",
-          titleHighlight: "Vehicle Rental",
+          titleHighlight: "",
           description:
             "Convenient and reliable local travel solutions in Gurugram NCR — airport transfers, city tours, and daily commuting services.",
           backgroundImageAlt: "Local travel service in Gurugram",

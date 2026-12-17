@@ -1,3 +1,4 @@
+import ComingSoon from "@/app/coming-soon";
 import GlobalPartnerPage from "@/app/components/partner/GlobalPartnerPage";
 import PageJsonLd from "@/app/components/seo/PageJsonLd";
 import { getPartnerContent } from "@/lib/cms";
@@ -15,6 +16,7 @@ export async function generateMetadata() {
 
 export default async function GlobalPartnerProgramPage() {
   const partner = await getPartnerContent("global");
+  if (!partner?.content) return <ComingSoon />;
 
   return (
     <>
