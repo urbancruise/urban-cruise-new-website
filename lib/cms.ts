@@ -35,10 +35,8 @@ const CMS_MEDIA_URL = (
 ).replace(/\/$/, "");
 const CMS_API_KEY = process.env.CMS_API_KEY || "";
 let cmsUnavailableWarningShown = false;
-const CMS_FETCH_CACHE =
-  process.env.NODE_ENV === "development" ? "no-store" : "force-cache";
 const CMS_MEDIA_FIELDS =
-  /^(?:.*(?:image|photo|logo|avatar|icon|thumbnail)(?:_url|url)?|illustration|qrcode|phonemockup|media)$/i;
+  /^(?:.*(?:images?|photos?|logos?|avatars?|icons?|thumbnails?)(?:_urls?|urls?)?|gallery|galleries|illustration|qrcode|phonemockup|media|favicon(?:_url|url)?)$/i;
 
 function normalizeCmsMediaUrls<T>(data: T): T {
   const cmsOrigin = new URL(CMS_URL).origin;
@@ -172,7 +170,6 @@ async function cmsFetch<T>(
         "x-api-key": CMS_API_KEY,
         Accept: "application/json",
       },
-      cache: CMS_FETCH_CACHE,
     });
 
     if (!res.ok) {
@@ -294,7 +291,6 @@ export async function getWebsiteBlogs(
         "x-api-key": CMS_API_KEY,
         Accept: "application/json",
       },
-      cache: CMS_FETCH_CACHE,
     });
     if (!response.ok) {
       throw new Error(`CMS blog request failed with status ${response.status}`);
