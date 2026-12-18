@@ -42,14 +42,18 @@ directory to CloudPanel. Set these variables for the build:
 CMS_API_URL=http://localhost:8000
 CMS_API_KEY=your-server-only-cms-api-key
 NEXT_PUBLIC_CMS_API_URL=http://localhost:8000
+NEXT_PUBLIC_CMS_MEDIA_URL=http://localhost:8000
 NEXT_PUBLIC_CHATBOT_API_URL=http://localhost:8001
 NEXT_PUBLIC_CHAT_REALTIME_URL=http://localhost:8002
 ```
 
 In production, use the public HTTPS API URLs for the CMS, chatbot, and realtime service. Keep
-`CMS_API_KEY` server-only; never prefix it with `NEXT_PUBLIC_`. The website fetches page content
-from the CMS during the build. CMS content changes appear on the website after rebuilding and
-redeploying `out/`; static hosting does not support the previous on-demand revalidation endpoint.
+`NEXT_PUBLIC_CMS_MEDIA_URL` set to a public HTTPS URL that can serve CMS uploads. It defaults to
+`NEXT_PUBLIC_CMS_API_URL` when both services share a host. Keep `CMS_API_KEY` server-only; never
+prefix it with `NEXT_PUBLIC_`. The website fetches page content from the CMS during the build.
+Relative CMS image paths and local/internal CMS URLs are rewritten to the public media URL. CMS
+content changes appear on the website after rebuilding and redeploying `out/`; static hosting does
+not support the previous on-demand revalidation endpoint.
 
 Set `WEBSITE_ORIGIN` in both the CMS and chatbot environments to the exact website origin, such as
 `https://www.urbancruise.in`. The chatbot realtime service must also include that origin in
