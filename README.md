@@ -62,6 +62,21 @@ so their CORS configuration must allow the website origin.
 Static export cannot run Next.js request middleware. Configure any required
 legacy redirects, server-side location redirects, and response security headers
 in CloudPanel/Nginx.
+To show the exported custom not-found page for unknown URLs, add this inside the
+site's Nginx config in CloudPanel. Update the existing `location /` block (do
+not add a duplicate) so missing paths return 404 instead of falling back to
+`/index.html`:
+
+```nginx
+location / {
+    try_files $uri $uri/ =404;
+}
+
+error_page 404 /404.html;
+location = /404.html {
+    internal;
+}
+```
 
 ## Chatbot real-time connection
 
