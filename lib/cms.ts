@@ -27,10 +27,70 @@ const CMS_URL = (process.env.CMS_API_URL || "http://localhost:8000").replace(
   /\/$/,
   ""
 );
+const CMS_MEDIA_URL = (
+  process.env.NEXT_PUBLIC_CMS_MEDIA_URL ||
+  process.env.NEXT_PUBLIC_CMS_API_URL ||
+  process.env.NEXT_PUBLIC_CMS_URL ||
+  CMS_URL
+).replace(/\/$/, "");
 const CMS_API_KEY = process.env.CMS_API_KEY || "";
 let cmsUnavailableWarningShown = false;
 const CMS_FETCH_CACHE =
   process.env.NODE_ENV === "development" ? "no-store" : "force-cache";
+const CMS_MEDIA_FIELDS =
+  /^(?:.*(?:image|photo|logo|avatar|icon|thumbnail)(?:_url|url)?|illustration|qrcode|phonemockup|media)$/i;
+
+function normalizeCmsMediaUrls<T>(data: T): T {
+  const cmsOrigin = new URL(CMS_URL).origin;
+  const mediaBase = new URL(CMS_MEDIA_URL);
+
+  function normalize(value: unknown, isMedia: boolean): unknown {
+    if (typeof value === "string" && isMedia) {
+      if (value.startsWith("/") && !value.startsWith("//")) {
+        return new URL(value, CMS_MEDIA_URL).toString();
+      }
+
+      if (
+        /^[^?#\s]+\.(?:avif|gif|jpe?g|png|svg|webp)(?:[?#].*)?$/i.test(value)
+      ) {
+        return new URL(value, `${CMS_MEDIA_URL}/`).toString();
+      }
+
+      try {
+        const url = new URL(value);
+        const isLocalHost = ["localhost", "127.0.0.1", "::1"].includes(
+          url.hostname
+        );
+        if (url.origin === cmsOrigin || isLocalHost) {
+          url.protocol = mediaBase.protocol;
+          url.host = mediaBase.host;
+          return url.toString();
+        }
+      } catch {
+        return value;
+      }
+
+      return value;
+    }
+
+    if (Array.isArray(value)) {
+      return value.map((item) => normalize(item, isMedia));
+    }
+
+    if (value !== null && typeof value === "object") {
+      return Object.fromEntries(
+        Object.entries(value).map(([key, item]) => [
+          key,
+          normalize(item, isMedia || CMS_MEDIA_FIELDS.test(key)),
+        ])
+      );
+    }
+
+    return value;
+  }
+
+  return normalize(data, false) as T;
+}
 
 function warnCmsUnavailable(error: unknown) {
   if (cmsUnavailableWarningShown) return;
@@ -121,7 +181,7 @@ async function cmsFetch<T>(
       return null;
     }
 
-    return (await res.json()) as T;
+    return normalizeCmsMediaUrls((await res.json()) as T);
   } catch (err) {
     if (err instanceof TypeError) {
       warnCmsUnavailable(err);
@@ -240,7 +300,9 @@ export async function getWebsiteBlogs(
       throw new Error(`CMS blog request failed with status ${response.status}`);
     }
 
-    return (await response.json()) as WebsiteBlogsResponse;
+    return normalizeCmsMediaUrls(
+      (await response.json()) as WebsiteBlogsResponse
+    );
   } catch (error) {
     if (error instanceof TypeError) {
       warnCmsUnavailable(error);
